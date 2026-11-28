@@ -10,7 +10,7 @@ $env:PHPRC='D:\startup\.dev'
 php artisan test
 ```
 
-**Résultat constaté : 102 tests, 377 assertions, 0 échec** (~20 s).
+**Résultat constaté : 105 tests, 384 assertions, 0 échec** (~20 s).
 
 Base utilisée : `goulcommunity_test` (PostgreSQL), recréée par `RefreshDatabase`.
 Les tests ne touchent jamais la base de développement.
@@ -27,6 +27,7 @@ Les tests ne touchent jamais la base de développement.
 | `InstitutionImportTest` (7) | import CSV : création (en-têtes français, séparateur `;`), **doublons ignorés** puis **mis à jour sur demande** sans créer de seconde fiche, **doublon détecté par sigle** quand le libellé diffère, lignes invalides **signalées avec leur numéro** sans perdre les lignes valides, `dry_run` qui n'écrit rien, fichier sans colonne `name` refusé (422), import interdit aux non-administrateurs |
 | `BlogTest` (6) | API des publications : articles publiés de **toutes** les pages (institution + club), **filtre par type**, **recherche** sur le titre et le contenu, fiche avec sa source, **brouillon ni listé ni lisible** (404), **pagination** |
 | `BlogArticleTest` (8) | blog éditorial : seuls les articles **publiés** sont listés, lecture par **slug** avec incrément des vues, **brouillon invisible** (404), rédaction par l'administrateur (slug généré, chapeau dérivé, publication datée), **dépublication** qui retire l'article du blog, **slugs uniques**, écriture **interdite aux non-admins**, titre obligatoire |
+| `RotateDemoPasswordsTest` (3) | rotation des comptes de démonstration : mot de passe effectivement remplacé, `--dry-run` qui n'écrit rien, comptes absents ignorés sans échec |
 | `PostLifecycleTest` (11) | brouillon invisible publiquement ; publication visible ; passage brouillon → publié : date posée, **une seule** notification même après nouvelle sauvegarde ; auteur peut éditer ; tiers refusé ; suppression en cascade des notifications ; normalisation des médias ; ancien format JSON `image` exposé en `media` ; lecture créant un `ReadReceipt` |
 | `DirectorySearchTest` (15) | recherche **insensible aux accents** (« Universite de Lome » → « Université de Lomé ») ; prise en compte du sigle et des alias multilingues ; classement préfixe d'abord ; filtres pays + type ; **filtre par continent** et combinaison continent + pays ; **filtre par niveau de diplôme** (`program=master`) ; **filtre par domaine** ; **villes d'un pays** et **villes d'un continent** (`/institutions/cities`, le pays l'emportant sur le continent) ; facettes pays/types/domaines/programmes/continents avec **noms de pays et territoires** ; filtre « vérifiés uniquement » ; **pagination exécutée côté serveur** (25 lignes, pages de 10) ; établissements inactifs masqués ; accès par slug |
 

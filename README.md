@@ -64,6 +64,7 @@ Détails, variables d'environnement et dépannage : [docs/DEVELOPMENT.md](docs/D
 | [docs/API.md](docs/API.md) | référence complète des endpoints |
 | [docs/MIGRATION.md](docs/MIGRATION.md) | migration SQLite → PostgreSQL, NextAuth → Sanctum |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | lancement, configuration, dépannage |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | mise en production : API, client, base, contrôles |
 | [docs/TESTING.md](docs/TESTING.md) | tests automatisés, tests de fumée, résultats |
 
 ## Règles métier garanties par le serveur
