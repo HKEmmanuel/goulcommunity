@@ -997,7 +997,7 @@ export default function AdminUsersPage() {
           MODAL 1 : CRÉATION D'UTILISATEUR & PARAMÉTRAGE HIÉRARCHIQUE DES RÔLES
       ═══════════════════════════════════════════════════════════════════════════ */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl my-8 overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Header */}
             <div className="px-6 py-5 bg-gradient-to-r from-[#1E3A5F] to-[#152843] text-white flex items-center justify-between">
@@ -1718,7 +1718,7 @@ export default function AdminUsersPage() {
           MODAL 2 : GESTION DES RÔLES D'UN UTILISATEUR EXISTANT
       ═══════════════════════════════════════════════════════════════════════════ */}
       {userForRolesModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl my-8 overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Header */}
             <div className="px-6 py-5 bg-[#1E3A5F] text-white flex items-center justify-between">

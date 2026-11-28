@@ -39,6 +39,27 @@ body {
   font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* Empêche iOS de gonfler les polices en paysage. */
+  -webkit-text-size-adjust: 100%;
+  /* Noms d'établissements, URL et adresses e-mail très longs. */
+  overflow-wrap: break-word;
+}
+
+/* Les médias ne dépassent jamais leur conteneur (fiches, articles, cartes). */
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* Sur mobile, un champ dont la police fait moins de 16 px déclenche un zoom
+   automatique sur iOS à chaque prise de focus. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 a {

@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  ChevronDown,
   Users,
   Globe,
   MapPin,
@@ -180,6 +181,16 @@ export default function ClubDirectory({
       selectedCategory
   );
 
+  // Mobile : les filtres sont repliés par défaut pour laisser la place aux clubs.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeFilterCount = [
+    selectedContinent,
+    selectedCountry,
+    selectedCity !== "ALL" ? selectedCity : "",
+    selectedCategory,
+    searchQuery.trim(),
+  ].filter(Boolean).length;
+
   // 3. Dynamic Real-Time Live Filtering
   const filteredClubs = useMemo(() => {
     return initialClubs.filter((club) => {
@@ -234,25 +245,52 @@ export default function ClubDirectory({
   return (
     <div className="space-y-6">
       {/* ─── FILTRES DYNAMIQUES LIÉS (PAYS → VILLE → CLUB) ─────────────────── */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal size={16} className="text-blue-600" />
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div className="flex items-center gap-2 min-w-0">
+            <SlidersHorizontal size={16} className="text-blue-600 shrink-0" />
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800 truncate">
               Filtres dynamiques des clubs
             </h2>
           </div>
-          {hasActiveFilters && (
+
+          <div className="flex items-center gap-2 shrink-0">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors cursor-pointer"
+              >
+                <RotateCcw size={12} />
+                <span className="hidden sm:inline">Réinitialiser</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={handleResetFilters}
-              className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors cursor-pointer"
+              onClick={() => setFiltersOpen((open) => !open)}
+              aria-expanded={filtersOpen}
+              aria-controls="club-filters"
+              className="lg:hidden inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-slate-900 text-white text-[11px] font-bold cursor-pointer"
             >
-              <RotateCcw size={12} />
-              Réinitialiser
+              {filtersOpen ? "Masquer" : "Filtres"}
+              {activeFilterCount > 0 && (
+                <span className="inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-white/25 text-[10px] font-bold">
+                  {activeFilterCount}
+                </span>
+              )}
+              <ChevronDown
+                size={12}
+                className={`transition-transform ${filtersOpen ? "rotate-180" : ""}`}
+              />
             </button>
-          )}
+          </div>
         </div>
+
+        <div
+          id="club-filters"
+          className={`${filtersOpen ? "space-y-4" : "hidden lg:block space-y-4"}`}
+        >
 
         {/* Continent : restreint la liste des pays ET les résultats */}
         <div className="flex flex-wrap items-center gap-1.5 pb-1">
@@ -409,6 +447,7 @@ export default function ClubDirectory({
             ))}
           </div>
         )}
+        </div>
       </div>
 
       {/* ─── COMPTEUR EN DIRECT ────────────────────────────────────────────── */}

@@ -141,7 +141,7 @@ export default function SearchableCountrySelect({
 
       {/* Dropdown Menu with Live Search Filter */}
       {isOpen && (
-        <div className="absolute z-50 top-full mt-1.5 left-0 right-0 min-w-[260px] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
+        <div className="absolute z-50 top-full mt-1.5 left-0 right-0 w-full sm:min-w-[260px] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
           {/* Live Search Input inside Dropdown */}
           <div className="p-2.5 border-b border-slate-100 bg-slate-50/70">
             <div className="relative">

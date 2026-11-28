@@ -479,7 +479,7 @@ export default function PostCard({
       {isReaderModalOpen && (
         <div
           onClick={() => setIsReaderModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-in fade-in-50"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in-50"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -588,7 +588,7 @@ export default function PostCard({
       {isEditing && (
         <div
           onClick={() => setIsEditing(false)}
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}

@@ -7,6 +7,10 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Ajouté
 
+- **Interface mobile first** : filtres de l'annuaire et des clubs **repliables** sur
+  petit écran (avec compteur de filtres actifs), modales qui s'ouvrent par le haut et
+  défilent au lieu de déborder, champs à 16 px sur mobile (plus de zoom automatique
+  iOS à la saisie), médias bornés à leur conteneur, marges verticales réduites.
 - **Mise en ligne** : API sur Render (Docker, PostgreSQL 18) et client sur Vercel,
   amorçage automatique des données de référence et du premier administrateur.
 - Intégration continue GitHub Actions : tests de l'API sur PostgreSQL 16, contrôle

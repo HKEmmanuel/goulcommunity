@@ -145,7 +145,7 @@ export default function InscriptionPage() {
 
       <div className="clean-card p-6 sm:p-8 bg-white border border-slate-200 shadow-sm">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input
               label="Prénom"
               placeholder="Ex: Kodjo"

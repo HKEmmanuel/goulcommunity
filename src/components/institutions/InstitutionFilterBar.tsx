@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
+  ChevronDown,
   Globe,
   MapPin,
   RotateCcw,
@@ -177,32 +178,74 @@ export default function InstitutionFilterBar({ facets, total, cities }: Props) {
   const continentLabel = (code: string) =>
     CONTINENTS.find((c) => c.code === code)?.name ?? code;
 
-  const countryLabel = (code: string) =>    getCountry(code)?.name ??
+  const countryLabel = (code: string) =>
+    getCountry(code)?.name ??
     facets.countries.find((c) => c.code === code)?.name ??
     getCountryName(code, code);
+
+  // Mobile : les filtres occupent beaucoup de hauteur, on les replie par défaut.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeFilterCount = [
+    current.continent,
+    current.country,
+    current.city,
+    current.type,
+    current.program,
+    current.domain,
+    current.q,
+    current.verified ? "verified" : "",
+  ].filter(Boolean).length;
 
   return (
     <div className="space-y-6">
       {/* ─── FILTRES DYNAMIQUES LIÉS (PAYS → VILLE → ÉTABLISSEMENT) ────────── */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal size={16} className="text-blue-600" />
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div className="flex items-center gap-2 min-w-0">
+            <SlidersHorizontal size={16} className="text-blue-600 shrink-0" />
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800 truncate">
               Filtres dynamiques des établissements
             </h2>
           </div>
-          {hasActiveFilters && (
+
+          <div className="flex items-center gap-2 shrink-0">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors cursor-pointer"
+              >
+                <RotateCcw size={12} />
+                <span className="hidden sm:inline">Réinitialiser</span>
+              </button>
+            )}
+
+            {/* Repli des filtres, uniquement sur petit écran */}
             <button
               type="button"
-              onClick={handleReset}
-              className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors cursor-pointer"
+              onClick={() => setFiltersOpen((open) => !open)}
+              aria-expanded={filtersOpen}
+              aria-controls="institution-filters"
+              className="lg:hidden inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-slate-900 text-white text-[11px] font-bold cursor-pointer"
             >
-              <RotateCcw size={12} />
-              Réinitialiser
+              {filtersOpen ? "Masquer" : "Filtres"}
+              {activeFilterCount > 0 && (
+                <span className="inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-white/25 text-[10px] font-bold">
+                  {activeFilterCount}
+                </span>
+              )}
+              <ChevronDown
+                size={12}
+                className={`transition-transform ${filtersOpen ? "rotate-180" : ""}`}
+              />
             </button>
-          )}
+          </div>
         </div>
+
+        <div
+          id="institution-filters"
+          className={`${filtersOpen ? "space-y-4" : "hidden lg:block space-y-4"}`}
+        >
 
         {/* Continent : restreint la liste des pays ET les résultats */}
         <div className="flex flex-wrap items-center gap-1.5 pb-1">
@@ -428,6 +471,7 @@ export default function InstitutionFilterBar({ facets, total, cities }: Props) {
           >
             ✓ Vérifiés
           </button>
+        </div>
         </div>
       </div>
 
