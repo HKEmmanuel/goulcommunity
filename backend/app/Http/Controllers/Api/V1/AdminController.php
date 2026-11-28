@@ -416,7 +416,13 @@ class AdminController extends Controller
 
             // Base name without its trailing parenthetical: catches
             // "Knowbridge University Institute" vs "Knowbridge University Institute (Sokodé)".
-            $baseIndex[mb_strtoupper((string) $row->country).'|'.$this->baseName((string) $row->name)][] = (string) $row->name;
+            // The parenthetical flag avoids flagging two distinct entities that
+            // simply share a name: "Ecole … des Affaires (ESA-Agoè)" and
+            // "Ecole … des Affaires (ESA-Kara)" are different institutions.
+            $baseIndex[mb_strtoupper((string) $row->country).'|'.$this->baseName((string) $row->name)][] = [
+                'name' => (string) $row->name,
+                'hasParenthetical' => $this->hasTrailingParenthetical((string) $row->name),
+            ];
         }
 
         $usedSlugs = DB::table('institutions')->pluck('slug')->flip()->all();
@@ -522,18 +528,26 @@ class AdminController extends Controller
                 continue;
             }
 
-            // Same base name as an existing institution, but different spelling:
-            // "Knowbridge University Institute" vs "… (Sokodé)". Reported and
-            // skipped by default; `force_similar=1` creates it anyway.
+            // Même nom de base, orthographe différente : « Knowbridge University
+            // Institute » vs « … (Sokodé) ». La comparaison n'a de sens que si
+            // l'une des deux dénominations n'a pas de parenthèse finale — sinon
+            // ce sont deux entités distinctes (« … (ESA-Agoè) » et « … (ESA-Kara) »).
             $baseKey = $country.'|'.$this->baseName($name);
-            $candidates = $baseIndex[$baseKey] ?? [];
+            $hasParenthetical = $this->hasTrailingParenthetical($name);
+
+            $candidates = array_values(array_filter(
+                $baseIndex[$baseKey] ?? [],
+                fn (array $candidate) => $candidate['hasParenthetical'] !== $hasParenthetical
+            ));
 
             if ($candidates !== [] && ! $forceSimilar) {
+                $names = array_values(array_unique(array_column($candidates, 'name')));
+
                 $report['similar']++;
                 $report['warnings'][] = [
                     'line' => $lineNumber,
-                    'message' => "« {$name} » ressemble à une fiche déjà présente : ".implode(' · ', array_unique($candidates)).'.',
-                    'candidates' => array_values(array_unique($candidates)),
+                    'message' => "« {$name} » ressemble à une fiche déjà présente : ".implode(' · ', $names).'.',
+                    'candidates' => $names,
                 ];
 
                 continue;
@@ -583,7 +597,7 @@ class AdminController extends Controller
 
             // Also index the base name so a second identical line in the same
             // file is reported as a probable duplicate.
-            $baseIndex[$baseKey][] = $name;
+            $baseIndex[$baseKey][] = ['name' => $name, 'hasParenthetical' => $hasParenthetical];
 
             $newAcronym = $this->cleanAcronym($row['acronym'] ?? '');
 
@@ -655,6 +669,12 @@ class AdminController extends Controller
         $withoutParenthetical = preg_replace('/\s*\([^)]*\)\s*$/u', '', $name) ?? $name;
 
         return \App\Support\SearchText::normalize($withoutParenthetical);
+    }
+
+    /** La dénomination se termine-t-elle par « (…) » ? */
+    private function hasTrailingParenthetical(string $name): bool
+    {
+        return (bool) preg_match('/\([^)]*\)\s*$/u', $name);
     }
 
     /** Uppercase, punctuation-free form of an acronym. */

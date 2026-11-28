@@ -184,6 +184,28 @@ class InstitutionImportTest extends ApiTestCase
         $this->assertDatabaseCount('institutions', 2);
     }
 
+    public function test_two_distinct_entities_sharing_a_name_are_both_imported(): void
+    {
+        // « … (ESPC) » et « … (ESPC-Kara) » sont deux établissements différents :
+        // le nom de base est identique mais les deux portent une parenthèse.
+        Institution::factory()->create([
+            'name' => 'Ecole Supérieure des Ponts et Chaussées (ESPC)',
+            'country' => 'TG',
+            'countryName' => 'Togo',
+        ]);
+
+        Sanctum::actingAs(User::factory()->superAdmin()->create());
+
+        $this->post('/api/v1/admin/institutions/import', [
+            'file' => $this->csv("name,country\nEcole supérieure des Ponts et Chaussées (ESPC-Kara),TG\n"),
+        ], ['Accept' => 'application/json'])
+            ->assertOk()
+            ->assertJsonPath('report.created', 1)
+            ->assertJsonPath('report.similar', 0);
+
+        $this->assertDatabaseCount('institutions', 2);
+    }
+
     public function test_a_dry_run_writes_nothing(): void
     {
         Sanctum::actingAs(User::factory()->superAdmin()->create());
