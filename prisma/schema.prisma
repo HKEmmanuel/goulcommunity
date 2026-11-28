@@ -1,0 +1,470 @@
+// GOULCOMMUNITY — Prisma Schema
+// Base de données : SQLite (dev) → PostgreSQL (prod)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum UserRole {
+  USER
+  STUDENT
+  CLUB_LEADER
+  INSTITUTION_ADMIN
+  MODERATOR
+  SUPER_ADMIN
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  CLAIMED
+  VERIFIED
+  SUSPENDED
+  REJECTED
+}
+
+enum PageType {
+  INSTITUTION
+  CLUB
+}
+
+enum PostType {
+  NEWS
+  ANNOUNCEMENT
+  EVENT
+  PRACTICAL
+  OFFICIAL
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  WITHDRAWN
+}
+
+enum RoleKey {
+  SUPER_ADMIN
+  INSTITUTION_OWNER
+  INSTITUTION_MANAGER
+  INSTITUTION_STUDENT_AFFAIRS
+  INSTITUTION_COMMUNICATION
+  CLUB_PRESIDENT
+  CLUB_VICE_PRESIDENT
+  CLUB_SECRETARY
+  CLUB_TREASURER
+  CLUB_COMMUNICATION
+  CLUB_MODERATOR
+  CLUB_MEMBER
+  CLUB_MANAGER
+}
+
+enum PermissionKey {
+  PUBLISH_POST
+  SEND_ANNOUNCEMENT
+  MANAGE_INFO
+  MANAGE_MEMBERS
+  MANAGE_ACCESS
+  VIEW_STATS
+  MODERATE
+  MANAGE_FINANCES
+  VALIDATE_AFFILIATION
+}
+
+enum NotificationType {
+  NEW_POST
+  ANNOUNCEMENT
+  EVENT
+  SYSTEM
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+  RESOLVED
+  DISMISSED
+}
+
+enum CategoryType {
+  INSTITUTION
+  CLUB
+}
+
+enum AffiliationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+// ─── Users ────────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  avatar       String?
+  bio          String?
+  country      String   @default("TG")
+  city         String?
+  phone        String?
+  systemRole   UserRole @default(USER)
+  isActive     Boolean  @default(true)
+  emailVerified DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Informations académiques & professionnelles (Facultatives)
+  school       String?  // Université ou Grande École d'origine
+  studyDomain  String?  // Domaine d'études (ex: Sciences & Tech, Droit, Économie)
+  specialty    String?  // Spécialité / Filière (ex: Génie Logiciel, Finance)
+  degreeLevel  String?  // Niveau / Mention (ex: Licence 3, Master 2, Ingénieur)
+  academicYear String?  // Promotion / Année d'études (ex: 2024-2025)
+  educations   String?  // Formations & cursus universitaires (JSON: [{id, school, degree, field, year, current, description}])
+  skills       String?  // Compétences clés (JSON array ou texte)
+  experiences  String?  // Expériences & projets associatifs (JSON: [{id, title, organization, period, current, description}])
+  linkedinUrl  String?  // Lien profil LinkedIn
+  githubUrl    String?  // Lien profil GitHub / Portfolio
+
+  // Relations
+  subscriptions   Subscription[]
+  userPageRoles   UserPageRole[]
+  posts           Post[]
+  notifications   Notification[]
+  readReceipts    ReadReceipt[]
+  reports         Report[]
+  auditLogsActor  AuditLog[]     @relation("AuditActor")
+  invitedRoles    UserPageRole[] @relation("InvitedBy")
+  affiliationRequests ClubAffiliationRequest[]
+
+  @@map("users")
+}
+
+// ─── Categories ───────────────────────────────────────────────────────────────
+
+model Category {
+  id           String       @id @default(cuid())
+  name         String
+  slug         String       @unique
+  type         CategoryType
+  description  String?
+  color        String?
+  createdAt    DateTime     @default(now())
+
+  institutions Institution[]
+  clubs        Club[]
+
+  @@map("categories")
+}
+
+// ─── Institutions ─────────────────────────────────────────────────────────────
+
+model Institution {
+  id                 String             @id @default(cuid())
+  name               String
+  slug               String             @unique
+  logo               String?
+  coverImage         String?
+  description        String?
+  longDescription    String?
+  type               String?            // UNIVERSITE_PUBLIQUE, UNIVERSITE_PRIVEE, GRANDE_ECOLE, INSTITUT_SUPERIEUR
+  motto              String?            // Devise officielle
+  foundedYear        Int?               // Année de fondation
+  accreditations     String?            // Accréditations (ex: CAMES, ANAQ-SUP, Ministère)
+  campusList         String?            // Campus & Annexes (ex: Campus Nord, Campus Sud)
+  faculties          String?            // Facultés, Départements & Écoles (JSON ou texte)
+  address            String?
+  city               String?
+  country            String             @default("TG")
+  phone              String?
+  email              String?
+  website            String?
+  socialLinks        String?            // JSON: { facebook, twitter, linkedin, instagram, youtube }
+  programs           String?            // JSON: string[]
+  domains            String?            // JSON: string[]
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  isActive           Boolean            @default(true)
+  categoryId         String?
+  subscriberCount    Int                @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  // Relations
+  category         Category?                 @relation(fields: [categoryId], references: [id])
+  clubs            Club[]
+  subscriptions    Subscription[]
+  userPageRoles    UserPageRole[]
+  posts            Post[]
+  clubAffiliations ClubAffiliationRequest[]
+
+  @@map("institutions")
+}
+
+// ─── Clubs ────────────────────────────────────────────────────────────────────
+
+model Club {
+  id                 String             @id @default(cuid())
+  name               String
+  slug               String             @unique
+  logo               String?
+  coverImage         String?
+  description        String?
+  longDescription    String?
+  motto              String?            // Devise / Slogan du club
+  foundedYear        String?            // Année de création du club
+  meetingPlace       String?            // Local ou lieu habituel de réunion
+  meetingSchedule    String?            // Périodicité et jours de réunion (ex: Mercredis à 17h)
+  membershipFee      String?            // Cotisation / Adhésion annuelle
+  targetAudience     String?            // Public cible / Critères d'admission
+  registrationNumber String?            // Numéro d'agrément ou d'enregistrement officiel
+  categoryId         String?
+  institutionId      String?            // Null = club indépendant
+  isOfficial         Boolean            @default(false)
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  isActive           Boolean            @default(true)
+  country            String?
+  city               String?
+  phone              String?
+  email              String?
+  website            String?
+  socialLinks        String?            // JSON
+  subscriberCount    Int                @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  // Relations
+  category             Category?                 @relation(fields: [categoryId], references: [id])
+  institution          Institution?              @relation(fields: [institutionId], references: [id])
+  parentClubId         String?
+  parentClub           Club?                     @relation("ClubHierarchy", fields: [parentClubId], references: [id])
+  subClubs             Club[]                    @relation("ClubHierarchy")
+  outgoingAffiliations ClubAffiliationRequest[]  @relation("OutgoingAffiliation")
+  incomingAffiliations ClubAffiliationRequest[]  @relation("IncomingAffiliation")
+  subscriptions        Subscription[]
+  userPageRoles        UserPageRole[]
+  posts                Post[]
+
+  @@map("clubs")
+}
+
+// ─── Club Affiliation Requests ────────────────────────────────────────────────
+// Demande de rattachement d'un club à un club principal
+
+model ClubAffiliationRequest {
+  id                  String            @id @default(cuid())
+  sourceClubId        String
+  targetType          PageType          @default(CLUB)
+  targetClubId        String?
+  targetInstitutionId String?
+  requestedById       String
+  status              AffiliationStatus @default(PENDING)
+  message             String?
+  responseNote        String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  sourceClub        Club              @relation("OutgoingAffiliation", fields: [sourceClubId], references: [id], onDelete: Cascade)
+  targetClub        Club?             @relation("IncomingAffiliation", fields: [targetClubId], references: [id], onDelete: Cascade)
+  targetInstitution Institution?      @relation(fields: [targetInstitutionId], references: [id], onDelete: Cascade)
+  requestedBy       User              @relation(fields: [requestedById], references: [id], onDelete: Cascade)
+
+  @@map("club_affiliation_requests")
+}
+
+// ─── Subscriptions ────────────────────────────────────────────────────────────
+// RÈGLE: abonnement institution ≠ abonnement clubs de l'institution
+
+model Subscription {
+  id            String   @id @default(cuid())
+  userId        String
+  pageType      PageType
+  institutionId String?
+  clubId        String?
+  createdAt     DateTime @default(now())
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution Institution? @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  club        Club?        @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pageType, institutionId])
+  @@unique([userId, pageType, clubId])
+  @@map("subscriptions")
+}
+
+// ─── Roles ────────────────────────────────────────────────────────────────────
+
+model Role {
+  id          String  @id @default(cuid())
+  key         RoleKey @unique
+  name        String
+  description String?
+
+  rolePermissions RolePermission[]
+  userPageRoles   UserPageRole[]
+
+  @@map("roles")
+}
+
+// ─── Permissions ──────────────────────────────────────────────────────────────
+
+model Permission {
+  id          String        @id @default(cuid())
+  key         PermissionKey @unique
+  name        String
+  description String?
+
+  rolePermissions    RolePermission[]
+  userPageRolePerms  UserPageRolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+// ─── UserPageRoles ────────────────────────────────────────────────────────────
+
+model UserPageRole {
+  id            String    @id @default(cuid())
+  userId        String
+  roleId        String
+  pageType      PageType
+  institutionId String?
+  clubId        String?
+  invitedById   String?
+  acceptedAt    DateTime?
+  isActive      Boolean   @default(false) // Activé après acceptation
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user           User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           Role                     @relation(fields: [roleId], references: [id])
+  institution    Institution?             @relation(fields: [institutionId], references: [id])
+  club           Club?                    @relation(fields: [clubId], references: [id])
+  invitedBy      User?                    @relation("InvitedBy", fields: [invitedById], references: [id])
+  extraPerms     UserPageRolePermission[]
+
+  @@map("user_page_roles")
+}
+
+// Permissions supplémentaires accordées individuellement
+model UserPageRolePermission {
+  userPageRoleId String
+  permissionId   String
+
+  userPageRole UserPageRole @relation(fields: [userPageRoleId], references: [id], onDelete: Cascade)
+  permission   Permission   @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([userPageRoleId, permissionId])
+  @@map("user_page_role_permissions")
+}
+
+// ─── Posts ────────────────────────────────────────────────────────────────────
+
+model Post {
+  id                String     @id @default(cuid())
+  title             String
+  content           String
+  image             String?
+  authorId          String
+  pageType          PageType
+  institutionId     String?
+  clubId            String?
+  type              PostType   @default(NEWS)
+  status            PostStatus @default(DRAFT)
+  notifySubscribers Boolean    @default(true)
+  publishedAt       DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  author        User           @relation(fields: [authorId], references: [id])
+  institution   Institution?   @relation(fields: [institutionId], references: [id])
+  club          Club?          @relation(fields: [clubId], references: [id])
+  notifications Notification[]
+  readReceipts  ReadReceipt[]
+
+  @@map("posts")
+}
+
+// ─── Notifications ────────────────────────────────────────────────────────────
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  postId    String
+  type      NotificationType @default(NEW_POST)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@map("notifications")
+}
+
+// ─── ReadReceipts ─────────────────────────────────────────────────────────────
+// État de lecture INDIVIDUEL : une lecture ne modifie pas le statut des autres abonnés
+
+model ReadReceipt {
+  id     String   @id @default(cuid())
+  userId String
+  postId String
+  readAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@map("read_receipts")
+}
+
+// ─── Reports ──────────────────────────────────────────────────────────────────
+
+model Report {
+  id         String       @id @default(cuid())
+  reporterId String
+  targetType String       // POST, INSTITUTION, CLUB, USER
+  targetId   String
+  reason     String
+  details    String?
+  status     ReportStatus @default(PENDING)
+  resolvedAt DateTime?
+  createdAt  DateTime     @default(now())
+
+  reporter User @relation(fields: [reporterId], references: [id])
+
+  @@map("reports")
+}
+
+// ─── AuditLogs ────────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String?
+  targetId   String?
+  meta       String?  // JSON
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@map("audit_logs")
+}

@@ -1,0 +1,22 @@
+# Laravel backend — GOULCOMMUNITY
+/vendor
+/node_modules
+/public/storage
+/public/hot
+/storage/*.key
+/storage/app/private
+/storage/app/public/*
+!/storage/app/public/.gitkeep
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+!/storage/logs/.gitkeep
+.env
+.env.backup
+.env.local
+.phpunit.result.cache
+.phpunit.cache
+/bootstrap/cache/*.php
+*.log
+composer.phar

@@ -1,0 +1,320 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Eye, EyeOff, UserPlus, CheckCircle2, GraduationCap, ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
+
+const registerSchema = z
+  .object({
+    firstName: z.string().min(2, "Le prénom doit comporter au moins 2 caractères"),
+    lastName: z.string().min(2, "Le nom doit comporter au moins 2 caractères"),
+    username: z
+      .string()
+      .min(3, "Le nom d'utilisateur doit comporter au moins 3 caractères")
+      .regex(/^[a-z0-9_]+$/, "Uniquement des lettres minuscules, chiffres et underscores"),
+    email: z.string().email("Adresse email invalide"),
+    password: z
+      .string()
+      .min(8, "Le mot de passe doit comporter au moins 8 caractères")
+      .regex(/[A-Z]/, "Au moins une majuscule requise")
+      .regex(/[0-9]/, "Au moins un chiffre requis"),
+    confirmPassword: z.string(),
+
+    // Champs facultatifs
+    school: z.string().optional(),
+    studyDomain: z.string().optional(),
+    specialty: z.string().optional(),
+    degreeLevel: z.string().optional(),
+    skills: z.string().optional(),
+  })
+  .refine((d) => d.password === d.confirmPassword, {
+    message: "Les mots de passe ne correspondent pas",
+    path: ["confirmPassword"],
+  });
+
+type RegisterForm = z.infer<typeof registerSchema>;
+
+const STUDY_DOMAINS = [
+  "Informatique, IA, Réseaux & Télécoms",
+  "Sciences Économiques, Gestion & Finance",
+  "Droit, Sciences Politiques & Relations Internationales",
+  "Sciences de la Santé & Médecine",
+  "Génie Civil, Électronique & Sciences de l'Ingénieur",
+  "Lettres, Communication, Journalisme & Arts",
+  "Sciences Agronomiques & Développement Durable",
+  "Management, Marketing & Entrepreneuriat",
+];
+
+const DEGREE_LEVELS = [
+  "Licence 1 (L1)",
+  "Licence 2 (L2)",
+  "Licence 3 (L3) / Bachelor",
+  "Master 1 (M1)",
+  "Master 2 (M2) / MBA",
+  "Diplôme d'Ingénieur",
+  "Doctorat / PhD",
+  "BTS / DUT",
+];
+
+export default function InscriptionPage() {
+  const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showAcademicFields, setShowAcademicFields] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterForm>({
+    resolver: zodResolver(registerSchema),
+  });
+
+  const onSubmit = async (data: RegisterForm) => {
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: data.firstName,
+          lastName: data.lastName,
+          username: data.username,
+          email: data.email,
+          password: data.password,
+          school: data.school || null,
+          studyDomain: data.studyDomain || null,
+          specialty: data.specialty || null,
+          degreeLevel: data.degreeLevel || null,
+          skills: data.skills || null,
+        }),
+      });
+
+      const result = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        // Laravel returns { message, errors } on validation failures.
+        const firstError =
+          result?.errors && typeof result.errors === "object"
+            ? (Object.values(result.errors)[0] as string[] | undefined)?.[0]
+            : undefined;
+        toast.error(firstError || result.message || result.error || "Erreur lors de l'inscription");
+        return;
+      }
+
+      const signInResult = await signIn("credentials", {
+        email: data.email,
+        password: data.password,
+        redirect: false,
+      });
+
+      // Never claim success if the automatic login did not actually happen.
+      if (signInResult?.error) {
+        toast.success("Compte créé. Connectez-vous pour continuer.");
+        router.push("/auth/connexion");
+        return;
+      }
+
+      toast.success("Compte créé avec succès ! Bienvenue sur GOULCOMMUNITY !");
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      toast.error("Une erreur inattendue est survenue. Veuillez réessayer.");
+    }
+  };
+
+  return (
+    <div className="w-full max-w-lg py-4">
+      <div className="text-center mb-6 space-y-1.5">
+        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          Créer un compte étudiant
+        </h1>
+        <p className="text-xs text-slate-500">
+          Déjà inscrit ?{" "}
+          <Link href="/auth/connexion" className="text-blue-600 font-semibold hover:underline">
+            Se connecter
+          </Link>
+        </p>
+      </div>
+
+      <div className="clean-card p-6 sm:p-8 bg-white border border-slate-200 shadow-sm">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            <Input
+              label="Prénom"
+              placeholder="Ex: Kodjo"
+              error={errors.firstName?.message}
+              {...register("firstName")}
+            />
+            <Input
+              label="Nom"
+              placeholder="Ex: Mensah"
+              error={errors.lastName?.message}
+              {...register("lastName")}
+            />
+          </div>
+
+          <Input
+            label="Nom d'utilisateur unique"
+            placeholder="kodjo_m"
+            hint="Minuscules, chiffres et underscores uniquement"
+            error={errors.username?.message}
+            {...register("username")}
+          />
+
+          <Input
+            label="Adresse email"
+            type="email"
+            placeholder="kodjo@etudiant.tg"
+            error={errors.email?.message}
+            {...register("email")}
+          />
+
+          <Input
+            label="Mot de passe"
+            type={showPassword ? "text" : "password"}
+            placeholder="••••••••"
+            hint="8 caractères min., au moins 1 majuscule et 1 chiffre"
+            error={errors.password?.message}
+            rightIcon={
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            }
+            {...register("password")}
+          />
+
+          <Input
+            label="Confirmer le mot de passe"
+            type={showPassword ? "text" : "password"}
+            placeholder="••••••••"
+            error={errors.confirmPassword?.message}
+            {...register("confirmPassword")}
+          />
+
+          {/* Section Accordéon Facultative : École & Parcours */}
+          <div className="pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => setShowAcademicFields(!showAcademicFields)}
+              className="w-full py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center justify-between text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2 text-slate-800">
+                <GraduationCap size={15} className="text-blue-600" />
+                Renseigner mon école &amp; filière (Facultatif)
+              </span>
+              {showAcademicFields ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+
+            {showAcademicFields && (
+              <div className="mt-3 p-4 bg-slate-50/70 rounded-2xl border border-slate-200/70 space-y-3.5 animate-in fade-in-50 duration-150">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    École ou Université
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Université de Lomé, ESGIS, Université de Kara..."
+                    className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                    {...register("school")}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                      Domaine d&apos;études
+                    </label>
+                    <input
+                      type="text"
+                      list="registerDomainsList"
+                      placeholder="Ex: Informatique, Droit..."
+                      className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                      {...register("studyDomain")}
+                    />
+                    <datalist id="registerDomainsList">
+                      {STUDY_DOMAINS.map((d) => (
+                        <option key={d} value={d} />
+                      ))}
+                    </datalist>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                      Spécialité / Filière
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ex: Génie Logiciel, Finance..."
+                      className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                      {...register("specialty")}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                      Niveau / Mention
+                    </label>
+                    <input
+                      type="text"
+                      list="registerLevelsList"
+                      placeholder="Ex: Licence 2, Master 1..."
+                      className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                      {...register("degreeLevel")}
+                    />
+                    <datalist id="registerLevelsList">
+                      {DEGREE_LEVELS.map((lvl) => (
+                        <option key={lvl} value={lvl} />
+                      ))}
+                    </datalist>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                      Compétences clés
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ex: React, Python, Gestion de projet..."
+                      className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
+                      {...register("skills")}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="pt-2">
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full font-semibold gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs cursor-pointer"
+              loading={isSubmitting}
+            >
+              <UserPlus size={16} />
+              Créer mon compte
+            </Button>
+          </div>
+        </form>
+
+        <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center gap-2 text-[11px] text-slate-400">
+          <CheckCircle2 size={13} className="text-emerald-500" />
+          <span>Inscription 100% gratuite et sécurisée pour les étudiants du Togo</span>
+        </div>
+      </div>
+    </div>
+  );
+}

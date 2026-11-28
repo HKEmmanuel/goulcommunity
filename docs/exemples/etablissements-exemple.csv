@@ -1,0 +1,7 @@
+﻿name;acronym;country;countryName;city;type;website;foundedYear;description;longDescription;address;phone;email
+"Université de Lomé";"UL";"TG";"Togo";"Lomé";"UNIVERSITE_PUBLIQUE";"https://univ-lome.tg";"1970";"Première université publique du Togo.";"Pôle d'excellence en formation et recherche en Afrique de l'Ouest.";"Boulevard Eyadéma, Lomé";"+228 22 25 30 00";"contact@univ-lome.tg"
+"Université de Kara";"UK";"TG";"Togo";"Kara";"UNIVERSITE_PUBLIQUE";"";"2004";"Deuxième université publique du Togo.";"";"";"";""
+"ESGIS Togo";"ESGIS";"TG";"Togo";"Lomé";"GRANDE_ECOLE";"https://esgis.org";"1994";"École supérieure de gestion, d'informatique et des sciences.";"";"";"";""
+"Institut Supérieur de Technologie";"IST";"TG";"Togo";"Lomé";"INSTITUT_SUPERIEUR";"";"";"Institut spécialisé dans les formations industrielles et technologiques.";"";"";"";""
+"Université d'Abomey-Calavi";"UAC";"BJ";"Bénin";"Abomey-Calavi";"UNIVERSITE_PUBLIQUE";"";"1970";"La plus grande université publique du Bénin.";"";"";"";""
+"Université Cheikh Anta Diop";"UCAD";"SN";"Sénégal";"Dakar";"UNIVERSITE_PUBLIQUE";"";"1957";"Université publique de Dakar.";"";"";"";""

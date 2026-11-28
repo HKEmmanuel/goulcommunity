@@ -1,0 +1,1682 @@
+{
+  "exportedAt": "2026-11-21T07:05:33.272Z",
+  "source": "file:./dev.db",
+  "tables": {
+    "users": [
+      {
+        "id": "cmw388hv9000is558aq0h620z",
+        "email": "admin@goulcommunity.tg",
+        "username": "admin_general",
+        "passwordHash": "$2a$10$Az2X4S4/0F0BhFWZ8KdT7ed9j5l4pHUtQPH5pJPl.lCIyOsA5rWQi",
+        "firstName": "Edem",
+        "lastName": "Koudossou",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "SUPER_ADMIN",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-05T07:31:16.725Z",
+        "updatedAt": "2026-11-14T16:35:21.374Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmw388hve000js558qm6pzysi",
+        "email": "amadou@demo.tg",
+        "username": "amadou_tg",
+        "passwordHash": "$2a$10$qw7Ok60dllvtAxBvfmviGeUjqdK3zAQkpD5CGXEBEYfQdCc5rYA5m",
+        "firstName": "Amadou",
+        "lastName": "Ballo",
+        "avatar": null,
+        "bio": "Étudiant passionné par la tech et l'intelligence artificielle.",
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "STUDENT",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-05T07:31:16.731Z",
+        "updatedAt": "2026-11-14T16:49:39.916Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmw388hvo000ks558sr6tbet9",
+        "email": "aicha@demo.tg",
+        "username": "aicha_tg",
+        "passwordHash": "$2a$10$qw7Ok60dllvtAxBvfmviGeUjqdK3zAQkpD5CGXEBEYfQdCc5rYA5m",
+        "firstName": "Aïcha",
+        "lastName": "Lawson",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "USER",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-05T07:31:16.740Z",
+        "updatedAt": "2026-11-05T07:31:16.740Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmw388hvt000ls558xaci4azw",
+        "email": "kofi@demo.tg",
+        "username": "kofi_mensah",
+        "passwordHash": "$2a$10$4qjWD/dF59YmtONQDbP/tep5xgFXrATqeynwCjCpZmxwI4sFn/3wS",
+        "firstName": "Kofi",
+        "lastName": "Mensah",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "USER",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-05T07:31:16.746Z",
+        "updatedAt": "2026-11-14T12:08:40.686Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmwgjl3rh0000s5f47cugxq4g",
+        "email": "houndjinouemmanuel@gmail.com",
+        "username": "hkemmanuel",
+        "passwordHash": "$2a$12$qjTpz8ebi9cMgvEX5ZbN1.5hc3f/n50ngDX2e16X2G1c04xj0r3pu",
+        "firstName": "Emmanuel",
+        "lastName": "Houndjinou",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": null,
+        "phone": null,
+        "systemRole": "SUPER_ADMIN",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-14T15:10:01.037Z",
+        "updatedAt": "2026-11-14T15:54:29.612Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmwgn592l0000s5awlpl7dnm9",
+        "email": "recteur@univ-lome.tg",
+        "username": "recteur_ul",
+        "passwordHash": "$2a$10$PT3uCWK06jZbOYkxkE9lNO9twuDKF6.u2X8MLVm2PBLln.bcRwJMu",
+        "firstName": "Prof. Komla",
+        "lastName": "Kokoroko",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "INSTITUTION_ADMIN",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-14T16:49:39.886Z",
+        "updatedAt": "2026-11-14T16:49:39.886Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmwgn592y0003s5awxxwabowl",
+        "email": "president.techclub@esgis.org",
+        "username": "farida_techclub",
+        "passwordHash": "$2a$10$CXcfD/iz0ybwGhD/u3wja.wa7AtE07bQPWn0sgWZo6vunjTMWfZ12",
+        "firstName": "Farida",
+        "lastName": "Agbavon",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "CLUB_LEADER",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-14T16:49:39.898Z",
+        "updatedAt": "2026-11-14T16:49:39.898Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmwgn59350006s5aw0ogcj9yr",
+        "email": "tresorier.robotique@univ-lome.tg",
+        "username": "kodjo_tresor",
+        "passwordHash": "$2a$10$OfWfU48BFgmbNSk7P7ddyurOW2/1d9YuihpLudpsxYN00ToxmYubW",
+        "firstName": "Kodjo",
+        "lastName": "Mensah",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "CLUB_LEADER",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-14T16:49:39.905Z",
+        "updatedAt": "2026-11-14T16:49:39.905Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      },
+      {
+        "id": "cmwgn593c0009s5aw42371mib",
+        "email": "moderateur@goulcommunity.tg",
+        "username": "amina_modo",
+        "passwordHash": "$2a$10$I3pWvOHwFu6ZcOHQ4ZPslO4ovbWkvmPXlxhxyEEcD32WEiMrtMtWW",
+        "firstName": "Amina",
+        "lastName": "Touré",
+        "avatar": null,
+        "bio": null,
+        "country": "TG",
+        "city": "Lomé",
+        "phone": null,
+        "systemRole": "MODERATOR",
+        "isActive": true,
+        "emailVerified": null,
+        "createdAt": "2026-11-14T16:49:39.913Z",
+        "updatedAt": "2026-11-14T16:49:39.913Z",
+        "school": null,
+        "studyDomain": null,
+        "specialty": null,
+        "degreeLevel": null,
+        "academicYear": null,
+        "educations": null,
+        "skills": null,
+        "experiences": null,
+        "linkedinUrl": null,
+        "githubUrl": null
+      }
+    ],
+    "categories": [
+      {
+        "id": "cmw388hjy000bs558tbyxev7c",
+        "name": "Université Publique",
+        "slug": "universite-publique",
+        "type": "INSTITUTION",
+        "description": null,
+        "color": "#1E3A5F",
+        "createdAt": "2026-11-05T07:31:16.318Z"
+      },
+      {
+        "id": "cmw388hk4000cs558tqucm4vc",
+        "name": "Grande École Privée",
+        "slug": "grande-ecole-privee",
+        "type": "INSTITUTION",
+        "description": null,
+        "color": "#2E5494",
+        "createdAt": "2026-11-05T07:31:16.325Z"
+      },
+      {
+        "id": "cmw388hka000ds558x655636j",
+        "name": "Institut Spécialisé",
+        "slug": "institut-specialise",
+        "type": "INSTITUTION",
+        "description": null,
+        "color": "#3B82F6",
+        "createdAt": "2026-11-05T07:31:16.330Z"
+      },
+      {
+        "id": "cmw388hkf000es558b4cyyyrj",
+        "name": "Tech & Innovation",
+        "slug": "tech-innovation",
+        "type": "CLUB",
+        "description": null,
+        "color": "#3B82F6",
+        "createdAt": "2026-11-05T07:31:16.336Z"
+      },
+      {
+        "id": "cmw388hkk000fs558ims0qc5u",
+        "name": "Entrepreneuriat & Leadership",
+        "slug": "entrepreneuriat-leadership",
+        "type": "CLUB",
+        "description": null,
+        "color": "#F97316",
+        "createdAt": "2026-11-05T07:31:16.341Z"
+      },
+      {
+        "id": "cmw388hkr000gs558k3ao3jmu",
+        "name": "Sport & Bien-être",
+        "slug": "sport-bien-etre",
+        "type": "CLUB",
+        "description": null,
+        "color": "#22C55E",
+        "createdAt": "2026-11-05T07:31:16.347Z"
+      },
+      {
+        "id": "cmw388hky000hs5586ev0o40t",
+        "name": "Culture & Débat",
+        "slug": "culture-debat",
+        "type": "CLUB",
+        "description": null,
+        "color": "#A855F7",
+        "createdAt": "2026-11-05T07:31:16.355Z"
+      }
+    ],
+    "institutions": [
+      {
+        "id": "cmw388hvz000ns558ekc2w92b",
+        "name": "Université de Lomé (UL)",
+        "slug": "universite-de-lome",
+        "logo": null,
+        "coverImage": null,
+        "description": "Première université publique du Togo, pôle d'excellence en formation et recherche en Afrique de l'Ouest.",
+        "longDescription": null,
+        "type": "UNIVERSITE_PUBLIQUE",
+        "motto": null,
+        "foundedYear": 1970,
+        "accreditations": null,
+        "campusList": null,
+        "faculties": "Faculté des Sciences (FDS), Faculté de Droit (FDD), Faculté des Sciences de la Santé (FSS), École Nationale Supérieure d'Ingénieurs (ENSI), Centre d'Excellence Régional sur les Villes Durables (CERViDA-DOUNEDON)",
+        "address": "Boulevard Eyadéma, Lomé, Togo",
+        "city": "Lomé",
+        "country": "TG",
+        "phone": "+228 22 25 30 00",
+        "email": "contact@univ-lome.tg",
+        "website": "https://univ-lome.tg",
+        "socialLinks": null,
+        "programs": "[\"Licence Génie Logiciel\",\"Master Intelligence Artificielle\",\"Doctorat en Sciences\",\"Licence Droit des Affaires\"]",
+        "domains": "[\"Sciences & Technologies\",\"Droit & Sciences Politiques\",\"Médecine\",\"Lettres & Sciences Humaines\"]",
+        "verificationStatus": "VERIFIED",
+        "isActive": true,
+        "categoryId": "cmw388hjy000bs558tbyxev7c",
+        "subscriberCount": 1420,
+        "createdAt": "2026-11-05T07:31:16.751Z",
+        "updatedAt": "2026-11-15T00:48:50.064Z"
+      },
+      {
+        "id": "cmw388hw6000ps5583jalixp9",
+        "name": "ESGIS Togo",
+        "slug": "esgis-togo",
+        "logo": null,
+        "coverImage": null,
+        "description": "École Supérieure de Gestion, d'Informatique et des Sciences. Formation des cadres et ingénieurs de demain.",
+        "longDescription": null,
+        "type": "GRANDE_ECOLE",
+        "motto": null,
+        "foundedYear": 1994,
+        "accreditations": null,
+        "campusList": null,
+        "faculties": "Département Génie Logiciel & Réseaux, Département Sciences Économiques et de Gestion",
+        "address": "Quartier Adidogomé, Lomé, Togo",
+        "city": "Lomé",
+        "country": "TG",
+        "phone": "+228 22 51 00 00",
+        "email": "info@esgis.org",
+        "website": "https://esgis.org",
+        "socialLinks": null,
+        "programs": "[\"Master Systèmes d'Information\",\"Licence Informatique\",\"MBA Management\"]",
+        "domains": "[\"Informatique & Réseaux\",\"Management & Gestion\",\"Télécommunications\"]",
+        "verificationStatus": "UNVERIFIED",
+        "isActive": true,
+        "categoryId": "cmw388hk4000cs558tqucm4vc",
+        "subscriberCount": 891,
+        "createdAt": "2026-11-05T07:31:16.758Z",
+        "updatedAt": "2026-11-15T00:48:50.065Z"
+      },
+      {
+        "id": "cmw388hwc000rs558fs1exv5d",
+        "name": "IST-Togo (Institut Supérieur de Technologie)",
+        "slug": "ist-togo",
+        "logo": null,
+        "coverImage": null,
+        "description": "Institut spécialisé dans les formations industrielles, technologiques et télécoms de pointe.",
+        "longDescription": null,
+        "type": null,
+        "motto": null,
+        "foundedYear": null,
+        "accreditations": null,
+        "campusList": null,
+        "faculties": null,
+        "address": "Bè-Kpota, Lomé, Togo",
+        "city": "Lomé",
+        "country": "TG",
+        "phone": "+228 22 21 00 00",
+        "email": "direction@ist-togo.tg",
+        "website": null,
+        "socialLinks": null,
+        "programs": "[\"BTS Électrotechnique\",\"Licence Pro Maintenance\"]",
+        "domains": "[\"Électronique\",\"Génie Civil\",\"Réseaux\"]",
+        "verificationStatus": "UNVERIFIED",
+        "isActive": true,
+        "categoryId": "cmw388hka000ds558x655636j",
+        "subscriberCount": 450,
+        "createdAt": "2026-11-05T07:31:16.764Z",
+        "updatedAt": "2026-11-14T12:07:09.667Z"
+      },
+      {
+        "id": "cmw388hwi000ts558b1xmi7j4",
+        "name": "Université de Kara (UK)",
+        "slug": "universite-de-kara",
+        "logo": null,
+        "coverImage": null,
+        "description": "Deuxième université publique du Togo, engagée pour le développement des sciences et de l'innovation.",
+        "longDescription": null,
+        "type": "UNIVERSITE_PUBLIQUE",
+        "motto": null,
+        "foundedYear": 2004,
+        "accreditations": null,
+        "campusList": null,
+        "faculties": "Faculté des Sciences Économiques et de Gestion, Faculté de Droit et des Sciences Politiques, Faculté des Sciences de la Santé, Institut Supérieur des Métiers de l'Agriculture (ISMA)",
+        "address": "Kara, Région de la Kara, Togo",
+        "city": "Kara",
+        "country": "TG",
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "programs": "[\"Licence Agronomie Tropicale\",\"Master Économie du Développement\",\"Doctorat Droit Public\",\"Licence Santé Communautaire\"]",
+        "domains": "[\"Sciences Économiques & Gestion\",\"Agronomie & Environnement\",\"Sciences de la Santé\",\"Droit & Sciences Politiques\"]",
+        "verificationStatus": "VERIFIED",
+        "isActive": true,
+        "categoryId": "cmw388hjy000bs558tbyxev7c",
+        "subscriberCount": 680,
+        "createdAt": "2026-11-05T07:31:16.770Z",
+        "updatedAt": "2026-11-15T00:48:50.037Z"
+      },
+      {
+        "id": "cmw388hwn000vs558sunmuna9",
+        "name": "ESAG-NDE",
+        "slug": "esag-nde",
+        "logo": null,
+        "coverImage": null,
+        "description": "École Supérieure d'Administration et de Gestion Notre-Dame de l'Église.",
+        "longDescription": null,
+        "type": "GRANDE_ECOLE",
+        "motto": null,
+        "foundedYear": 1986,
+        "accreditations": null,
+        "campusList": null,
+        "faculties": "Département Comptabilité & Gestion, Pôle Finance de Marché, Centre de Formation Professionnelle",
+        "address": null,
+        "city": "Lomé",
+        "country": "TG",
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "programs": "[\"BTS Comptabilité et Gestion des Organisations\",\"Licence Banque & Finance\",\"Master Audit et Contrôle de Gestion\",\"Master Marketing Stratégique\"]",
+        "domains": "[\"Sciences de Gestion\",\"Banque & Finance\",\"Comptabilité & Audit\",\"Marketing & Communication\"]",
+        "verificationStatus": "UNVERIFIED",
+        "isActive": true,
+        "categoryId": "cmw388hk4000cs558tqucm4vc",
+        "subscriberCount": 310,
+        "createdAt": "2026-11-05T07:31:16.776Z",
+        "updatedAt": "2026-11-15T00:48:50.059Z"
+      },
+      {
+        "id": "cmwghkibs0001s5c08qldrczo",
+        "name": "Université d'Abomey-Calavi (UAC)",
+        "slug": "universite-abomey-calavi",
+        "logo": null,
+        "coverImage": null,
+        "description": "La plus grande université publique du Bénin.",
+        "longDescription": null,
+        "type": "UNIVERSITE_PUBLIQUE",
+        "motto": null,
+        "foundedYear": 1970,
+        "accreditations": null,
+        "campusList": null,
+        "faculties": "Faculté des Sciences et Techniques (FAST), Faculté des Sciences de la Santé (FSS), Faculté de Droit et de Science Politique (FADESP), Faculté des Sciences Agronomiques (FSA), Institut de Mathématiques et de Sciences Physiques (IMSP)",
+        "address": null,
+        "city": "Abomey-Calavi",
+        "country": "BJ",
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "programs": "[\"Licence Informatique et Télécommunications\",\"Doctorat d'État en Médecine Humaine\",\"Diplôme d'Ingénieur Agronome\",\"Master Droit International\",\"Licence Biologie\"]",
+        "domains": "[\"Sciences & Technologies\",\"Médecine & Pharmacie\",\"Agronomie & Agroforesterie\",\"Droit & Sciences Politiques\",\"Informatique & Télécoms\"]",
+        "verificationStatus": "VERIFIED",
+        "isActive": true,
+        "categoryId": "cmw388hjy000bs558tbyxev7c",
+        "subscriberCount": 0,
+        "createdAt": "2026-11-14T14:13:34.019Z",
+        "updatedAt": "2026-11-15T00:48:50.061Z"
+      }
+    ],
+    "clubs": [
+      {
+        "id": "cmw388hws000xs558wp9fom4c",
+        "name": "Club Informatique ESGIS (TechClub)",
+        "slug": "techclub-esgis",
+        "logo": "/uploads/1794660394992_b691e_GC_LOGO.png",
+        "coverImage": "/uploads/1794660402206_iorqc_Gemini_Generated_Image_311nbw3.png",
+        "description": "Communauté des étudiants passionnés de programmation, hackathons et sécurité informatique.",
+        "longDescription": null,
+        "motto": null,
+        "foundedYear": null,
+        "meetingPlace": null,
+        "meetingSchedule": null,
+        "membershipFee": null,
+        "targetAudience": null,
+        "registrationNumber": null,
+        "categoryId": "cmw388hkf000es558b4cyyyrj",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "isOfficial": true,
+        "verificationStatus": "VERIFIED",
+        "isActive": true,
+        "country": null,
+        "city": null,
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "subscriberCount": 341,
+        "createdAt": "2026-11-05T07:31:16.781Z",
+        "updatedAt": "2026-11-14T12:47:58.545Z",
+        "parentClubId": null
+      },
+      {
+        "id": "cmw388hwy000zs558q0alpz54",
+        "name": "Club Entrepreneuriat ESGIS",
+        "slug": "entrepreneuriat-esgis",
+        "logo": null,
+        "coverImage": null,
+        "description": "Incubateur d'idées, networking et accompagnement des projets de startups étudiantes.",
+        "longDescription": null,
+        "motto": null,
+        "foundedYear": null,
+        "meetingPlace": null,
+        "meetingSchedule": null,
+        "membershipFee": null,
+        "targetAudience": null,
+        "registrationNumber": null,
+        "categoryId": "cmw388hkk000fs558ims0qc5u",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "isOfficial": true,
+        "verificationStatus": "VERIFIED",
+        "isActive": true,
+        "country": null,
+        "city": null,
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "subscriberCount": 220,
+        "createdAt": "2026-11-05T07:31:16.787Z",
+        "updatedAt": "2026-11-05T07:31:16.787Z",
+        "parentClubId": null
+      },
+      {
+        "id": "cmw388hx80011s558b40a6kby",
+        "name": "Club Football ESGIS",
+        "slug": "football-esgis",
+        "logo": null,
+        "coverImage": null,
+        "description": "Équipe sportive et organisation des tournois inter-universitaires de football.",
+        "longDescription": null,
+        "motto": null,
+        "foundedYear": null,
+        "meetingPlace": null,
+        "meetingSchedule": null,
+        "membershipFee": null,
+        "targetAudience": null,
+        "registrationNumber": null,
+        "categoryId": "cmw388hkr000gs558k3ao3jmu",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "isOfficial": false,
+        "verificationStatus": "UNVERIFIED",
+        "isActive": true,
+        "country": null,
+        "city": null,
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "subscriberCount": 110,
+        "createdAt": "2026-11-05T07:31:16.796Z",
+        "updatedAt": "2026-11-05T07:31:16.796Z",
+        "parentClubId": null
+      },
+      {
+        "id": "cmw388hxh0013s558tg906mkd",
+        "name": "Club Robotique & IoT Université de Lomé",
+        "slug": "robotique-ul",
+        "logo": null,
+        "coverImage": null,
+        "description": "Conception de robots, systèmes embarqués et projets d'automatisation à l'Université de Lomé.",
+        "longDescription": null,
+        "motto": null,
+        "foundedYear": null,
+        "meetingPlace": null,
+        "meetingSchedule": null,
+        "membershipFee": null,
+        "targetAudience": null,
+        "registrationNumber": null,
+        "categoryId": "cmw388hkf000es558b4cyyyrj",
+        "institutionId": "cmw388hvz000ns558ekc2w92b",
+        "isOfficial": true,
+        "verificationStatus": "VERIFIED",
+        "isActive": true,
+        "country": null,
+        "city": null,
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "subscriberCount": 512,
+        "createdAt": "2026-11-05T07:31:16.805Z",
+        "updatedAt": "2026-11-05T07:31:16.805Z",
+        "parentClubId": null
+      },
+      {
+        "id": "cmw388hxt0015s558wwg49kz6",
+        "name": "Club d'Éloquence et Débats UL",
+        "slug": "eloquence-ul",
+        "logo": null,
+        "coverImage": null,
+        "description": "Art oratoire, concours de plaidoiries et joutes verbales à l'Université de Lomé.",
+        "longDescription": null,
+        "motto": null,
+        "foundedYear": null,
+        "meetingPlace": null,
+        "meetingSchedule": null,
+        "membershipFee": null,
+        "targetAudience": null,
+        "registrationNumber": null,
+        "categoryId": "cmw388hky000hs5586ev0o40t",
+        "institutionId": "cmw388hvz000ns558ekc2w92b",
+        "isOfficial": true,
+        "verificationStatus": "VERIFIED",
+        "isActive": true,
+        "country": null,
+        "city": null,
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "subscriberCount": 380,
+        "createdAt": "2026-11-05T07:31:16.817Z",
+        "updatedAt": "2026-11-05T07:31:16.817Z",
+        "parentClubId": null
+      },
+      {
+        "id": "cmwgg35m5000ls55smvbig2s4",
+        "name": "ART ORATOIRE",
+        "slug": "art-oratoire",
+        "logo": null,
+        "coverImage": null,
+        "description": "L'art oratoire est la maîtrise de la prise de parole en public pour convaincre, émouvoir ou informer un auditoire. Il repose sur l'harmonie entre la structure du discours, le choix des mots et l'expression corporelle de l'orateur.",
+        "longDescription": null,
+        "motto": null,
+        "foundedYear": null,
+        "meetingPlace": null,
+        "meetingSchedule": null,
+        "membershipFee": null,
+        "targetAudience": null,
+        "registrationNumber": null,
+        "categoryId": null,
+        "institutionId": null,
+        "isOfficial": false,
+        "verificationStatus": "UNVERIFIED",
+        "isActive": true,
+        "country": null,
+        "city": null,
+        "phone": null,
+        "email": null,
+        "website": null,
+        "socialLinks": null,
+        "subscriberCount": 0,
+        "createdAt": "2026-11-14T13:32:04.781Z",
+        "updatedAt": "2026-11-14T13:32:04.781Z",
+        "parentClubId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "cmw388hgm0007s558d414sf31",
+        "key": "SUPER_ADMIN",
+        "name": "Administrateur Général",
+        "description": "Contrôle global et souverain de la plateforme GOULCOMMUNITY"
+      },
+      {
+        "id": "cmw388hgw0008s558ej9zecqg",
+        "key": "INSTITUTION_OWNER",
+        "name": "Recteur / Président (Direction Suprême)",
+        "description": "Représentant légal certifié, autorité suprême de l'établissement"
+      },
+      {
+        "id": "cmw388hh30009s558b9unhmjs",
+        "key": "INSTITUTION_MANAGER",
+        "name": "Doyen / Gestionnaire Académique",
+        "description": "Gestion administrative, filières et communications de l'établissement"
+      },
+      {
+        "id": "cmw388hhb000as558ktrzrgmn",
+        "key": "CLUB_MANAGER",
+        "name": "Gestionnaire de Club",
+        "description": "Rôle de gestion globale d'un club universitaire (compatible historique)"
+      },
+      {
+        "id": "cmwgmhazp000cs5m4d1p0hleg",
+        "key": "INSTITUTION_STUDENT_AFFAIRS",
+        "name": "Directeur de la Vie Étudiante",
+        "description": "Supervision des clubs officiels, agrément des associations et validation des affiliations"
+      },
+      {
+        "id": "cmwgmhazy000ds5m40evayemm",
+        "key": "INSTITUTION_COMMUNICATION",
+        "name": "Chargé de Communication Officielle",
+        "description": "Rédaction et diffusion des actualités et communiqués officiels"
+      },
+      {
+        "id": "cmwgmhb07000es5m4v3q1torm",
+        "key": "CLUB_PRESIDENT",
+        "name": "Président du Club",
+        "description": "Président du bureau exécutif, contrôle total du club et de ses affiliations"
+      },
+      {
+        "id": "cmwgmhb0j000fs5m4f47g4f1u",
+        "key": "CLUB_VICE_PRESIDENT",
+        "name": "Vice-Président",
+        "description": "Assiste le président et assure la coordination opérationnelle"
+      },
+      {
+        "id": "cmwgmhb0t000gs5m4d6uh0129",
+        "key": "CLUB_SECRETARY",
+        "name": "Secrétaire Général",
+        "description": "Administration, tenue des registres, PV et gestion des membres"
+      },
+      {
+        "id": "cmwgmhb0z000hs5m43yr4kh48",
+        "key": "CLUB_TREASURER",
+        "name": "Trésorier Général",
+        "description": "Gestion des finances, trésorerie, cotisations et budgets des événements"
+      },
+      {
+        "id": "cmwgmhb13000is5m467zl3yru",
+        "key": "CLUB_COMMUNICATION",
+        "name": "Responsable Communication & Événements",
+        "description": "Diffusion des annonces, couverture des événements et animation des flux"
+      },
+      {
+        "id": "cmwgmhb18000js5m4j9go7th9",
+        "key": "CLUB_MODERATOR",
+        "name": "Modérateur & Animateur",
+        "description": "Modération des publications et animation des échanges de la communauté"
+      },
+      {
+        "id": "cmwgmhb1b000ks5m4s3poj643",
+        "key": "CLUB_MEMBER",
+        "name": "Membre Actif du Club",
+        "description": "Membre officiel enregistré ayant accès aux activités internes"
+      }
+    ],
+    "permissions": [
+      {
+        "id": "cmw388hcv0000s5588b3oidg6",
+        "key": "SEND_ANNOUNCEMENT",
+        "name": "Diffuser des annonces",
+        "description": "Diffuser des alertes et communications urgentes"
+      },
+      {
+        "id": "cmw388hcv0005s558g20ah0z4",
+        "key": "MODERATE",
+        "name": "Modérer les contenus",
+        "description": "Modérer les publications et signalements"
+      },
+      {
+        "id": "cmw388hcv0004s5588128vi7b",
+        "key": "MANAGE_INFO",
+        "name": "Modifier les informations de page",
+        "description": "Modifier le profil, description, logo et coordonnées"
+      },
+      {
+        "id": "cmw388hcv0001s5580nzazp6a",
+        "key": "MANAGE_ACCESS",
+        "name": "Gérer les rôles et accès",
+        "description": "Attribuer ou révoquer des rôles sur la page"
+      },
+      {
+        "id": "cmw388hcw0006s5582haxgcni",
+        "key": "VIEW_STATS",
+        "name": "Consulter les statistiques",
+        "description": "Consulter l'audience et le nombre d'abonnés"
+      },
+      {
+        "id": "cmw388hcv0002s5587usbb6r0",
+        "key": "PUBLISH_POST",
+        "name": "Publier du contenu",
+        "description": "Créer des actualités et événements"
+      },
+      {
+        "id": "cmw388hcv0003s558100sj0zi",
+        "key": "MANAGE_MEMBERS",
+        "name": "Gérer les membres",
+        "description": "Inscrire, valider ou retirer des membres"
+      },
+      {
+        "id": "cmwgmhayc0007s5m4yjueb49g",
+        "key": "MANAGE_FINANCES",
+        "name": "Gérer les finances et budgets",
+        "description": "Suivre les cotisations, dépenses et budgets"
+      },
+      {
+        "id": "cmwgmhaye0008s5m4bku53xxg",
+        "key": "VALIDATE_AFFILIATION",
+        "name": "Valider les affiliations",
+        "description": "Valider ou rejeter les demandes de rattachement"
+      }
+    ],
+    "role_permissions": [
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmw388hcv0001s5580nzazp6a"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmw388hcv0005s558g20ah0z4"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmwgmhayc0007s5m4yjueb49g"
+      },
+      {
+        "roleId": "cmw388hgm0007s558d414sf31",
+        "permissionId": "cmwgmhaye0008s5m4bku53xxg"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmw388hcv0001s5580nzazp6a"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmw388hcv0005s558g20ah0z4"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmwgmhayc0007s5m4yjueb49g"
+      },
+      {
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "permissionId": "cmwgmhaye0008s5m4bku53xxg"
+      },
+      {
+        "roleId": "cmw388hh30009s558b9unhmjs",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmw388hh30009s558b9unhmjs",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmw388hh30009s558b9unhmjs",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmw388hh30009s558b9unhmjs",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmw388hh30009s558b9unhmjs",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmw388hh30009s558b9unhmjs",
+        "permissionId": "cmw388hcv0005s558g20ah0z4"
+      },
+      {
+        "roleId": "cmwgmhazp000cs5m4d1p0hleg",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmwgmhazp000cs5m4d1p0hleg",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmwgmhazp000cs5m4d1p0hleg",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmwgmhazp000cs5m4d1p0hleg",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmwgmhazp000cs5m4d1p0hleg",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhazp000cs5m4d1p0hleg",
+        "permissionId": "cmwgmhaye0008s5m4bku53xxg"
+      },
+      {
+        "roleId": "cmwgmhazy000ds5m40evayemm",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmwgmhazy000ds5m40evayemm",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmwgmhazy000ds5m40evayemm",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmw388hcv0001s5580nzazp6a"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmw388hcv0005s558g20ah0z4"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmwgmhayc0007s5m4yjueb49g"
+      },
+      {
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "permissionId": "cmwgmhaye0008s5m4bku53xxg"
+      },
+      {
+        "roleId": "cmwgmhb0j000fs5m4f47g4f1u",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmwgmhb0j000fs5m4f47g4f1u",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmwgmhb0j000fs5m4f47g4f1u",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmwgmhb0j000fs5m4f47g4f1u",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmwgmhb0j000fs5m4f47g4f1u",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhb0j000fs5m4f47g4f1u",
+        "permissionId": "cmw388hcv0005s558g20ah0z4"
+      },
+      {
+        "roleId": "cmwgmhb0t000gs5m4d6uh0129",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmwgmhb0t000gs5m4d6uh0129",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmwgmhb0t000gs5m4d6uh0129",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmwgmhb0t000gs5m4d6uh0129",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhb0z000hs5m43yr4kh48",
+        "permissionId": "cmwgmhayc0007s5m4yjueb49g"
+      },
+      {
+        "roleId": "cmwgmhb0z000hs5m43yr4kh48",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhb0z000hs5m43yr4kh48",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmwgmhb13000is5m467zl3yru",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmwgmhb13000is5m467zl3yru",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmwgmhb13000is5m467zl3yru",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhb18000js5m4j9go7th9",
+        "permissionId": "cmw388hcv0005s558g20ah0z4"
+      },
+      {
+        "roleId": "cmwgmhb18000js5m4j9go7th9",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmwgmhb1b000ks5m4s3poj643",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "permissionId": "cmw388hcv0002s5587usbb6r0"
+      },
+      {
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "permissionId": "cmw388hcv0000s5588b3oidg6"
+      },
+      {
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "permissionId": "cmw388hcv0004s5588128vi7b"
+      },
+      {
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "permissionId": "cmw388hcv0003s558100sj0zi"
+      },
+      {
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "permissionId": "cmw388hcv0001s5580nzazp6a"
+      },
+      {
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "permissionId": "cmw388hcw0006s5582haxgcni"
+      },
+      {
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "permissionId": "cmw388hcv0005s558g20ah0z4"
+      }
+    ],
+    "user_page_roles": [
+      {
+        "id": "cmw388hy40017s5581zgxci8a",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "roleId": "cmw388hh30009s558b9unhmjs",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "clubId": null,
+        "invitedById": null,
+        "acceptedAt": "2026-11-05T07:31:16.824Z",
+        "isActive": true,
+        "createdAt": "2026-11-05T07:31:16.828Z",
+        "updatedAt": "2026-11-05T07:31:16.828Z"
+      },
+      {
+        "id": "cmw388hyb0019s558qblj85t8",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hws000xs558wp9fom4c",
+        "invitedById": null,
+        "acceptedAt": "2026-11-05T07:31:16.834Z",
+        "isActive": true,
+        "createdAt": "2026-11-05T07:31:16.836Z",
+        "updatedAt": "2026-11-05T07:31:16.836Z"
+      },
+      {
+        "id": "cmwgg35m7000ns55shx8df96j",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "roleId": "cmw388hhb000as558ktrzrgmn",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmwgg35m5000ls55smvbig2s4",
+        "invitedById": null,
+        "acceptedAt": "2026-11-14T13:32:04.782Z",
+        "isActive": true,
+        "createdAt": "2026-11-14T13:32:04.783Z",
+        "updatedAt": "2026-11-14T13:32:04.783Z"
+      },
+      {
+        "id": "cmwgn592v0002s5awlag43ngt",
+        "userId": "cmwgn592l0000s5awlpl7dnm9",
+        "roleId": "cmw388hgw0008s558ej9zecqg",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hvz000ns558ekc2w92b",
+        "clubId": null,
+        "invitedById": null,
+        "acceptedAt": "2026-11-14T16:49:39.888Z",
+        "isActive": true,
+        "createdAt": "2026-11-14T16:49:39.895Z",
+        "updatedAt": "2026-11-14T16:49:39.895Z"
+      },
+      {
+        "id": "cmwgn59320005s5awggww687r",
+        "userId": "cmwgn592y0003s5awxxwabowl",
+        "roleId": "cmwgmhb07000es5m4v3q1torm",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hws000xs558wp9fom4c",
+        "invitedById": null,
+        "acceptedAt": "2026-11-14T16:49:39.900Z",
+        "isActive": true,
+        "createdAt": "2026-11-14T16:49:39.903Z",
+        "updatedAt": "2026-11-14T16:49:39.903Z"
+      },
+      {
+        "id": "cmwgn593a0008s5awwxo6pih3",
+        "userId": "cmwgn59350006s5aw0ogcj9yr",
+        "roleId": "cmwgmhb0z000hs5m43yr4kh48",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hxh0013s558tg906mkd",
+        "invitedById": null,
+        "acceptedAt": "2026-11-14T16:49:39.907Z",
+        "isActive": true,
+        "createdAt": "2026-11-14T16:49:39.910Z",
+        "updatedAt": "2026-11-14T16:49:39.910Z"
+      },
+      {
+        "id": "cmwgy84c90001s5yku6yn5ibw",
+        "userId": "cmwgjl3rh0000s5f47cugxq4g",
+        "roleId": "cmwgmhazy000ds5m40evayemm",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hvz000ns558ekc2w92b",
+        "clubId": null,
+        "invitedById": "cmwgn592l0000s5awlpl7dnm9",
+        "acceptedAt": "2026-11-14T21:59:49.488Z",
+        "isActive": true,
+        "createdAt": "2026-11-14T21:59:49.492Z",
+        "updatedAt": "2026-11-14T21:59:49.492Z"
+      }
+    ],
+    "user_page_role_permissions": [],
+    "club_affiliation_requests": [
+      {
+        "id": "cmwgehjox0001s55spji9t5qk",
+        "sourceClubId": "cmw388hws000xs558wp9fom4c",
+        "targetType": "CLUB",
+        "targetClubId": "cmw388hwy000zs558q0alpz54",
+        "targetInstitutionId": null,
+        "requestedById": "cmw388hvt000ls558xaci4azw",
+        "status": "CANCELLED",
+        "message": null,
+        "responseNote": null,
+        "createdAt": "2026-11-14T12:47:16.977Z",
+        "updatedAt": "2026-11-14T12:47:29.841Z"
+      }
+    ],
+    "subscriptions": [
+      {
+        "id": "cmw388hyj001bs558znniqpj8",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "clubId": null,
+        "createdAt": "2026-11-05T07:31:16.843Z"
+      },
+      {
+        "id": "cmw388hyr001ds558f1uwcv0q",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hws000xs558wp9fom4c",
+        "createdAt": "2026-11-05T07:31:16.851Z"
+      },
+      {
+        "id": "cmw388hyz001fs5584gyueevk",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hwy000zs558q0alpz54",
+        "createdAt": "2026-11-05T07:31:16.859Z"
+      },
+      {
+        "id": "cmw388hz7001hs558jwsvcw57",
+        "userId": "cmw388hvo000ks558sr6tbet9",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hvz000ns558ekc2w92b",
+        "clubId": null,
+        "createdAt": "2026-11-05T07:31:16.867Z"
+      },
+      {
+        "id": "cmw388hzf001js558619f8kvx",
+        "userId": "cmw388hvo000ks558sr6tbet9",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hxh0013s558tg906mkd",
+        "createdAt": "2026-11-05T07:31:16.875Z"
+      },
+      {
+        "id": "cmwgdpd5d0006s5f4n727wfcu",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hws000xs558wp9fom4c",
+        "createdAt": "2026-11-14T12:25:22.129Z"
+      },
+      {
+        "id": "cmwgesw240003s55s56wpmvvj",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "clubId": null,
+        "createdAt": "2026-11-14T12:56:06.220Z"
+      }
+    ],
+    "posts": [
+      {
+        "id": "cmw388hzn001ls558vn2eqijc",
+        "title": "Rentrée académique 2026-2027 : Calendrier officiel et inscriptions",
+        "content": "La direction de l'ESGIS informe l'ensemble des étudiants que les réinscriptions pour le semestre pair sont ouvertes du 10 au 25 novembre. Veuillez vous munir de votre quitus bancaire.",
+        "image": null,
+        "authorId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "clubId": null,
+        "type": "OFFICIAL",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-05T07:31:16.882Z",
+        "createdAt": "2026-11-05T07:31:16.884Z",
+        "updatedAt": "2026-11-05T07:31:16.884Z"
+      },
+      {
+        "id": "cmw388hzw001ns558ut9qadau",
+        "title": "Hackathon Togo Code Challenge : 48h pour créer l'Afrique de demain",
+        "content": "Le Club Informatique ESGIS organise la 4e édition du Togo Code Challenge le weekend prochain. Thèmes : FinTech, Santé connectée et Éducation. Inscription gratuite pour toutes les universités.",
+        "image": null,
+        "authorId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hws000xs558wp9fom4c",
+        "type": "EVENT",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-05T03:31:16.890Z",
+        "createdAt": "2026-11-05T07:31:16.892Z",
+        "updatedAt": "2026-11-05T07:31:16.892Z"
+      },
+      {
+        "id": "cmw388i03001ps558yib2vz39",
+        "title": "Appel à candidatures : Programme Startup Campus 2026",
+        "content": "Porteurs de projets innovants, venez pitcher votre idée devant un jury d'investisseurs togolais lors de la soirée annuelle de l'entrepreneuriat.",
+        "image": null,
+        "authorId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hwy000zs558q0alpz54",
+        "type": "ANNOUNCEMENT",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-04T07:31:16.898Z",
+        "createdAt": "2026-11-05T07:31:16.900Z",
+        "updatedAt": "2026-11-05T07:31:16.900Z"
+      },
+      {
+        "id": "cmw388i0c001rs558q52vv9g9",
+        "title": "Match amical contre l'Université de Lomé ce samedi",
+        "content": "Venez nombreux encourager l'équipe de football de l'ESGIS au stade omnisports de Lomé.",
+        "image": null,
+        "authorId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hx80011s558b40a6kby",
+        "type": "NEWS",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-03T19:31:16.907Z",
+        "createdAt": "2026-11-05T07:31:16.909Z",
+        "updatedAt": "2026-11-05T07:31:16.909Z"
+      },
+      {
+        "id": "cmw388i0l001ts5580bt3euui",
+        "title": "Université de Lomé : Colloque scientifique international sur l'IA",
+        "content": "L'UL accueille les chercheurs de 15 pays africains pour débattre de l'impact des technologies émergentes sur le développement durable.",
+        "image": null,
+        "authorId": "cmw388hv9000is558aq0h620z",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hvz000ns558ekc2w92b",
+        "clubId": null,
+        "type": "EVENT",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-04T19:31:16.916Z",
+        "createdAt": "2026-11-05T07:31:16.917Z",
+        "updatedAt": "2026-11-05T07:31:16.917Z"
+      },
+      {
+        "id": "cmwgdjevv0001s5f4lq56jee3",
+        "title": "okok",
+        "content": "okokok",
+        "image": "http://localhost:3000",
+        "authorId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hws000xs558wp9fom4c",
+        "type": "OFFICIAL",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-14T12:20:44.430Z",
+        "createdAt": "2026-11-14T12:20:44.443Z",
+        "updatedAt": "2026-11-14T12:20:44.443Z"
+      },
+      {
+        "id": "cmwge2nse0008s5f4zu9n09b2",
+        "title": "Actu campus",
+        "content": "aujourd'hui marque",
+        "image": "[{\"url\":\"/uploads/1794659731702_fg5o4_GC_LOGO.png\",\"type\":\"image\",\"name\":\"GC LOGO.png\",\"size\":950822}]",
+        "authorId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "CLUB",
+        "institutionId": null,
+        "clubId": "cmw388hws000xs558wp9fom4c",
+        "type": "NEWS",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-14T12:35:42.437Z",
+        "createdAt": "2026-11-14T12:35:42.446Z",
+        "updatedAt": "2026-11-14T12:35:42.446Z"
+      },
+      {
+        "id": "cmwgeyqal0007s55sjog7zi0q",
+        "title": "✨ VIENS ILLUMINER LE DANCEFLOOR ! ✨",
+        "content": "Le samedi 14 novembre, prépare-toi à vivre une soirée où l’élégance rencontre la fête ! 🔥\nLe Green Palace  t’ouvre ses portes pour la grande SOIREE DE GALA et l’élection Miss ESGIS 2026. 👑\nAu programme : DJ mix show, prestations artistiques, ambiance électrique et surprises à couper le souffle ! 🎶\n\nEnfile ta plus belle tenue et viens faire briller la piste aux côtés d’une jeunesse ambitieuse et élégante.\n🎟️ Pass étudiant ESGIS : 10 000 F CFA.\n🎟️ Pass public extérieur : 15 000 F CFA.\n📍 Rendez-vous au Green Palace dès 18 h ! Ne te fais pas raconter cette soirée… viens écrire l’histoire avec nous ! 🥂",
+        "image": "[{\"url\":\"/uploads/1794661224274_mtvyg_missesgis.jpeg\",\"type\":\"image\",\"name\":\"missesgis.jpeg\",\"size\":235400},{\"url\":\"/uploads/1794661957021_vepoi_logo_gc.pdf\",\"type\":\"file\",\"name\":\"logo gc.pdf\",\"size\":2093891},{\"url\":\"/uploads/1794661969301_wo448_logo_gc.pdf\",\"type\":\"file\",\"name\":\"logo gc.pdf\",\"size\":2093891}]",
+        "authorId": "cmw388hvt000ls558xaci4azw",
+        "pageType": "INSTITUTION",
+        "institutionId": "cmw388hw6000ps5583jalixp9",
+        "clubId": null,
+        "type": "NEWS",
+        "status": "PUBLISHED",
+        "notifySubscribers": true,
+        "publishedAt": "2026-11-14T13:00:38.683Z",
+        "createdAt": "2026-11-14T13:00:38.686Z",
+        "updatedAt": "2026-11-14T13:13:47.208Z"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "cmw388i0v001vs5587fn82faw",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmw388hzn001ls558vn2eqijc",
+        "type": "ANNOUNCEMENT",
+        "createdAt": "2026-11-05T07:31:16.928Z"
+      },
+      {
+        "id": "cmw388i13001xs558nridi8r8",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmw388hzw001ns558ut9qadau",
+        "type": "EVENT",
+        "createdAt": "2026-11-05T07:31:16.936Z"
+      },
+      {
+        "id": "cmw388i1c001zs558z28oovmv",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmw388i03001ps558yib2vz39",
+        "type": "NEW_POST",
+        "createdAt": "2026-11-05T07:31:16.945Z"
+      },
+      {
+        "id": "cmw388i1k0021s558qbkmyong",
+        "userId": "cmw388hvo000ks558sr6tbet9",
+        "postId": "cmw388i0l001ts5580bt3euui",
+        "type": "EVENT",
+        "createdAt": "2026-11-05T07:31:16.953Z"
+      },
+      {
+        "id": "cmwgdjew20002s5f4t5ea9qvw",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmwgdjevv0001s5f4lq56jee3",
+        "type": "NEW_POST",
+        "createdAt": "2026-11-14T12:20:44.451Z"
+      },
+      {
+        "id": "cmwge2nsk0009s5f48dueg4qh",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmwge2nse0008s5f4zu9n09b2",
+        "type": "NEW_POST",
+        "createdAt": "2026-11-14T12:35:42.453Z"
+      },
+      {
+        "id": "cmwge2nsk000as5f4kty2kgc3",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "postId": "cmwge2nse0008s5f4zu9n09b2",
+        "type": "NEW_POST",
+        "createdAt": "2026-11-14T12:35:42.453Z"
+      },
+      {
+        "id": "cmwgeyqau0008s55sjc6bvrpt",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmwgeyqal0007s55sjog7zi0q",
+        "type": "NEW_POST",
+        "createdAt": "2026-11-14T13:00:38.694Z"
+      },
+      {
+        "id": "cmwgeyqau0009s55seetoxbdt",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "postId": "cmwgeyqal0007s55sjog7zi0q",
+        "type": "NEW_POST",
+        "createdAt": "2026-11-14T13:00:38.694Z"
+      }
+    ],
+    "read_receipts": [
+      {
+        "id": "cmw388i1t0023s558w1jnul4d",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmw388hzn001ls558vn2eqijc",
+        "readAt": "2026-11-05T07:31:16.961Z"
+      },
+      {
+        "id": "cmwge3t5x000es5f48k3pmwpe",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "postId": "cmwge2nse0008s5f4zu9n09b2",
+        "readAt": "2026-11-14T12:36:36.070Z"
+      },
+      {
+        "id": "cmwgez55w000ds55s56447bff",
+        "userId": "cmw388hvt000ls558xaci4azw",
+        "postId": "cmwgeyqal0007s55sjog7zi0q",
+        "readAt": "2026-11-14T13:00:57.956Z"
+      },
+      {
+        "id": "cmwgfhsb4000fs55svf1ph32j",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmwgeyqal0007s55sjog7zi0q",
+        "readAt": "2026-11-14T13:15:27.760Z"
+      },
+      {
+        "id": "cmwlbwbv20001s5s8c29e11ew",
+        "userId": "cmw388hve000js558qm6pzysi",
+        "postId": "cmwge2nse0008s5f4zu9n09b2",
+        "readAt": "2026-11-17T23:33:38.527Z"
+      }
+    ],
+    "reports": [],
+    "audit_logs": [
+      {
+        "id": "cmw388i200025s5589yvszrdh",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "PLATFORM_INITIALIZED",
+        "targetType": "SYSTEM",
+        "targetId": null,
+        "meta": "{\"country\":\"TG\",\"version\":\"1.0.0\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-05T07:31:16.968Z"
+      },
+      {
+        "id": "cmwgd1mnf0001s5t4wa7g1eig",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hwn000vs558sunmuna9",
+        "meta": "{\"verificationStatus\":\"VERIFIED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:06:54.699Z"
+      },
+      {
+        "id": "cmwgd1rip0003s5t4vfxjf6ug",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hwc000rs558fs1exv5d",
+        "meta": "{\"verificationStatus\":\"SUSPENDED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:01.010Z"
+      },
+      {
+        "id": "cmwgd1v690005s5t4al2b4elj",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hwc000rs558fs1exv5d",
+        "meta": "{\"verificationStatus\":\"VERIFIED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:05.745Z"
+      },
+      {
+        "id": "cmwgd1wpn0007s5t4sgy70naq",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hwc000rs558fs1exv5d",
+        "meta": "{\"verificationStatus\":\"SUSPENDED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:07.740Z"
+      },
+      {
+        "id": "cmwgd1y7b0009s5t43p5jm6yu",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hwc000rs558fs1exv5d",
+        "meta": "{\"verificationStatus\":\"UNVERIFIED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:09.672Z"
+      },
+      {
+        "id": "cmwgd2bou000bs5t4z6xa09i2",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hw6000ps5583jalixp9",
+        "meta": "{\"verificationStatus\":\"SUSPENDED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:27.151Z"
+      },
+      {
+        "id": "cmwgd2dle000ds5t44b4vq9rx",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hw6000ps5583jalixp9",
+        "meta": "{\"verificationStatus\":\"UNVERIFIED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:29.618Z"
+      },
+      {
+        "id": "cmwgd2fmb000fs5t45xba0qxi",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hwn000vs558sunmuna9",
+        "meta": "{\"verificationStatus\":\"SUSPENDED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:32.243Z"
+      },
+      {
+        "id": "cmwgd2h90000hs5t4o2drash5",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "INSTITUTION_STATUS_UPDATED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hwn000vs558sunmuna9",
+        "meta": "{\"verificationStatus\":\"UNVERIFIED\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:07:34.357Z"
+      },
+      {
+        "id": "cmwgd3tza000js5t4lr8ohptw",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "USER_STATUS_UPDATED",
+        "targetType": "USER",
+        "targetId": "cmw388hvt000ls558xaci4azw",
+        "meta": "{\"systemRole\":\"SUPER_ADMIN\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:08:37.510Z"
+      },
+      {
+        "id": "cmwgd3wfn000ls5t4578faea5",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "USER_STATUS_UPDATED",
+        "targetType": "USER",
+        "targetId": "cmw388hvt000ls558xaci4azw",
+        "meta": "{\"systemRole\":\"USER\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:08:40.691Z"
+      },
+      {
+        "id": "cmwgdjew90004s5f4bf7sx3py",
+        "actorId": "cmw388hvt000ls558xaci4azw",
+        "action": "POST_CREATED",
+        "targetType": "POST",
+        "targetId": "cmwgdjevv0001s5f4lq56jee3",
+        "meta": "{\"pageType\":\"CLUB\",\"pageId\":\"cmw388hws000xs558wp9fom4c\",\"title\":\"okok\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:20:44.457Z"
+      },
+      {
+        "id": "cmwge2nsq000cs5f4wexis5to",
+        "actorId": "cmw388hvt000ls558xaci4azw",
+        "action": "POST_CREATED",
+        "targetType": "POST",
+        "targetId": "cmwge2nse0008s5f4zu9n09b2",
+        "meta": "{\"pageType\":\"CLUB\",\"pageId\":\"cmw388hws000xs558wp9fom4c\",\"title\":\"Actu campus\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T12:35:42.459Z"
+      },
+      {
+        "id": "cmwgeyqb1000bs55sdv491501",
+        "actorId": "cmw388hvt000ls558xaci4azw",
+        "action": "POST_CREATED",
+        "targetType": "POST",
+        "targetId": "cmwgeyqal0007s55sjog7zi0q",
+        "meta": "{\"pageType\":\"INSTITUTION\",\"pageId\":\"cmw388hw6000ps5583jalixp9\",\"title\":\"✨ VIENS ILLUMINER LE DANCEFLOOR ! ✨\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T13:00:38.702Z"
+      },
+      {
+        "id": "cmwgjl3ro0002s5f44280e8uc",
+        "actorId": "cmwgjl3rh0000s5f47cugxq4g",
+        "action": "USER_REGISTERED",
+        "targetType": "USER",
+        "targetId": "cmwgjl3rh0000s5f47cugxq4g",
+        "meta": null,
+        "ipAddress": null,
+        "createdAt": "2026-11-14T15:10:01.044Z"
+      },
+      {
+        "id": "cmwgl6av60001s5f0oetoosjx",
+        "actorId": "cmw388hv9000is558aq0h620z",
+        "action": "USER_STATUS_UPDATED",
+        "targetType": "USER",
+        "targetId": "cmwgjl3rh0000s5f47cugxq4g",
+        "meta": "{\"systemRole\":\"SUPER_ADMIN\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T15:54:29.632Z"
+      },
+      {
+        "id": "cmwgy84cj0003s5ykje5jb7mb",
+        "actorId": "cmwgn592l0000s5awlpl7dnm9",
+        "action": "ROLE_ASSIGNED",
+        "targetType": "INSTITUTION",
+        "targetId": "cmw388hvz000ns558ekc2w92b",
+        "meta": "{\"invitedUser\":\"houndjinouemmanuel@gmail.com\",\"role\":\"Chargé de Communication Officielle\"}",
+        "ipAddress": null,
+        "createdAt": "2026-11-14T21:59:49.507Z"
+      }
+    ]
+  }
+}
