@@ -106,6 +106,7 @@ export default function AdminInstitutionsPage() {
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importUpdate, setImportUpdate] = useState(false);
   const [importDryRun, setImportDryRun] = useState(false);
+  const [importForce, setImportForce] = useState(false);
   const [importBusy, setImportBusy] = useState(false);
   const [importReport, setImportReport] = useState<{
     message: string;
@@ -114,8 +115,10 @@ export default function AdminInstitutionsPage() {
       created: number;
       updated: number;
       skipped: number;
+      similar: number;
       total: number;
       errors: { line: number; message: string }[];
+      warnings: { line: number; message: string; candidates: string[] }[];
     };
   } | null>(null);
 
@@ -557,6 +560,7 @@ export default function AdminInstitutionsPage() {
       form.append("file", importFile);
       if (importUpdate) form.append("update_existing", "1");
       if (importDryRun) form.append("dry_run", "1");
+      if (importForce) form.append("force_similar", "1");
 
       const res = await fetch("/api/admin/institutions/import", { method: "POST", body: form });
       const data = await res.json();
@@ -1639,6 +1643,19 @@ export default function AdminInstitutionsPage() {
               <label className="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
+                  checked={importForce}
+                  onChange={(e) => setImportForce(e.target.checked)}
+                  className="mt-0.5 rounded border-slate-300"
+                />
+                <span>
+                  Importer quand même les fiches ressemblant à une fiche existante (« Nom » vs
+                  « Nom (SIGLE) »).
+                </span>
+              </label>
+
+              <label className="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
                   checked={importDryRun}
                   onChange={(e) => setImportDryRun(e.target.checked)}
                   className="mt-0.5 rounded border-slate-300"
@@ -1656,8 +1673,25 @@ export default function AdminInstitutionsPage() {
                     {importReport.report.total} ligne(s) · créés{" "}
                     <strong>{importReport.report.created}</strong> · mis à jour{" "}
                     <strong>{importReport.report.updated}</strong> · ignorés{" "}
-                    <strong>{importReport.report.skipped}</strong>
+                    <strong>{importReport.report.skipped}</strong> · doublons probables{" "}
+                    <strong>{importReport.report.similar}</strong>
                   </p>
+
+                  {importReport.report.warnings.length > 0 && (
+                    <div className="max-h-36 overflow-y-auto space-y-1 pt-1 border-t border-amber-200/70">
+                      {importReport.report.warnings.slice(0, 20).map((warning) => (
+                        <p key={warning.line} className="text-amber-700 flex items-start gap-1">
+                          <AlertTriangle size={11} className="mt-0.5 shrink-0" />
+                          Ligne {warning.line} : {warning.message}
+                        </p>
+                      ))}
+                      {importReport.report.warnings.length > 20 && (
+                        <p className="text-slate-500">
+                          … et {importReport.report.warnings.length - 20} autre(s).
+                        </p>
+                      )}
+                    </div>
+                  )}
 
                   {importReport.report.errors.length > 0 && (
                     <div className="max-h-36 overflow-y-auto space-y-1 pt-1">

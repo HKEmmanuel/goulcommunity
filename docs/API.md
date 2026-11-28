@@ -111,7 +111,7 @@ Refus systématiques : rôle hors périmètre, rôle aux permissions supérieure
 | POST | `/admin/users/{id}/roles` | admin | Attribue un rôle système. |
 | DELETE | `/admin/users/{id}/roles` | admin | Repasse en `USER`. |
 | GET | `/admin/institutions` | admin | Filtres `q, verificationStatus, continent, country, city, page, per_page` (50 par défaut, 200 max). Renvoie `{institutions, total, page, perPage, lastPage, stats:{total, countries, cities, verified}, categories}`. `stats` porte sur **tout le catalogue**, jamais sur la page courante. |
-| POST | `/admin/institutions/import` | admin | Import CSV (multipart, champ `file`, 20 Mo max). Colonnes reconnues en français ou anglais ; `name` obligatoire, `country` en ISO 2. Options : `update_existing=1`, `dry_run=1`. Renvoie `{report:{total,created,updated,skipped,errors:[{line,message}]}, dryRun, message}`. Aucune ligne valide n'est perdue à cause d'une ligne invalide. |
+| POST | `/admin/institutions/import` | admin | Import CSV (multipart, champ `file`, 20 Mo max). Colonnes reconnues en français ou anglais ; `name` obligatoire, `country` en ISO 2. Options : `update_existing=1`, `dry_run=1`, `force_similar=1`. Renvoie `{report:{total,created,updated,skipped,similar,errors:[{line,message}],warnings:[{line,message,candidates}]}, dryRun, message}`. Une ligne dont le nom ressemble à une fiche existante (« Nom » vs « Nom (SIGLE) ») est **signalée et non créée**, sauf `force_similar`. Aucune ligne valide n'est perdue à cause d'une ligne invalide. |
 | PATCH | `/admin/institutions/{id}` | admin | Certification / activation. |
 | DELETE | `/admin/institutions/{id}` | admin | Suppression. |
 

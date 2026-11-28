@@ -136,6 +136,54 @@ class InstitutionImportTest extends ApiTestCase
         $this->assertDatabaseMissing('institutions', ['name' => "Ecole Superieure de Gestion, d'Informatique et des Sciences (ESGIS)"]);
     }
 
+    public function test_a_similar_name_is_reported_instead_of_duplicated(): void
+    {
+        Institution::factory()->create([
+            'name' => 'Knowbridge University Institute (Sokodé)',
+            'country' => 'TG',
+            'countryName' => 'Togo',
+        ]);
+
+        Sanctum::actingAs(User::factory()->superAdmin()->create());
+
+        // Même nom sans la parenthèse finale : doublon probable, pas une création.
+        $response = $this->post('/api/v1/admin/institutions/import', [
+            'file' => $this->csv("name,country\nKnowbridge University Institute,TG\n"),
+        ], ['Accept' => 'application/json']);
+
+        $response->assertOk()
+            ->assertJsonPath('report.created', 0)
+            ->assertJsonPath('report.similar', 1);
+
+        $this->assertStringContainsString(
+            'Knowbridge University Institute (Sokodé)',
+            $response->json('report.warnings.0.message')
+        );
+
+        $this->assertDatabaseCount('institutions', 1);
+    }
+
+    public function test_a_similar_name_can_be_forced(): void
+    {
+        Institution::factory()->create([
+            'name' => 'Knowbridge University Institute (Sokodé)',
+            'country' => 'TG',
+            'countryName' => 'Togo',
+        ]);
+
+        Sanctum::actingAs(User::factory()->superAdmin()->create());
+
+        $this->post('/api/v1/admin/institutions/import', [
+            'file' => $this->csv("name,country\nKnowbridge University Institute,TG\n"),
+            'force_similar' => '1',
+        ], ['Accept' => 'application/json'])
+            ->assertOk()
+            ->assertJsonPath('report.created', 1)
+            ->assertJsonPath('report.similar', 0);
+
+        $this->assertDatabaseCount('institutions', 2);
+    }
+
     public function test_a_dry_run_writes_nothing(): void
     {
         Sanctum::actingAs(User::factory()->superAdmin()->create());

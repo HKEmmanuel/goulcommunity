@@ -200,6 +200,12 @@ Points de conception :
 - **doublons** identifiés par (nom normalisé, pays) : ignorés par défaut, mis à
   jour uniquement sur demande, et **jamais vidés** (seuls les champs renseignés
   sont écrits) ;
+- **sigles** : un doublon est aussi reconnu quand le libellé diffère mais que le sigle
+  correspond (« Ecole Supérieure … (ESGIS) » ↔ « ESGIS Togo ») ;
+- **doublons probables** : si le nom sans sa parenthèse finale correspond à une fiche
+  existante du même pays (« Knowbridge University Institute » ↔ « … (Sokodé) »), la
+  ligne est **signalée avec ses candidates et non créée**. La case « Importer quand
+  même les fiches ressemblantes » (`force_similar`) lève ce garde-fou ;
 - **lignes invalides** signalées individuellement, les lignes valides du même
   fichier sont importées ;
 - **mode simulation** pour vérifier avant d'écrire ;

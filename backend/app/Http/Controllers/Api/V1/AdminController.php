@@ -354,6 +354,7 @@ class AdminController extends Controller
             'file' => ['required', 'file', 'mimes:csv,txt', 'max:20480'],
             'update_existing' => ['nullable', 'boolean'],
             'dry_run' => ['nullable', 'boolean'],
+            'force_similar' => ['nullable', 'boolean'],
         ], [
             'file.required' => 'Aucun fichier reçu.',
             'file.mimes' => 'Le fichier doit être au format CSV.',
@@ -362,6 +363,7 @@ class AdminController extends Controller
 
         $updateExisting = $request->boolean('update_existing');
         $dryRun = $request->boolean('dry_run');
+        $forceSimilar = $request->boolean('force_similar');
 
         $path = $request->file('file')->getRealPath();
 
@@ -403,6 +405,7 @@ class AdminController extends Controller
         // "ESGIS Togo" — same institution, two spellings.
         $existing = [];
         $acronymIndex = [];
+        $baseIndex = [];
 
         foreach (DB::table('institutions')->select('id', 'name', 'country', 'slug', 'acronym')->get() as $row) {
             $existing[$this->importKey((string) $row->name, (string) $row->country)] = $row;
@@ -410,11 +413,23 @@ class AdminController extends Controller
             foreach ($this->acronymTokens((string) $row->name, $row->acronym) as $token) {
                 $acronymIndex[mb_strtoupper((string) $row->country).'|'.$token] ??= $row;
             }
+
+            // Base name without its trailing parenthetical: catches
+            // "Knowbridge University Institute" vs "Knowbridge University Institute (Sokodé)".
+            $baseIndex[mb_strtoupper((string) $row->country).'|'.$this->baseName((string) $row->name)][] = (string) $row->name;
         }
 
         $usedSlugs = DB::table('institutions')->pluck('slug')->flip()->all();
 
-        $report = ['created' => 0, 'updated' => 0, 'skipped' => 0, 'errors' => [], 'total' => 0];
+        $report = [
+            'created' => 0,
+            'updated' => 0,
+            'skipped' => 0,
+            'similar' => 0,
+            'errors' => [],
+            'warnings' => [],
+            'total' => 0,
+        ];
         $buffer = [];
         $now = now();
 
@@ -482,7 +497,6 @@ class AdminController extends Controller
                 }
 
                 $report['updated']++;
-
                 if ($dryRun) {
                     continue;
                 }
@@ -504,6 +518,23 @@ class AdminController extends Controller
                 if ($patch !== []) {
                     DB::table('institutions')->where('id', $existing[$key]->id)->update($patch + ['updatedAt' => $now]);
                 }
+
+                continue;
+            }
+
+            // Same base name as an existing institution, but different spelling:
+            // "Knowbridge University Institute" vs "… (Sokodé)". Reported and
+            // skipped by default; `force_similar=1` creates it anyway.
+            $baseKey = $country.'|'.$this->baseName($name);
+            $candidates = $baseIndex[$baseKey] ?? [];
+
+            if ($candidates !== [] && ! $forceSimilar) {
+                $report['similar']++;
+                $report['warnings'][] = [
+                    'line' => $lineNumber,
+                    'message' => "« {$name} » ressemble à une fiche déjà présente : ".implode(' · ', array_unique($candidates)).'.',
+                    'candidates' => array_values(array_unique($candidates)),
+                ];
 
                 continue;
             }
@@ -550,6 +581,10 @@ class AdminController extends Controller
 
             $existing[$key] = (object) ['id' => $buffer[array_key_last($buffer)]['id']];
 
+            // Also index the base name so a second identical line in the same
+            // file is reported as a probable duplicate.
+            $baseIndex[$baseKey][] = $name;
+
             $newAcronym = $this->cleanAcronym($row['acronym'] ?? '');
 
             if ($newAcronym !== '') {
@@ -571,10 +606,11 @@ class AdminController extends Controller
             'message' => $dryRun
                 ? 'Simulation terminée : aucun établissement écrit.'
                 : sprintf(
-                    '%d créé(s), %d mis à jour, %d ignoré(s), %d erreur(s).',
+                    '%d créé(s), %d mis à jour, %d ignoré(s), %d doublon(s) probable(s), %d erreur(s).',
                     $report['created'],
                     $report['updated'],
                     $report['skipped'],
+                    $report['similar'],
                     count($report['errors'])
                 ),
         ]);
@@ -606,6 +642,19 @@ class AdminController extends Controller
     private function importKey(string $name, string $country): string
     {
         return \App\Support\SearchText::normalize($name).'|'.mb_strtoupper($country);
+    }
+
+    /**
+     * Nom sans sa parenthèse finale, normalisé.
+     *
+     * « Knowbridge University Institute (Sokodé) » → « knowbridge university institute »
+     * « École Supérieure des Affaires » → « ecole superieure des affaires »
+     */
+    private function baseName(string $name): string
+    {
+        $withoutParenthetical = preg_replace('/\s*\([^)]*\)\s*$/u', '', $name) ?? $name;
+
+        return \App\Support\SearchText::normalize($withoutParenthetical);
     }
 
     /** Uppercase, punctuation-free form of an acronym. */

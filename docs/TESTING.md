@@ -10,7 +10,7 @@ $env:PHPRC='D:\startup\.dev'
 php artisan test
 ```
 
-**Résultat constaté : 105 tests, 384 assertions, 0 échec** (~20 s).
+**Résultat constaté : 107 tests, 393 assertions, 0 échec** (~19 s).
 
 Base utilisée : `goulcommunity_test` (PostgreSQL), recréée par `RefreshDatabase`.
 Les tests ne touchent jamais la base de développement.
@@ -24,7 +24,7 @@ Les tests ne touchent jamais la base de développement.
 | `ManagerWorkspaceTest` (6) | un gestionnaire sans `MANAGE_ACCESS` **peut** consulter son équipe mais **pas** déléguer ; `scope=manage` renvoie les brouillons aux seuls détenteurs de `PUBLISH_POST` ; visiteur anonyme refusé sur les brouillons ; boîte de réception des affiliations d'établissement soumise à `VALIDATE_AFFILIATION` ; le demandeur ne peut pas accepter sa propre demande |
 | `AdminDirectoryTest` (4) | les agrégats du back-office portent sur **tout le catalogue** (3 fiches, page de 2 → `stats.total = 3`) et non sur la page affichée ; la page 2 renvoie d'autres lignes ; filtres pays/ville exécutés côté serveur ; back-office fermé aux non-administrateurs |
 | `ClubLocationTest` (2) | un club rattaché **hérite du pays et de la ville de son établissement** (`institution.country` / `institution.city`), ce qui rend possible le filtre par continent ; un club indépendant conserve sa propre localisation |
-| `InstitutionImportTest` (7) | import CSV : création (en-têtes français, séparateur `;`), **doublons ignorés** puis **mis à jour sur demande** sans créer de seconde fiche, **doublon détecté par sigle** quand le libellé diffère, lignes invalides **signalées avec leur numéro** sans perdre les lignes valides, `dry_run` qui n'écrit rien, fichier sans colonne `name` refusé (422), import interdit aux non-administrateurs |
+| `InstitutionImportTest` (9) | import CSV : création (en-têtes français, séparateur `;`), **doublons ignorés** puis **mis à jour sur demande** sans créer de seconde fiche, **doublon détecté par sigle** quand le libellé diffère, **doublon probable signalé et non créé** (« Nom » vs « Nom (SIGLE) ») puis **imposable par `force_similar`**, lignes invalides **signalées avec leur numéro** sans perdre les lignes valides, `dry_run` qui n'écrit rien, fichier sans colonne `name` refusé (422), import interdit aux non-administrateurs |
 | `BlogTest` (6) | API des publications : articles publiés de **toutes** les pages (institution + club), **filtre par type**, **recherche** sur le titre et le contenu, fiche avec sa source, **brouillon ni listé ni lisible** (404), **pagination** |
 | `BlogArticleTest` (8) | blog éditorial : seuls les articles **publiés** sont listés, lecture par **slug** avec incrément des vues, **brouillon invisible** (404), rédaction par l'administrateur (slug généré, chapeau dérivé, publication datée), **dépublication** qui retire l'article du blog, **slugs uniques**, écriture **interdite aux non-admins**, titre obligatoire |
 | `RotateDemoPasswordsTest` (3) | rotation des comptes de démonstration : mot de passe effectivement remplacé, `--dry-run` qui n'écrit rien, comptes absents ignorés sans échec |
