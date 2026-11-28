@@ -1,5 +1,10 @@
 # Déploiement
 
+> **Mise en ligne rapide (test avec des utilisateurs)** : Render pour l'API et
+> PostgreSQL, Vercel pour le client — voir
+> [PRODUCTION-RENDER-VERCEL.md](PRODUCTION-RENDER-VERCEL.md). Le présent document
+> décrit le déploiement sur un serveur classique (VPS, mutualisé).
+
 L'application se compose de **deux services** et d'une base :
 
 | Élément | Rôle | Techno |

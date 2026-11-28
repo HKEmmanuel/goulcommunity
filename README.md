@@ -71,6 +71,7 @@ Nouveau sur le projet ? Suivez [docs/ONBOARDING.md](docs/ONBOARDING.md).
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | lancement, configuration, dépannage |
 | [docs/ONBOARDING.md](docs/ONBOARDING.md) | rejoindre le projet : clone, installation, premier lancement |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | mise en production : API, client, base, contrôles |
+| [docs/PRODUCTION-RENDER-VERCEL.md](docs/PRODUCTION-RENDER-VERCEL.md) | mise en ligne rapide : Render (API + PostgreSQL) et Vercel (client) |
 | [docs/TESTING.md](docs/TESTING.md) | tests automatisés, tests de fumée, résultats |
 
 ## Règles métier garanties par le serveur

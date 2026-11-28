@@ -1,0 +1,82 @@
+# Blueprint Render — API GOULCOMMUNITY + PostgreSQL.
+#
+# Déploiement : Render → New + → Blueprint → sélectionner ce dépôt.
+# Render lit ce fichier, crée la base et le service web, puis demande les
+# variables marquées `sync: false` (APP_KEY).
+
+services:
+  - type: web
+    name: goulcommunity-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: GOULCOMMUNITY
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_TIMEZONE
+        value: UTC
+      - key: APP_LOCALE
+        value: fr
+      - key: APP_FALLBACK_LOCALE
+        value: fr
+      # Générer la valeur localement :
+      #   php -r "echo 'base64:'.base64_encode(random_bytes(32));"
+      - key: APP_KEY
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: goulcommunity-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: goulcommunity-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: goulcommunity-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: goulcommunity-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: goulcommunity-db
+          property: password
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: HASH_VERIFY
+        value: "true"
+      - key: FILESYSTEM_DISK
+        value: public
+      # À renseigner après le premier déploiement de Vercel (URL du client).
+      - key: FRONTEND_URL
+        sync: false
+      # URL publique des médias téléversés, ex. https://…onrender.com/storage
+      - key: MEDIA_URL
+        sync: false
+
+databases:
+  - name: goulcommunity-db
+    databaseName: goulcommunity
+    user: goul_app
+    plan: free
+    region: frankfurt
