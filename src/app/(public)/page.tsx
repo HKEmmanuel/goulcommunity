@@ -6,8 +6,8 @@ import InstitutionCard from "@/components/institutions/InstitutionCard";
 import ClubCard from "@/components/clubs/ClubCard";
 import HeroCarousel from "@/components/shared/HeroCarousel";
 
-// Le catalogue Ã©volue (imports, certifications) : la page est rendue Ã  chaque
-// requÃªte plutÃ´t que figÃ©e au build. Cela Ã©vite aussi de dÃ©pendre de l'API au
+// Le catalogue évolue (imports, certifications) : la page est rendue à chaque
+// requête plutôt que figée au build. Cela évite aussi de dépendre de l'API au
 // moment de la compilation.
 export const dynamic = "force-dynamic";
 
@@ -33,7 +33,7 @@ async function getHomeData() {
       stats: [institutionsData.total, clubsData.total] as const,
     };
   } catch {
-    // API momentanÃ©ment indisponible : la page reste consultable.
+    // API momentanément indisponible : la page reste consultable.
     return { institutions: [], clubs: [], stats: [0, 0] as const };
   }
 }
@@ -58,7 +58,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-3 gap-6 text-center">
             <div>
               <p className="text-3xl font-black text-slate-900">{instCount}</p>
-              <p className="text-xs text-slate-500 font-medium mt-1">Ã‰tablissements</p>
+              <p className="text-xs text-slate-500 font-medium mt-1">Établissements</p>
             </div>
             <div>
               <p className="text-3xl font-black text-slate-900">{clubCount}</p>
@@ -72,17 +72,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€â”€ Ã‰tablissements â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* â”€â”€â”€ Établissements â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="py-12 sm:py-20 bg-[#f8fafc] border-b border-slate-200/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Ã‰tablissements rÃ©pertoriÃ©s
+                Établissements répertoriés
               </h2>
               <p className="text-sm text-slate-500 mt-1">
-                UniversitÃ©s et grandes Ã©coles du Togo avec leurs fiches complÃ¨tes.
+                Universités et grandes écoles du Togo avec leurs fiches complètes.
               </p>
             </div>
             <Link
@@ -113,7 +113,7 @@ export default async function HomePage() {
                 Clubs & associations
               </h2>
               <p className="text-sm text-slate-500 mt-1">
-                Les communautÃ©s Ã©tudiantes actives dans les technologies, le leadership et la culture.
+                Les communautés étudiantes actives dans les technologies, le leadership et la culture.
               </p>
             </div>
             <Link
@@ -143,16 +143,16 @@ export default async function HomePage() {
               Pour qui ?
             </h2>
             <p className="text-sm text-slate-500 mt-2">
-              Une plateforme pensÃ©e pour toute la communautÃ© universitaire togolaise.
+              Une plateforme pensée pour toute la communauté universitaire togolaise.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { emoji: "ðŸŽ“", title: "Ã‰tudiants", desc: "Suivez votre Ã©tablissement, rejoignez des clubs et ne manquez aucune annonce." },
-              { emoji: "ðŸ§­", title: "Nouveaux bacheliers", desc: "Explorez les universitÃ©s, comparez les filiÃ¨res et choisissez votre orientation." },
-              { emoji: "ðŸ‘¥", title: "Clubs & asso.", desc: "Donnez de la visibilitÃ© Ã  vos activitÃ©s et recrutez de nouveaux membres." },
-              { emoji: "ðŸ›ï¸", title: "Ã‰tablissements", desc: "Disposez d'une page officielle certifiÃ©e pour communiquer avec les Ã©tudiants." },
+              { emoji: "ðŸŽ“", title: "Étudiants", desc: "Suivez votre établissement, rejoignez des clubs et ne manquez aucune annonce." },
+              { emoji: "ðŸ§­", title: "Nouveaux bacheliers", desc: "Explorez les universités, comparez les filières et choisissez votre orientation." },
+              { emoji: "ðŸ‘¥", title: "Clubs & asso.", desc: "Donnez de la visibilité à vos activités et recrutez de nouveaux membres." },
+              { emoji: "ðŸ›ï¸", title: "Établissements", desc: "Disposez d'une page officielle certifiée pour communiquer avec les étudiants." },
             ].map((item) => (
               <div key={item.title} className="clean-card p-6 bg-white border border-slate-200">
                 <div className="text-2xl mb-4">{item.emoji}</div>
@@ -168,16 +168,16 @@ export default async function HomePage() {
       <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Connectez dÃ¨s aujourd&apos;hui votre vie universitaire.
+            Connectez dès aujourd&apos;hui votre vie universitaire.
           </h2>
           <p className="text-sm text-slate-500 leading-relaxed">
-            CrÃ©ez votre compte gratuitement pour vous abonner aux universitÃ©s et clubs de votre choix
+            Créez votre compte gratuitement pour vous abonner aux universités et clubs de votre choix
             et recevoir leurs annonces.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link href="/auth/inscription">
               <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl px-7">
-                CrÃ©er un compte Ã©tudiant
+                Créer un compte étudiant
               </Button>
             </Link>
             <Link href="/etablissements">

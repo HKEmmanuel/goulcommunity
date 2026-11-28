@@ -79,6 +79,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Garde-fou : un fichier réécrit par un outil qui lit l'UTF-8 comme du
+      # Windows-1252 produit « Ã© » au lieu de « é ». Invisible en développement,
+      # visible par tous les utilisateurs : le build échoue avant la mise en ligne.
+      - name: Vérifier l'encodage des sources
+        run: |
+          if grep -rIlE --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=vendor \
+            -e 'Ã©' -e 'Ã¨' -e 'Ãª' -e 'â€™' -e 'Ã‰' src backend/app backend/database docs; then
+            echo "::error::Texte mal encodé (UTF-8 lu comme Windows-1252) — corrigez les fichiers listés."
+            exit 1
+          fi
+          echo "Encodage des sources : OK"
+
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:

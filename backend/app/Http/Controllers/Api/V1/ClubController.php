@@ -162,8 +162,8 @@ class ClubController extends Controller
 
             if (! $institutionId) {
                 return response()->json([
-                    'message' => 'Ã‰tablissement introuvable.',
-                    'errors' => ['institutionId' => ['Ã‰tablissement introuvable.']],
+                    'message' => 'Établissement introuvable.',
+                    'errors' => ['institutionId' => ['Établissement introuvable.']],
                 ], 422);
             }
         }
@@ -216,7 +216,7 @@ class ClubController extends Controller
 
         return response()->json([
             'club' => ApiPresenter::club($club->load(['category', 'institution:id,name,slug,logo,country,city'])),
-            'message' => 'Club crÃ©Ã© avec succÃ¨s.',
+            'message' => 'Club créé avec succès.',
         ], 201);
     }
 
@@ -273,7 +273,7 @@ class ClubController extends Controller
 
         return response()->json([
             'club' => ApiPresenter::club($club->refresh()->load(['category', 'institution:id,name,slug,logo,country,city', 'parentClub:id,name,slug,logo', 'subClubs:id,name,slug,logo'])),
-            'message' => 'Club mis Ã  jour.',
+            'message' => 'Club mis à jour.',
         ]);
     }
 
@@ -294,6 +294,6 @@ class ClubController extends Controller
 
         $club->delete();
 
-        return response()->json(['success' => true, 'message' => 'Club supprimÃ©.']);
+        return response()->json(['success' => true, 'message' => 'Club supprimé.']);
     }
 }
