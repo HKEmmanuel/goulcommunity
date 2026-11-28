@@ -7,9 +7,22 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Ajouté
 
+- **Mise en ligne** : API sur Render (Docker, PostgreSQL 18) et client sur Vercel,
+  amorçage automatique des données de référence et du premier administrateur.
 - Intégration continue GitHub Actions : tests de l'API sur PostgreSQL 16, contrôle
   de types et compilation du client.
 - Gabarit de pull request.
+
+### Corrigé
+
+- Image Docker : chemin du Dockerfile, `libonig-dev` manquant pour `mbstring`,
+  script de démarrage non copié dans l'image.
+- Tables de cache absentes : toute requête passant par la limitation de débit
+  échouait quand `CACHE_STORE=database`.
+- Conflit de peer dependency `next-auth` / Next 16 qui faisait échouer
+  `npm install` sur Vercel (résolu par `.npmrc`).
+- Le détecteur de doublons probables signalait à tort deux établissements distincts
+  partageant un nom de base (« … (ESPC) » et « … (ESPC-Kara) »).
 
 ## [1.1.0] — 2026-11-28
 

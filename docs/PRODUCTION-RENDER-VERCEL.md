@@ -1,5 +1,15 @@
 # Mise en ligne — Render (API) + Vercel (client)
 
+> **État actuel : en ligne et vérifié.**
+>
+> | | |
+> |---|---|
+> | API | https://goulcommunity.onrender.com/api/v1/health |
+> | Client | https://goulcommunity.vercel.app |
+> | Base | Render PostgreSQL 18, `goulcommunity_db` (expire le 28/12/2026) |
+> | Données | 95 établissements togolais importés |
+> | Administrateur | `admin@goulcommunity.tg` (mot de passe communiqué hors dépôt) |
+
 Objectif : une instance accessible sur Internet pour tester avec de vrais
 utilisateurs. **API sur Render**, **client sur Vercel**, **PostgreSQL sur Render**.
 
