@@ -1,0 +1,97 @@
+name: CI
+
+# Vérifie chaque poussée et chaque pull request :
+#  - l'API Laravel s'installe et passe sa suite de tests sur un PostgreSQL 16 ;
+#  - le client Next.js passe le contrôle de types et se compile sans backend.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: API Laravel
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: goulcommunity_test
+          POSTGRES_USER: goul
+          POSTGRES_PASSWORD: secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U goul -d goulcommunity_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: goulcommunity_test
+      DB_USERNAME: goul
+      DB_PASSWORD: secret
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_pgsql, fileinfo, openssl, ctype, tokenizer, xml
+          coverage: none
+
+      - name: Installer les dépendances
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Préparer l'environnement
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Tests
+        run: php artisan test
+
+  web:
+    name: Client Next.js
+    runs-on: ubuntu-latest
+
+    env:
+      # Valeurs de compilation uniquement : aucun secret réel n'est utilisé ici.
+      AUTH_SECRET: ci-placeholder-secret-not-used-in-production
+      AUTH_TRUST_HOST: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      # Le build génère next-env.d.ts et .next/types, dont dépend le contrôle de
+      # types : il passe donc en premier.
+      - name: Compiler
+        run: npm run build
+
+      - name: Vérifier les types
+        run: npx tsc --noEmit

@@ -6,26 +6,36 @@ import InstitutionCard from "@/components/institutions/InstitutionCard";
 import ClubCard from "@/components/clubs/ClubCard";
 import HeroCarousel from "@/components/shared/HeroCarousel";
 
+// Le catalogue évolue (imports, certifications) : la page est rendue à chaque
+// requête plutôt que figée au build. Cela évite aussi de dépendre de l'API au
+// moment de la compilation.
+export const dynamic = "force-dynamic";
+
 async function getHomeData() {
-  const [institutionsData, clubsData] = await Promise.all([
-    institutionsApi.list({ sort: "subscribers", per_page: 4 }),
-    clubsApi.list({ sort: "subscribers", per_page: 3 }),
-  ]);
+  try {
+    const [institutionsData, clubsData] = await Promise.all([
+      institutionsApi.list({ sort: "subscribers", per_page: 4 }),
+      clubsApi.list({ sort: "subscribers", per_page: 3 }),
+    ]);
 
-  // `clubsCount` is the API counter; keep the legacy `_count.clubs` shape the
-  // institution card still reads.
-  const institutions = institutionsData.institutions.map((institution) => ({
-    ...institution,
-    _count: { clubs: institution.clubsCount ?? 0 },
-  }));
+    // `clubsCount` is the API counter; keep the legacy `_count.clubs` shape the
+    // institution card still reads.
+    const institutions = institutionsData.institutions.map((institution) => ({
+      ...institution,
+      _count: { clubs: institution.clubsCount ?? 0 },
+    }));
 
-  // The user and post counters were never rendered and have no public
-  // endpoint: only the two totals the API returns are kept.
-  return {
-    institutions,
-    clubs: clubsData.clubs,
-    stats: [institutionsData.total, clubsData.total] as const,
-  };
+    // The user and post counters were never rendered and have no public
+    // endpoint: only the two totals the API returns are kept.
+    return {
+      institutions,
+      clubs: clubsData.clubs,
+      stats: [institutionsData.total, clubsData.total] as const,
+    };
+  } catch {
+    // API momentanément indisponible : la page reste consultable.
+    return { institutions: [], clubs: [], stats: [0, 0] as const };
+  }
 }
 
 export default async function HomePage() {
