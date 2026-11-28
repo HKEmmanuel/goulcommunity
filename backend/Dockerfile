@@ -6,7 +6,7 @@
 FROM php:8.2-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libpq-dev libzip-dev unzip \
+        libpq-dev libzip-dev libonig-dev unzip \
     && docker-php-ext-install pdo_pgsql pgsql mbstring zip opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
