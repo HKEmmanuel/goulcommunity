@@ -498,7 +498,7 @@ export default function PostForm({
           <div className="space-y-3 pt-2">
             <div className="flex items-center justify-between text-xs text-slate-600">
               <span className="font-semibold flex items-center gap-1.5">
-                <Sparkles size={14} className="text-[#FF5A1F]" />
+                <Sparkles size={14} className="text-[#B45F2C]" />
                 Ressources et médias attachés ({mediaItems.length})
               </span>
               <button
@@ -618,13 +618,13 @@ export default function PostForm({
               id="notify-subscribers"
               checked={notifySubscribers}
               onChange={(e) => setNotifySubscribers(e.target.checked)}
-              className="accent-[#FF5A1F] w-4 h-4 cursor-pointer rounded"
+              className="accent-[#B45F2C] w-4 h-4 cursor-pointer rounded"
             />
             <label
               htmlFor="notify-subscribers"
               className="text-xs text-[#92400E] font-medium cursor-pointer flex items-center gap-1.5 select-none"
             >
-              <BellRing size={15} className="text-[#FF5A1F]" />
+              <BellRing size={15} className="text-[#B45F2C]" />
               Envoyer une notification immédiate à tous les abonnés de cette page
             </label>
           </div>

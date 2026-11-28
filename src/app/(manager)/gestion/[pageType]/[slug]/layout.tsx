@@ -55,12 +55,12 @@ export default async function ManagerLayout({ children, params }: LayoutProps) {
             <div className="mb-4">
               <Link
                 href={upperType === "INSTITUTION" ? `/etablissements/${slug}` : `/clubs/${slug}`}
-                className="inline-flex items-center gap-1.5 text-xs text-[#64748B] hover:text-[#1E3A5F] mb-3"
+                className="inline-flex items-center gap-1.5 text-xs text-[#64748B] hover:text-[#202A8D] mb-3"
               >
                 <ArrowLeft size={14} /> Voir la page publique
               </Link>
               <div className="p-3 bg-[#EFF6FF] rounded-xl border border-[#BFDBFE]">
-                <p className="text-[0.65rem] font-bold text-[#1E3A5F] uppercase tracking-wider">
+                <p className="text-[0.65rem] font-bold text-[#202A8D] uppercase tracking-wider">
                   Espace de gestion {upperType === "INSTITUTION" ? "Établissement" : "Club"}
                 </p>
                 <p className="text-sm font-bold text-[#1E293B] truncate mt-0.5">

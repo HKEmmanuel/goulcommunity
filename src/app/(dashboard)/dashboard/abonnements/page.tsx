@@ -67,7 +67,7 @@ export default function AbonnementsPage() {
           <section className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-sm">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E2E8F0]">
               <div className="flex items-center gap-2">
-                <GraduationCap size={20} className="text-[#1E3A5F]" />
+                <GraduationCap size={20} className="text-[#202A8D]" />
                 <h2 className="text-base font-bold text-[#1E293B]">
                   Établissements suivis ({instSubs.length})
                 </h2>
@@ -101,12 +101,12 @@ export default function AbonnementsPage() {
                           className="w-10 h-10 rounded-lg object-cover bg-white border border-[#E2E8F0]"
                         />
                       ) : (
-                        <div className="w-10 h-10 rounded-lg bg-[#1E3A5F] text-white flex items-center justify-center font-bold">
+                        <div className="w-10 h-10 rounded-lg bg-[#202A8D] text-white flex items-center justify-center font-bold">
                           {sub.institution.name.charAt(0)}
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#1E293B] truncate hover:text-[#1E3A5F]">
+                        <p className="text-sm font-bold text-[#1E293B] truncate hover:text-[#202A8D]">
                           {sub.institution.name}
                         </p>
                         <p className="text-[0.7rem] text-[#64748B]">{sub.institution.city || "Togo"}</p>

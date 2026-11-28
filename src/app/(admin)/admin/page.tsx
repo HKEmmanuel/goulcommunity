@@ -39,7 +39,7 @@ export default async function AdminPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
-          <ShieldCheck size={26} className="text-[#1E3A5F]" />
+          <ShieldCheck size={26} className="text-[#202A8D]" />
           Back-Office Général — GOULCOMMUNITY
         </h1>
         <p className="text-xs text-[#64748B] mt-1">
@@ -74,7 +74,7 @@ export default async function AdminPage() {
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0]">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-[#64748B] font-medium">Utilisateurs</span>
-            <Users size={18} className="text-[#1E3A5F]" />
+            <Users size={18} className="text-[#202A8D]" />
           </div>
           <p className="text-2xl font-black text-[#1E293B]">{userCount}</p>
         </div>
@@ -107,7 +107,7 @@ export default async function AdminPage() {
       {/* Audit Log */}
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
         <h2 className="text-base font-bold text-[#1E293B] mb-4 pb-3 border-b border-[#E2E8F0] flex items-center gap-2">
-          <Activity size={18} className="text-[#1E3A5F]" />
+          <Activity size={18} className="text-[#202A8D]" />
           Journal d&apos;audit des opérations sensibles
         </h2>
 

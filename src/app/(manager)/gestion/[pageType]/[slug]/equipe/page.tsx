@@ -90,7 +90,7 @@ export default function ManagerEquipePage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
-          <Users size={24} className="text-[#1E3A5F]" />
+          <Users size={24} className="text-[#202A8D]" />
           Gestion de l&apos;équipe et des accès
         </h1>
         <p className="text-xs text-[#64748B] mt-1">
@@ -100,7 +100,7 @@ export default function ManagerEquipePage() {
 
       <div className="p-4 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl flex items-start gap-3">
         <AlertCircle size={18} className="text-[#1D4ED8] shrink-0 mt-0.5" />
-        <div className="text-xs text-[#1E3A5F] leading-relaxed">
+        <div className="text-xs text-[#202A8D] leading-relaxed">
           <strong>Règle de gouvernance GOULCOMMUNITY :</strong> Seul le responsable officiel ou un gestionnaire disposant expressément de la permission « Gérer les accès » peut ajouter un collaborateur. Les gestionnaires de club ne peuvent en aucun cas modifier l&apos;établissement de rattachement.
         </div>
       </div>
@@ -166,7 +166,7 @@ export default function ManagerEquipePage() {
             {team.map((member) => (
               <div key={member.id} className="py-3 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-sm">
+                  <div className="w-9 h-9 rounded-full bg-[#202A8D] text-white flex items-center justify-center font-bold text-sm">
                     {member.user.firstName.charAt(0)}
                   </div>
                   <div>
@@ -178,7 +178,7 @@ export default function ManagerEquipePage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-xs px-2.5 py-1 rounded-full font-bold bg-[#EFF6FF] text-[#1E3A5F]">
+                  <span className="text-xs px-2.5 py-1 rounded-full font-bold bg-[#EFF6FF] text-[#202A8D]">
                     {ROLE_LABELS[member.role.key] || member.role.name}
                   </span>
                   <Button

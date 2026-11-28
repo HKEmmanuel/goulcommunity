@@ -120,7 +120,7 @@ export default function AdminBlogPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-            <FileText size={22} className="text-[#1E3A5F]" />
+            <FileText size={22} className="text-[#202A8D]" />
             Blog
           </h1>
           <p className="text-xs text-slate-500 mt-1">

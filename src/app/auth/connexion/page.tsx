@@ -132,7 +132,7 @@ export default function ConnexionPage() {
         <div className="mt-8 pt-5 border-t border-slate-100 space-y-3">
           <div className="text-center space-y-0.5">
             <p className="text-xs font-bold text-slate-800 flex items-center justify-center gap-1.5">
-              <Sparkles size={13} className="text-[#FF5A1F]" />
+              <Sparkles size={13} className="text-[#B45F2C]" />
               <span>Tester un profil hiérarchique en 1 clic</span>
             </p>
             <p className="text-[11px] text-slate-400">

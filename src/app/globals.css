@@ -3,32 +3,68 @@
 /* Mode nuit piloté par la classe `.dark` sur <html> (bascule manuelle + système). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ───────────────────────────────────────────────────────────────────
+   CHARTE GRAPHIQUE — couleurs prélevées sur le logo officiel
+   Bleu indigo #202A8D (cercle et lettrage) · cuivre #C97640 (orfèvreries)
+   Les échelles Tailwind `blue` et `orange` sont redéfinies : tous les
+   utilitaires existants (bg-blue-600, text-blue-700, border-orange-300…)
+   adoptent la charte sans réécrire les composants.
+   ─────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-blue-50: #eef0fa;
+  --color-blue-100: #dce0f5;
+  --color-blue-200: #bac2eb;
+  --color-blue-300: #909bdc;
+  --color-blue-400: #6270c6;
+  --color-blue-500: #4351b2;
+  --color-blue-600: #2a379b;
+  --color-blue-700: #202a8d;
+  --color-blue-800: #1a2270;
+  --color-blue-900: #161c5a;
+  --color-blue-950: #0b0f35;
+
+  --color-orange-50: #fdf5ef;
+  --color-orange-100: #fae7d8;
+  --color-orange-200: #f4cbae;
+  --color-orange-300: #eaa97e;
+  --color-orange-400: #dd8d5a;
+  --color-orange-500: #c97640;
+  --color-orange-600: #b45f2c;
+  --color-orange-700: #944a22;
+  --color-orange-800: #753a1d;
+  --color-orange-900: #5c2f1a;
+  --color-orange-950: #331508;
+}
+
 :root {
-  /* GOULCOMMUNITY Brand Identity — Inspired by goulcommunity-tg.web.app */
+  /* GOULCOMMUNITY Brand Identity — dérivée du logo officiel */
   --bg: #ffffff;
-  --bg-soft: #f8fafc;
-  --bg-tint: #eff6ff;
-  
-  --ink: #0f172a;
-  --navy: #0f172a;
-  --navy-2: #1e3a8a;
-  
+  --bg-soft: #f8f9fc;
+  --bg-tint: #eef0fa;
+
+  --ink: #111634;
+  --navy: #111634;
+  --navy-2: #202a8d;
+
   --text: #334155;
   --text-muted: #64748b;
-  --line: #e2e8f0;
-  
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #dbeafe;
-  
+  --line: #e2e6f0;
+
+  --primary: #2a379b;
+  --primary-hover: #202a8d;
+  --primary-soft: #dce0f5;
+
+  --accent-copper: #b45f2c;
+  --accent-copper-soft: #fae7d8;
+
   --accent-green: #047857;
   --accent-green-bg: #ecfdf5;
   --accent-green-line: #a7f3d0;
-  
+
   --accent-amber: #b45309;
   --accent-amber-bg: #fffbeb;
   --accent-amber-line: #fde68a;
-  
+
   --radius: 16px;
   --radius-sm: 10px;
 }
@@ -111,7 +147,7 @@ a {
 
 /* Reference Dark Navy Card */
 .dark-navy-card {
-  background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+  background: linear-gradient(145deg, #0f172a 0%, #202A8D 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
@@ -127,7 +163,7 @@ a {
 
 .clean-card:hover {
   border-color: #93c5fd;
-  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.09), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 8px 24px -4px rgba(42, 55, 155, 0.09), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
   transform: translateY(-2px);
 }
 
@@ -149,7 +185,7 @@ a {
 
 .badge-claimed {
   background-color: #eff6ff;
-  color: #2563eb;
+  color: #2A379B;
   border: 1px solid #bfdbfe;
 }
 
@@ -161,7 +197,7 @@ a {
 
 /* Notification unread counter */
 .badge-unread-counter {
-  background-color: #2563eb;
+  background-color: #2A379B;
   color: #ffffff;
   border-radius: 9999px;
   font-size: 0.6875rem;
@@ -172,7 +208,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 0 0.35rem;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 6px rgba(42, 55, 155, 0.35);
 }
 
 /* Modern Card — used in dashboard, member space, manager panels */
@@ -188,7 +224,7 @@ a {
 
 .card-modern:hover {
   box-shadow:
-    0 8px 24px -4px rgba(37, 99, 235, 0.08),
+    0 8px 24px -4px rgba(42, 55, 155, 0.08),
     0 2px 8px -2px rgba(15, 23, 42, 0.04);
   transform: translateY(-1px);
 }
@@ -289,13 +325,13 @@ a {
 .dark .hover\:text-slate-800:hover { color: #f1f5f9; }
 
 /* Pastilles colorées : fond translucide, texte clair */
-.dark .bg-blue-50 { background-color: rgba(37, 99, 235, 0.16); }
+.dark .bg-blue-50 { background-color: rgba(42, 55, 155, 0.22); }
 .dark .bg-emerald-50 { background-color: rgba(4, 120, 87, 0.18); }
 .dark .bg-amber-50 { background-color: rgba(180, 83, 9, 0.2); }
 .dark .bg-violet-50 { background-color: rgba(109, 40, 217, 0.2); }
 .dark .bg-rose-50 { background-color: rgba(190, 18, 60, 0.2); }
 .dark .bg-indigo-50 { background-color: rgba(67, 56, 202, 0.2); }
-.dark .text-blue-700 { color: #93c5fd; }
+.dark .text-blue-700 { color: #a9b2ee; }
 .dark .text-emerald-700 { color: #6ee7b7; }
 .dark .text-amber-700 { color: #fcd34d; }
 .dark .text-violet-700 { color: #c4b5fd; }

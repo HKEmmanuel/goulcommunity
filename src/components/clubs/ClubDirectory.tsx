@@ -384,7 +384,7 @@ export default function ClubDirectory({
           {/* CHAMP 3 : RECHERCHE CLUB (saisie directe en temps réel) */}
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <Search size={13} className="text-[#FF5A1F]" />
+              <Search size={13} className="text-[#B45F2C]" />
               <span>3. Club (Saisie directe)</span>
             </label>
             <div className="relative">
@@ -482,7 +482,7 @@ export default function ClubDirectory({
           )}
 
           {searchQuery && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#FF5A1F] font-semibold border border-orange-200">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 text-[#B45F2C] font-semibold border border-orange-200">
               <span>&quot;{searchQuery}&quot;</span>
             </span>
           )}

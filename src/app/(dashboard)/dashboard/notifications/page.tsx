@@ -116,7 +116,7 @@ export default function NotificationsPage() {
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5">
                     {n.post?.pageType === "INSTITUTION" ? (
-                      <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#1E3A5F] flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#202A8D] flex items-center justify-center">
                         <GraduationCap size={16} />
                       </div>
                     ) : (

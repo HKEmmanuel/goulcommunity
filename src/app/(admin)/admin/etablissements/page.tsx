@@ -617,7 +617,7 @@ export default function AdminInstitutionsPage() {
             <span>Gestion Territoriale • Pays &amp; Villes</span>
           </div>
           <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
-            <School size={26} className="text-[#1E3A5F]" />
+            <School size={26} className="text-[#202A8D]" />
             Paramétrage des Universités &amp; Annuaire
           </h1>
           <p className="text-xs text-[#64748B] mt-1">

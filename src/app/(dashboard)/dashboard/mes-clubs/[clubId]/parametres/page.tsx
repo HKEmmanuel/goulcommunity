@@ -520,7 +520,7 @@ export default function ClubParametresPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
-            <Settings size={24} className="text-[#1E3A5F]" />
+            <Settings size={24} className="text-[#202A8D]" />
             Paramètres du club
           </h1>
           <p className="text-xs text-[#64748B] mt-1">
@@ -554,7 +554,7 @@ export default function ClubParametresPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <ImageIcon size={18} className="text-[#FF5A1F]" />
+            <ImageIcon size={18} className="text-[#B45F2C]" />
             Identité visuelle (Logo &amp; Bannière)
           </CardTitle>
           <CardDescription>
@@ -620,7 +620,7 @@ export default function ClubParametresPage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-[#1E3A5F] text-white flex items-center justify-center text-3xl font-black">
+                      <div className="w-full h-full bg-[#202A8D] text-white flex items-center justify-center text-3xl font-black">
                         {club.name.charAt(0)}
                       </div>
                     )}
@@ -671,7 +671,7 @@ export default function ClubParametresPage() {
               onClick={() => coverInputRef.current?.click()}
               className="gap-2 text-xs"
             >
-              <ImageIcon size={14} className="text-[#FF5A1F]" />
+              <ImageIcon size={14} className="text-[#B45F2C]" />
               Téléverser une nouvelle bannière
             </Button>
           </div>

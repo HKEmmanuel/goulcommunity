@@ -42,7 +42,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <div className="mb-4">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 text-xs text-[#64748B] hover:text-[#1E3A5F] mb-3"
+                className="inline-flex items-center gap-1.5 text-xs text-[#64748B] hover:text-[#202A8D] mb-3"
               >
                 <ArrowLeft size={14} /> Retour à mon espace
               </Link>

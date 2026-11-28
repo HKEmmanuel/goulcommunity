@@ -22,7 +22,7 @@ interface ClubCardProps {
 }
 
 export default function ClubCard({ club, compact }: ClubCardProps) {
-  const categoryColor = club.category?.color || "#2563eb";
+  const categoryColor = club.category?.color || "#2A379B";
   const countryCode = club.country || club.institution?.country;
   const city = club.city || club.institution?.city;
 

@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <header className="bg-white border-b border-slate-200 px-4 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] flex items-center justify-center text-white font-extrabold text-sm shadow-xs">
+            <div className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#2A379B] to-[#202A8D] flex items-center justify-center text-white font-extrabold text-sm shadow-xs">
               G
             </div>
             <div className="flex items-center gap-1.5">

@@ -50,7 +50,7 @@ export default async function ManagerPublicationsPage({ params }: PageProps) {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <PlusCircle size={18} className="text-[#1E3A5F]" />
+            <PlusCircle size={18} className="text-[#202A8D]" />
             Créer une nouvelle publication
           </CardTitle>
           <CardDescription>

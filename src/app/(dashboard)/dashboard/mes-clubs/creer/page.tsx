@@ -130,7 +130,7 @@ export default function CreerClubPage() {
 
       <div>
         <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
-          <Users size={24} className="text-[#1E3A5F]" />
+          <Users size={24} className="text-[#202A8D]" />
           Créer un nouveau club
         </h1>
         <p className="text-xs text-[#64748B] mt-1">

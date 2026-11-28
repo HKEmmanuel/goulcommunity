@@ -642,7 +642,7 @@ export default function AdminUsersPage() {
             <span>Hiérarchisation &amp; Gouvernance Complète</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight flex items-center gap-2">
-            <Users size={26} className="text-[#1E3A5F]" />
+            <Users size={26} className="text-[#202A8D]" />
             Utilisateurs &amp; Rôles Hiérarchiques
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-2xl leading-relaxed">
@@ -657,9 +657,9 @@ export default function AdminUsersPage() {
               resetCreateForm();
               setShowCreateModal(true);
             }}
-            className="bg-[#1E3A5F] hover:bg-[#152843] text-white shadow-sm flex items-center gap-2 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer"
+            className="bg-[#202A8D] hover:bg-[#152843] text-white shadow-sm flex items-center gap-2 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer"
           >
-            <UserPlus size={16} className="text-[#FF5A1F]" />
+            <UserPlus size={16} className="text-[#B45F2C]" />
             <span>+ Nouvel Utilisateur &amp; Rôles</span>
           </Button>
         </div>
@@ -824,7 +824,7 @@ export default function AdminUsersPage() {
                       {/* Utilisateur */}
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+                          <div className="w-9 h-9 rounded-full bg-[#202A8D] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
                             {u.firstName.charAt(0)}
                             {u.lastName.charAt(0)}
                           </div>
@@ -963,7 +963,7 @@ export default function AdminUsersPage() {
                               setModalOfficialClubId("");
                               setModalOrdinaryClubId("");
                             }}
-                            className="text-xs text-[#1E3A5F] hover:bg-blue-50 font-semibold"
+                            className="text-xs text-[#202A8D] hover:bg-blue-50 font-semibold"
                             title="Paramétrer sa hiérarchie de rôles"
                           >
                             <Shield size={14} className="mr-1 text-blue-600" />
@@ -1000,10 +1000,10 @@ export default function AdminUsersPage() {
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl my-8 overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="px-6 py-5 bg-gradient-to-r from-[#1E3A5F] to-[#152843] text-white flex items-center justify-between">
+            <div className="px-6 py-5 bg-gradient-to-r from-[#202A8D] to-[#152843] text-white flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold flex items-center gap-2">
-                  <UserPlus size={20} className="text-[#FF5A1F]" />
+                  <UserPlus size={20} className="text-[#B45F2C]" />
                   Créer un utilisateur &amp; configurer ses rôles hiérarchiques
                 </h3>
                 <p className="text-xs text-slate-300 mt-0.5">
@@ -1704,7 +1704,7 @@ export default function AdminUsersPage() {
                 <Button
                   type="submit"
                   loading={creating}
-                  className="bg-[#1E3A5F] hover:bg-[#152843] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-sm cursor-pointer"
+                  className="bg-[#202A8D] hover:bg-[#152843] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-sm cursor-pointer"
                 >
                   Créer le compte &amp; valider la hiérarchie
                 </Button>
@@ -1721,10 +1721,10 @@ export default function AdminUsersPage() {
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl my-8 overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="px-6 py-5 bg-[#1E3A5F] text-white flex items-center justify-between">
+            <div className="px-6 py-5 bg-[#202A8D] text-white flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold flex items-center gap-2">
-                  <Shield size={20} className="text-[#FF5A1F]" />
+                  <Shield size={20} className="text-[#B45F2C]" />
                   Gestion des Rôles : {userForRolesModal.firstName} {userForRolesModal.lastName}
                 </h3>
                 <p className="text-xs text-slate-300 mt-0.5">
@@ -2134,7 +2134,7 @@ export default function AdminUsersPage() {
                     size="sm"
                     loading={assigningRole}
                     onClick={handleAssignRoleToExistingUser}
-                    className="bg-[#1E3A5F] hover:bg-[#152843] text-white font-bold text-xs"
+                    className="bg-[#202A8D] hover:bg-[#152843] text-white font-bold text-xs"
                   >
                     <Plus size={13} className="mr-1" /> Attribuer cet accès
                   </Button>

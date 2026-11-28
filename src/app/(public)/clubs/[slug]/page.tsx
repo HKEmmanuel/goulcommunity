@@ -87,7 +87,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
           backgroundSize: "cover",
           backgroundPosition: "center",
           background: !club.coverImage
-            ? `linear-gradient(135deg, ${categoryColor}33 0%, #1E3A5F 100%)`
+            ? `linear-gradient(135deg, ${categoryColor}33 0%, #202A8D 100%)`
             : undefined,
         }}
       >
@@ -151,7 +151,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
                 {club.institution && (
                   <Link
                     href={`/etablissements/${club.institution.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs text-[#1E3A5F] hover:text-[#F97316] font-medium"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#202A8D] hover:text-[#F97316] font-medium"
                   >
                     <GraduationCap size={15} />
                     {club.institution.name}
@@ -198,7 +198,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
             <Card>
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Sparkles size={16} className="text-[#FF5A1F]" />
+                  <Sparkles size={16} className="text-[#B45F2C]" />
                   Fonctionnement &amp; Vie du Club
                 </CardTitle>
               </CardHeader>
@@ -316,7 +316,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
           <Card>
             <CardContent className="pt-6">
               <div className="text-center p-3 bg-[#F8FAFC] rounded-lg">
-                <div className="text-2xl font-black text-[#1E3A5F]">
+                <div className="text-2xl font-black text-[#202A8D]">
                   {club._count.subscriptions}
                 </div>
                 <div className="text-xs text-[#64748B]">Membres abonnés</div>
@@ -341,7 +341,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
                       className="w-10 h-10 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-lg bg-[#1E3A5F] flex items-center justify-center text-white font-bold">
+                    <div className="w-10 h-10 rounded-lg bg-[#202A8D] flex items-center justify-center text-white font-bold">
                       {club.institution.name.charAt(0)}
                     </div>
                   )}

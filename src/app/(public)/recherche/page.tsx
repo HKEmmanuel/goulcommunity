@@ -37,7 +37,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
           {/* Institutions */}
           <section>
             <div className="flex items-center gap-2 mb-6 pb-2 border-b border-[#E2E8F0]">
-              <GraduationCap size={22} className="text-[#1E3A5F]" />
+              <GraduationCap size={22} className="text-[#202A8D]" />
               <h2 className="text-xl font-bold text-[#1E293B]">
                 Établissements ({institutions.length})
               </h2>

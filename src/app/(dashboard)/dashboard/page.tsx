@@ -74,13 +74,13 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Hero Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#2563EB] text-white p-7 md:p-9 relative overflow-hidden shadow-xl border border-slate-800">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#FF5A1F]/25 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#2A379B] text-white p-7 md:p-9 relative overflow-hidden shadow-xl border border-slate-800">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#B45F2C]/25 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-2xl relative z-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold text-orange-200">
-              <Sparkles size={13} className="text-[#FF5A1F]" />
+              <Sparkles size={13} className="text-[#B45F2C]" />
               <span>Campus Universitaire Togo 🇹🇬</span>
             </div>
             {user.systemRole && (
@@ -188,10 +188,10 @@ export default async function DashboardPage() {
         <Link href="/dashboard/abonnements" className="block group">
           <div className="card-modern p-6 border-slate-200/90 group-hover:border-orange-300">
             <div className="flex items-center justify-between mb-3">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF5A1F] flex items-center justify-center shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#B45F2C] flex items-center justify-center shadow-xs">
                 <Users size={24} />
               </div>
-              <ArrowRight size={16} className="text-slate-300 group-hover:text-[#FF5A1F] group-hover:translate-x-1 transition-all" />
+              <ArrowRight size={16} className="text-slate-300 group-hover:text-[#B45F2C] group-hover:translate-x-1 transition-all" />
             </div>
             <p className="text-3xl font-black text-slate-900">{clubCount}</p>
             <p className="text-xs font-bold text-slate-500 mt-0.5">Clubs &amp; Associations suivis</p>
@@ -224,7 +224,7 @@ export default async function DashboardPage() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-              <Users size={20} className="text-[#FF5A1F]" />
+              <Users size={20} className="text-[#B45F2C]" />
               Mes clubs
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -233,7 +233,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href="/dashboard/mes-clubs"
-            className="text-xs font-bold text-[#FF5A1F] hover:underline flex items-center gap-1 shrink-0"
+            className="text-xs font-bold text-[#B45F2C] hover:underline flex items-center gap-1 shrink-0"
           >
             <span>Voir tous mes clubs</span>
             <ArrowRight size={14} />
@@ -253,7 +253,7 @@ export default async function DashboardPage() {
             </div>
             <Link
               href="/dashboard/mes-clubs/creer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B45F2C] hover:underline"
             >
               Créer votre premier club <ArrowRight size={13} />
             </Link>
@@ -311,7 +311,7 @@ export default async function DashboardPage() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-              <BookOpen size={20} className="text-[#FF5A1F]" />
+              <BookOpen size={20} className="text-[#B45F2C]" />
               Dernières annonces de vos abonnements
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -320,7 +320,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href="/dashboard/fil-actualite"
-            className="text-xs font-bold text-[#FF5A1F] hover:underline flex items-center gap-1 shrink-0"
+            className="text-xs font-bold text-[#B45F2C] hover:underline flex items-center gap-1 shrink-0"
           >
             <span>Voir tout le fil</span>
             <ArrowRight size={14} />

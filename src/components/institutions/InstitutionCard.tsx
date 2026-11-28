@@ -160,7 +160,7 @@ export default function InstitutionCard({
           {!compact && programsList.length > 0 && (
             <div className="mb-2.5">
               <div className="flex items-center gap-1 text-[11px] font-bold text-amber-700 mb-1">
-                <BookOpen size={11} className="text-[#FF5A1F]" />
+                <BookOpen size={11} className="text-[#B45F2C]" />
                 <span>Formations &amp; Diplômes :</span>
               </div>
               <div className="flex flex-wrap gap-1">

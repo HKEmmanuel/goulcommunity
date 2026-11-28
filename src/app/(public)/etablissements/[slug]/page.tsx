@@ -116,11 +116,11 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Cover Header Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#2563EB] h-48 md:h-64 relative mb-16 overflow-hidden p-6 shadow-xl border border-slate-800">
+      <div className="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#2A379B] h-48 md:h-64 relative mb-16 overflow-hidden p-6 shadow-xl border border-slate-800">
         <div
           className="absolute inset-0 opacity-15"
           style={{
-            backgroundImage: `radial-gradient(circle at 30% 50%, #FF5A1F 0%, transparent 60%)`,
+            backgroundImage: `radial-gradient(circle at 30% 50%, #B45F2C 0%, transparent 60%)`,
           }}
         />
 
@@ -145,7 +145,7 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-[#0F172A] to-[#2563EB] flex items-center justify-center text-white font-black text-3xl md:text-4xl">
+              <div className="w-full h-full bg-gradient-to-br from-[#0F172A] to-[#2A379B] flex items-center justify-center text-white font-black text-3xl md:text-4xl">
                 {institution.name.charAt(0)}
               </div>
             )}
@@ -161,7 +161,7 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div>
                 {institution.category && (
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#FF5A1F]">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#B45F2C]">
                     {institution.category.name}
                   </span>
                 )}
@@ -186,7 +186,7 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
                   )}
                   {(institution.city || countryLabel) && (
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                      <MapPin size={13} className="text-[#FF5A1F]" />
+                      <MapPin size={13} className="text-[#B45F2C]" />
                       <span>
                         {institution.city}
                         {institution.city && countryLabel ? ", " : ""}
@@ -226,7 +226,7 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
               {programs.length > 0 && (
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
-                    <BookOpen size={16} className="text-[#FF5A1F]" /> Formations &amp; Diplômes
+                    <BookOpen size={16} className="text-[#B45F2C]" /> Formations &amp; Diplômes
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {programs.map((p: string) => (
@@ -244,7 +244,7 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
               {domains.length > 0 && (
                 <div className="pt-4 border-t border-slate-100">
                   <h3 className="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
-                    <GraduationCap size={16} className="text-[#2563EB]" /> Domaines d&apos;Études
+                    <GraduationCap size={16} className="text-[#2A379B]" /> Domaines d&apos;Études
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {domains.map((d: string) => (
@@ -378,14 +378,14 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
             <div className="space-y-3 text-xs">
               {institution.address && (
                 <div className="flex items-start gap-2.5">
-                  <MapPin size={15} className="text-[#FF5A1F] mt-0.5 shrink-0" />
+                  <MapPin size={15} className="text-[#B45F2C] mt-0.5 shrink-0" />
                   <span className="text-slate-600 leading-relaxed">{institution.address}</span>
                 </div>
               )}
               {institution.phone && (
                 <div className="flex items-center gap-2.5">
                   <Phone size={15} className="text-slate-400 shrink-0" />
-                  <a href={`tel:${institution.phone}`} className="text-slate-700 font-semibold hover:text-[#FF5A1F]">
+                  <a href={`tel:${institution.phone}`} className="text-slate-700 font-semibold hover:text-[#B45F2C]">
                     {institution.phone}
                   </a>
                 </div>
@@ -393,19 +393,19 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
               {institution.email && (
                 <div className="flex items-center gap-2.5">
                   <Mail size={15} className="text-slate-400 shrink-0" />
-                  <a href={`mailto:${institution.email}`} className="text-slate-700 hover:text-[#FF5A1F] break-all">
+                  <a href={`mailto:${institution.email}`} className="text-slate-700 hover:text-[#B45F2C] break-all">
                     {institution.email}
                   </a>
                 </div>
               )}
               {institution.website && (
                 <div className="flex items-center gap-2.5 pt-1">
-                  <Globe size={15} className="text-[#2563EB] shrink-0" />
+                  <Globe size={15} className="text-[#2A379B] shrink-0" />
                   <a
                     href={institution.website}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#2563EB] font-bold hover:underline flex items-center gap-1"
+                    className="text-[#2A379B] font-bold hover:underline flex items-center gap-1"
                   >
                     Site internet officiel <ExternalLink size={12} />
                   </a>
@@ -460,11 +460,11 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <Users size={14} className="text-[#FF5A1F]" /> Clubs Associés
+                  <Users size={14} className="text-[#B45F2C]" /> Clubs Associés
                 </h3>
                 <Link
                   href={`/clubs?institution=${institution.slug}`}
-                  className="text-xs font-bold text-[#FF5A1F] hover:underline"
+                  className="text-xs font-bold text-[#B45F2C] hover:underline"
                 >
                   Voir tous ({institution._count.clubs})
                 </Link>

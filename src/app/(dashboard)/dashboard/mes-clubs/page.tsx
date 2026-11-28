@@ -41,7 +41,7 @@ export default async function MesClubsPage() {
       <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
         <div>
           <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
-            <Users size={24} className="text-[#1E3A5F]" />
+            <Users size={24} className="text-[#202A8D]" />
             Mes clubs
           </h1>
           <p className="text-xs text-[#64748B] mt-1">
@@ -59,7 +59,7 @@ export default async function MesClubsPage() {
       {/* Club List */}
       {userClubRoles.length === 0 ? (
         <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-12 text-center space-y-5">
-          <div className="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center mx-auto text-[#FF5A1F]">
+          <div className="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center mx-auto text-[#B45F2C]">
             <Users size={32} />
           </div>
           <div className="space-y-1">
@@ -101,7 +101,7 @@ export default async function MesClubsPage() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <Users size={22} className="text-[#FF5A1F]" />
+                        <Users size={22} className="text-[#B45F2C]" />
                       )}
                     </div>
 
@@ -111,7 +111,7 @@ export default async function MesClubsPage() {
                           {club.name}
                         </h2>
                         {/* Role Badge */}
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-[#FF5A1F] border border-orange-200">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-[#B45F2C] border border-orange-200">
                           {upr.role.name}
                         </span>
                         {club.verificationStatus === "VERIFIED" && (

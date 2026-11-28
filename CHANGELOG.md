@@ -7,6 +7,11 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Ajouté
 
+- **Nouvelle charte graphique dérivée du logo** : indigo `#202A8D` en couleur
+  principale, cuivre `#B45F2C` en accent, neutres légèrement bleutés. Les échelles
+  Tailwind `blue` et `orange` sont redéfinies, donc toute l'interface adopte la
+  charte sans réécriture des composants. Contrastes vérifiés : 11,8:1 (indigo sur
+  blanc), 4,6:1 (cuivre sur blanc).
 - **Logo officiel GOUL COMMUNITY** intégré (navbar, pied de page, favicon), décliné
   en 512 / 192 / 64 px.
 - **Mode nuit** : bascule dans la barre de navigation, mémorisée dans le navigateur,

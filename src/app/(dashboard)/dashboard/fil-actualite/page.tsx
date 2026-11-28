@@ -52,7 +52,7 @@ export default function FilActualitePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
         <div>
           <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
-            <BookOpen size={24} className="text-[#1E3A5F]" />
+            <BookOpen size={24} className="text-[#202A8D]" />
             Fil d&apos;actualité personnalisé
           </h1>
           <p className="text-xs text-[#64748B] mt-1">
@@ -66,7 +66,7 @@ export default function FilActualitePage() {
               onClick={() => setFilter("all")}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                 filter === "all"
-                  ? "bg-[#1E3A5F] text-white"
+                  ? "bg-[#202A8D] text-white"
                   : "text-[#64748B] hover:text-[#1E293B]"
               }`}
             >

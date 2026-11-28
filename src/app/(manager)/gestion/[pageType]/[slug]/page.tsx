@@ -130,7 +130,7 @@ export default async function ManagerOverviewPage({ params }: PageProps) {
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0] shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-[#64748B]">Abonnés actifs</span>
-            <Users size={18} className="text-[#1E3A5F]" />
+            <Users size={18} className="text-[#202A8D]" />
           </div>
           <p className="text-3xl font-black text-[#1E293B]">{subCount}</p>
           <p className="text-[0.7rem] text-[#64748B] mt-1">Destinataires directs de vos publications</p>
