@@ -12,9 +12,14 @@ export default function Footer() {
           {/* Brand Presentation */}
           <div className="lg:col-span-2 space-y-3.5">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-8.5 h-8.5 rounded-[10px] bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] flex items-center justify-center text-white font-extrabold text-base shadow-xs">
-                G
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/logo-goul.png"
+                alt="GOUL COMMUNITY"
+                width={34}
+                height={34}
+                className="rounded-full object-cover bg-white ring-1 ring-white/20 shadow-xs"
+              />
               <div className="flex items-center gap-1.5">
                 <span className="text-base font-black text-white tracking-tight">
                   GOULCOMMUNITY

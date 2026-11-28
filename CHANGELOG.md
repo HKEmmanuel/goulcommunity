@@ -7,6 +7,13 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Ajouté
 
+- **Logo officiel GOUL COMMUNITY** intégré (navbar, pied de page, favicon), décliné
+  en 512 / 192 / 64 px.
+- **Mode nuit** : bascule dans la barre de navigation, mémorisée dans le navigateur,
+  appliquée avant le premier rendu (pas de flash blanc) et alignée sur la préférence
+  système au premier passage.
+- **Téléversement direct vers l'API** pour les fichiers volumineux (jeton court de
+  15 min), afin de dépasser la limite de ~4,5 Mo du proxy serverless.
 - **Interface mobile first** : filtres de l'annuaire et des clubs **repliables** sur
   petit écran (avec compteur de filtres actifs), modales qui s'ouvrent par le haut et
   défilent au lieu de déborder, champs à 16 px sur mobile (plus de zoom automatique
@@ -19,6 +26,10 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Corrigé
 
+- **Téléversement des images, vidéos et fichiers** : le formulaire envoyait le champ
+  `files` alors que l'API attend `file`, d'où un refus systématique. Envoi fichier par
+  fichier, messages d'erreur explicites (format, 20 Mo), et limites PHP relevées dans
+  l'image Docker (`upload_max_filesize` par défaut à 2 Mo).
 - Image Docker : chemin du Dockerfile, `libonig-dev` manquant pour `mbstring`,
   script de démarrage non copié dans l'image.
 - Tables de cache absentes : toute requête passant par la limitation de débit

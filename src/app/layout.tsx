@@ -34,9 +34,25 @@ export default async function RootLayout({
 }) {
   const session = await auth();
 
+  // Applique le thème avant le premier rendu : évite le flash blanc quand
+  // l'utilisateur a choisi le mode nuit.
+  const themeScript = `
+    (function () {
+      try {
+        var stored = localStorage.getItem("goul-theme");
+        var dark = stored ? stored === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  `;
+
   return (
     <html lang="fr" suppressHydrationWarning>
-      <body className={`${plusJakarta.variable} font-sans antialiased text-slate-800 bg-[#ffffff]`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className={`${plusJakarta.variable} font-sans antialiased text-slate-800 bg-[#ffffff] dark:bg-[#0b1220] dark:text-slate-200`}>
         <SessionProvider session={session}>
           {children}
           <Toaster
@@ -44,6 +60,7 @@ export default async function RootLayout({
             richColors
             expand={false}
             duration={4000}
+            theme="system"
           />
         </SessionProvider>
       </body>

@@ -20,6 +20,23 @@ use Illuminate\Support\Str;
  */
 class UploadController extends Controller
 {
+    /**
+     * POST /api/v1/uploads/token
+     *
+     * Jeton court (15 min) pour téléverser **directement** vers l'API depuis le
+     * navigateur. Indispensable derrière un proxy serverless (Vercel limite le
+     * corps des requêtes à ~4,5 Mo) : une vidéo ne passe pas par le BFF.
+     */
+    public function token(Request $request): JsonResponse
+    {
+        $token = $request->user()->createToken('upload', ['upload'], now()->addMinutes(15));
+
+        return response()->json([
+            'token' => $token->plainTextToken,
+            'expiresIn' => 900,
+        ]);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $request->validate([

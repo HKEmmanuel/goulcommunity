@@ -122,30 +122,106 @@ export default function PostForm({
   }, [post]);
 
   // File upload handler
+  //
+  // Deux chemins :
+  //  - petit fichier → proxy BFF (`/api/uploads`), le jeton reste côté serveur ;
+  //  - fichier volumineux → téléversement direct vers l'API avec un jeton court,
+  //    car le proxy serverless de Vercel refuse les corps > ~4,5 Mo (vidéos).
+  const MAX_UPLOAD_MB = 20;
+  const MAX_PROXY_MB = 3.5;
+  const ACCEPTED_TYPES = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/svg+xml",
+    "application/pdf",
+    "video/mp4",
+    "video/webm",
+  ];
+
+  const uploadOne = async (
+    file: File,
+    preferredType?: "image" | "video" | "file",
+  ): Promise<MediaItem> => {
+    if (!ACCEPTED_TYPES.includes(file.type)) {
+      throw new Error(
+        `« ${file.name} » : format non pris en charge (images, PDF, MP4 ou WebM attendus).`,
+      );
+    }
+
+    if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+      throw new Error(`« ${file.name} » dépasse ${MAX_UPLOAD_MB} Mo.`);
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const direct = async () => {
+      const tokenResponse = await fetch("/api/uploads/token", { method: "POST" });
+
+      if (!tokenResponse.ok) {
+        throw new Error("Téléversement indisponible : reconnectez-vous et réessayez.");
+      }
+
+      const { token } = await tokenResponse.json();
+      const config = await fetch("/api/config").then((response) => response.json());
+
+      const response = await fetch(`${config.apiBaseUrl}/uploads`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      });
+
+      const payload = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const first = payload?.errors ? (Object.values(payload.errors).flat()[0] as string) : null;
+        throw new Error(first || payload?.message || "Téléversement refusé.");
+      }
+
+      return payload;
+    };
+
+    let payload: any;
+
+    if (file.size > MAX_PROXY_MB * 1024 * 1024) {
+      payload = await direct();
+    } else {
+      const response = await fetch("/api/uploads", { method: "POST", body: formData });
+
+      // 413 = limite de taille du proxy : on bascule sur l'envoi direct.
+      if (response.status === 413) {
+        payload = await direct();
+      } else {
+        payload = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          const first = payload?.errors ? (Object.values(payload.errors).flat()[0] as string) : null;
+          throw new Error(first || payload?.message || "Téléversement refusé.");
+        }
+      }
+    }
+
+    return {
+      url: payload.url,
+      type: preferredType || payload.type,
+      name: payload.name ?? file.name,
+      size: payload.size ?? file.size,
+    };
+  };
+
   const handleFileUpload = async (files: FileList | null, preferredType?: "image" | "video" | "file") => {
     if (!files || files.length === 0) return;
 
     setIsUploading(true);
-    const formData = new FormData();
-    for (let i = 0; i < files.length; i++) {
-      formData.append("files", files[i]);
-    }
 
     try {
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
+      const uploaded: MediaItem[] = [];
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Erreur de téléversement");
-
-      const uploaded: MediaItem[] = data.files.map((f: any) => ({
-        url: f.url,
-        type: preferredType || f.type,
-        name: f.name,
-        size: f.size,
-      }));
+      for (const file of Array.from(files)) {
+        uploaded.push(await uploadOne(file, preferredType));
+      }
 
       setMediaItems((prev) => [...prev, ...uploaded]);
       toast.success(`${uploaded.length} ressource(s) ajoutée(s) !`);

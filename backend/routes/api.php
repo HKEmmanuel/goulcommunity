@@ -107,6 +107,7 @@ Route::get('posts', [PostController::class, 'index']);
         Route::post('pages/{pageType}/{pageId}/roles', [PageRoleController::class, 'store']);
         Route::delete('pages/{pageType}/{pageId}/roles', [PageRoleController::class, 'destroy']);
 
+        Route::post('uploads/token', [UploadController::class, 'token']);
         Route::post('uploads', [UploadController::class, 'store']);
 
         // ── Platform administration ────────────────────────────────────────

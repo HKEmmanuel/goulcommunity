@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import {
   Bell,
   ChevronDown,
@@ -75,16 +76,21 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand Logo matching goulcommunity-tg.web.app */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="w-8.5 h-8.5 rounded-[10px] bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] flex items-center justify-center shadow-xs group-hover:opacity-95 transition-opacity">
-              <span className="text-white font-extrabold text-lg leading-none">G</span>
-            </div>
+          {/* Brand Logo */}
+          <Link href="/" className="group flex items-center gap-2.5 shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-goul.png"
+              alt="GOUL COMMUNITY"
+              width={36}
+              height={36}
+              className="rounded-full object-cover bg-white ring-1 ring-slate-200/80 dark:ring-white/15 shadow-xs group-hover:opacity-95 transition-opacity"
+            />
             <div className="flex items-center gap-1.5">
-              <span className="text-lg font-black tracking-tight text-slate-900">
+              <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
                 GOULCOMMUNITY
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 uppercase tracking-wide">
+              <span className="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25 uppercase tracking-wide">
                 TG
               </span>
             </div>
@@ -299,10 +305,13 @@ export default function Navbar() {
               </div>
             )}
 
+            {/* Bascule clair / nuit */}
+            <ThemeToggle className="shrink-0" />
+
             {/* Mobile menu hamburger */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors"
+              className="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
               aria-label="Menu"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
