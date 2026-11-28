@@ -53,7 +53,12 @@ Comptes de démonstration (données réelles du prototype, conservées) :
 | Président de club | `president.techclub@esgis.org` | `Club2024!` |
 | Étudiant | `amadou@demo.tg` | `Student2024!` |
 
+> Ces comptes n'existent que dans la base de **développement de référence**. Sur un
+> dépôt fraîchement cloné, la base est vide : créez votre administrateur avec
+> `php artisan goul:create-admin vous@example.com` (mot de passe affiché une fois).
+
 Détails, variables d'environnement et dépannage : [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+Nouveau sur le projet ? Suivez [docs/ONBOARDING.md](docs/ONBOARDING.md).
 
 ## Documentation
 
@@ -64,6 +69,7 @@ Détails, variables d'environnement et dépannage : [docs/DEVELOPMENT.md](docs/D
 | [docs/API.md](docs/API.md) | référence complète des endpoints |
 | [docs/MIGRATION.md](docs/MIGRATION.md) | migration SQLite → PostgreSQL, NextAuth → Sanctum |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | lancement, configuration, dépannage |
+| [docs/ONBOARDING.md](docs/ONBOARDING.md) | rejoindre le projet : clone, installation, premier lancement |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | mise en production : API, client, base, contrôles |
 | [docs/TESTING.md](docs/TESTING.md) | tests automatisés, tests de fumée, résultats |
 
