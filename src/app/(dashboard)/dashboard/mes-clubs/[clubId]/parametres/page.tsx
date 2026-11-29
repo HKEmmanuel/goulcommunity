@@ -39,6 +39,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { toast } from "sonner";
+import { uploadFile } from "@/lib/upload";
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
 import { COUNTRIES, getCountryName, getCitiesForCountry } from "@/lib/geo";
@@ -234,26 +235,22 @@ export default function ClubParametresPage() {
     return () => clearTimeout(timer);
   }, [institutionQuery, selectedSearchCountry]);
 
-  // Handle Logo Upload
+  // Upload du logo — passe par le helper commun (contrat `file` / `{ url }`).
   const handleLogoUpload = async (file: File) => {
     setUploadingLogo(true);
-    const formData = new FormData();
-    formData.append("files", file);
 
     try {
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Échec du téléversement");
+      const uploaded = await uploadFile(file);
+      setLogoUrl(uploaded.url);
 
-      const uploadedUrl = data.files[0].url;
-      setLogoUrl(uploadedUrl);
-
-      // Auto-save immediately to club
-      await fetch(`/api/clubs/${clubId}`, {
+      // Enregistrement immédiat sur le club.
+      const response = await fetch(`/api/clubs/${clubId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ logo: uploadedUrl }),
+        body: JSON.stringify({ logo: uploaded.url }),
       });
+
+      if (!response.ok) throw new Error("Le logo a été envoyé mais n'a pas pu être enregistré.");
 
       toast.success("Logo mis à jour avec succès !");
     } catch (err: any) {
@@ -264,26 +261,21 @@ export default function ClubParametresPage() {
     }
   };
 
-  // Handle Cover Upload
+  // Upload de la bannière — même chemin.
   const handleCoverUpload = async (file: File) => {
     setUploadingCover(true);
-    const formData = new FormData();
-    formData.append("files", file);
 
     try {
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Échec du téléversement");
+      const uploaded = await uploadFile(file);
+      setCoverUrl(uploaded.url);
 
-      const uploadedUrl = data.files[0].url;
-      setCoverUrl(uploadedUrl);
-
-      // Auto-save immediately to club
-      await fetch(`/api/clubs/${clubId}`, {
+      const response = await fetch(`/api/clubs/${clubId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ coverImage: uploadedUrl }),
+        body: JSON.stringify({ coverImage: uploaded.url }),
       });
+
+      if (!response.ok) throw new Error("La bannière a été envoyée mais n'a pas pu être enregistrée.");
 
       toast.success("Bannière mise à jour avec succès !");
     } catch (err: any) {

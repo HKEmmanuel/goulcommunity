@@ -45,14 +45,14 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
 
-      {/* â”€â”€â”€ Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ─── Hero ──────────────────────────────────────────────────── */}
       <section className="relative hero-radial-bg pt-12 pb-14 md:pt-16 md:pb-20 border-b border-slate-200/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <HeroCarousel />
         </div>
       </section>
 
-      {/* â”€â”€â”€ Stats Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ─── Stats Bar ─────────────────────────────────────────────── */}
       <section className="bg-white border-b border-slate-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-3 gap-6 text-center">
@@ -72,7 +72,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€â”€ Établissements â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ─── Établissements ─────────────────────────────────────────── */}
       <section className="py-12 sm:py-20 bg-[#f8fafc] border-b border-slate-200/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -103,7 +103,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€â”€ Clubs & Associations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ─── Clubs & Associations ───────────────────────────────────── */}
       <section className="py-12 sm:py-20 bg-white border-b border-slate-200/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -134,7 +134,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€â”€ Pour qui ? (3 colonnes, plus compact) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ─── Pour qui ? (3 colonnes, plus compact) ──────────────────── */}
       <section className="py-12 sm:py-20 bg-[#f8fafc] border-b border-slate-200/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -149,10 +149,10 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { emoji: "ðŸŽ“", title: "Étudiants", desc: "Suivez votre établissement, rejoignez des clubs et ne manquez aucune annonce." },
-              { emoji: "ðŸ§­", title: "Nouveaux bacheliers", desc: "Explorez les universités, comparez les filières et choisissez votre orientation." },
-              { emoji: "ðŸ‘¥", title: "Clubs & asso.", desc: "Donnez de la visibilité à vos activités et recrutez de nouveaux membres." },
-              { emoji: "ðŸ›ï¸", title: "Établissements", desc: "Disposez d'une page officielle certifiée pour communiquer avec les étudiants." },
+              { emoji: "🎓", title: "Étudiants", desc: "Suivez votre établissement, rejoignez des clubs et ne manquez aucune annonce." },
+              { emoji: "🧭", title: "Nouveaux bacheliers", desc: "Explorez les universités, comparez les filières et choisissez votre orientation." },
+              { emoji: "👥", title: "Clubs & asso.", desc: "Donnez de la visibilité à vos activités et recrutez de nouveaux membres." },
+              { emoji: "🏛️", title: "Établissements", desc: "Disposez d'une page officielle certifiée pour communiquer avec les étudiants." },
             ].map((item) => (
               <div key={item.title} className="clean-card p-6 bg-white border border-slate-200">
                 <div className="text-2xl mb-4">{item.emoji}</div>
@@ -164,7 +164,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* â”€â”€â”€ CTA Final â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ─── CTA Final ──────────────────────────────────────────────── */}
       <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

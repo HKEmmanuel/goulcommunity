@@ -14,7 +14,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
       <Navbar />
-      <div className="flex-1 flex pt-16 max-w-7xl w-full mx-auto">
+      <div className="flex-1 flex max-w-7xl w-full mx-auto">
         <div className="hidden md:block">
           <DashboardSidebar />
         </div>

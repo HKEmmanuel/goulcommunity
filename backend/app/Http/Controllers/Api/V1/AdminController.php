@@ -161,7 +161,15 @@ class AdminController extends Controller
             'lastName' => ['sometimes', 'string', 'min:2', 'max:50'],
             'isActive' => ['sometimes', 'boolean'],
             'systemRole' => ['sometimes', Rule::enum(UserRole::class)],
+            'password' => ['sometimes', 'string', 'min:8', 'max:100'],
         ]);
+
+        // Réinitialisation du mot de passe par un administrateur (jamais renvoyé
+        // dans la réponse, jamais journalisé en clair).
+        if (array_key_exists('password', $data)) {
+            $user->passwordHash = Hash::make($data['password']);
+            unset($data['password']);
+        }
 
         // Never allow locking yourself out of the platform.
         if ($user->id === $actor->id && array_key_exists('isActive', $data) && $data['isActive'] === false) {

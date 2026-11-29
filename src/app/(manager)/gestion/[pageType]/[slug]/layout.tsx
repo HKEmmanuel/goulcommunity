@@ -49,7 +49,7 @@ export default async function ManagerLayout({ children, params }: LayoutProps) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
       <Navbar />
-      <div className="flex-1 flex pt-16 max-w-7xl w-full mx-auto">
+      <div className="flex-1 flex max-w-7xl w-full mx-auto">
         <aside className="w-64 bg-white border-r border-[#E2E8F0] p-4 hidden md:flex flex-col justify-between shrink-0">
           <div>
             <div className="mb-4">

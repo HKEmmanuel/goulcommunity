@@ -8,14 +8,19 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <header className="bg-white border-b border-slate-200 px-4 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#2A379B] to-[#202A8D] flex items-center justify-center text-white font-extrabold text-sm shadow-xs">
-              G
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-goul.png"
+              alt="GOUL COMMUNITY"
+              width={34}
+              height={34}
+              className="rounded-full object-cover bg-white ring-1 ring-slate-200/80 dark:ring-white/15 shadow-xs"
+            />
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-base text-slate-900 tracking-tight">
                 GOULCOMMUNITY
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 uppercase">
+              <span className="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25 uppercase">
                 TG
               </span>
             </div>
