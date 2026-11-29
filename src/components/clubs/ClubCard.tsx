@@ -33,8 +33,7 @@ export default function ClubCard({ club, compact }: ClubCardProps) {
           {/* Header Row: Logo / Icon + Badges */}
           <div className="flex items-start justify-between gap-3 mb-3.5">
             <div
-              className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-white text-base shrink-0 overflow-hidden shadow-2xs"
-              style={{ backgroundColor: categoryColor }}
+              className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-white text-base shrink-0 overflow-hidden shadow-2xs bg-gradient-to-br from-[#2A379B] to-[#202A8D]"
             >
               {club.logo ? (
                 <img

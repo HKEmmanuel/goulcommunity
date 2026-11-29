@@ -79,19 +79,30 @@ export default async function ClubDetailPage({ params }: PageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Cover Header */}
-      <div
-        className="rounded-2xl h-44 md:h-56 relative mb-16 overflow-hidden flex items-end shadow-sm"
-        style={{
-          backgroundImage: club.coverImage ? `url(${club.coverImage})` : undefined,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          background: !club.coverImage
-            ? `linear-gradient(135deg, ${categoryColor}33 0%, #202A8D 100%)`
-            : undefined,
-        }}
-      >
-        <div className="absolute bottom-0 left-6 md:left-10 translate-y-1/2 flex items-end gap-4">
+      {/* Cover Header — la bannière masque son débordement, pas le logo :
+          celui-ci est donc placé à côté, dans un parent qui ne le rogne pas. */}
+      <div className="relative mb-16">
+        <div
+          className="rounded-2xl h-44 md:h-56 overflow-hidden flex items-end shadow-sm"
+          style={{
+            backgroundImage: club.coverImage ? `url(${club.coverImage})` : undefined,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            background: !club.coverImage
+              ? `linear-gradient(135deg, ${categoryColor}33 0%, #202A8D 100%)`
+              : undefined,
+          }}
+        >
+          <div className="absolute top-4 right-4 flex gap-2">
+            {club.isOfficial && (
+              <Badge variant="verified" className="gap-1">
+                <Shield size={12} /> Club Officiel
+              </Badge>
+            )}
+          </div>
+        </div>
+
+        <div className="absolute -bottom-10 md:-bottom-14 left-6 md:left-10 flex items-end gap-4">
           {club.logo ? (
             <img
               src={club.logo}
@@ -99,20 +110,9 @@ export default async function ClubDetailPage({ params }: PageProps) {
               className="w-20 h-20 md:w-28 md:h-28 rounded-2xl border-4 border-white shadow-xl object-cover bg-white"
             />
           ) : (
-            <div
-              className="w-20 h-20 md:w-28 md:h-28 rounded-2xl border-4 border-white shadow-xl flex items-center justify-center text-white font-black text-3xl"
-              style={{ background: categoryColor }}
-            >
+            <div className="w-20 h-20 md:w-28 md:h-28 rounded-2xl border-4 border-white shadow-xl flex items-center justify-center text-white font-black text-3xl bg-gradient-to-br from-[#2A379B] to-[#202A8D]">
               {club.name.charAt(0)}
             </div>
-          )}
-        </div>
-
-        <div className="absolute top-4 right-4 flex gap-2">
-          {club.isOfficial && (
-            <Badge variant="verified" className="gap-1">
-              <Shield size={12} /> Club Officiel
-            </Badge>
           )}
         </div>
       </div>

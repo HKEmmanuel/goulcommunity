@@ -115,28 +115,31 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Cover Header Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#2A379B] h-48 md:h-64 relative mb-16 overflow-hidden p-6 shadow-xl border border-slate-800">
-        <div
-          className="absolute inset-0 opacity-15"
-          style={{
-            backgroundImage: `radial-gradient(circle at 30% 50%, #B45F2C 0%, transparent 60%)`,
-          }}
-        />
+      {/* Cover Header Banner — le logo est placé hors du conteneur qui masque
+          le débordement, sinon il est rogné en bas. */}
+      <div className="relative mb-16">
+        <div className="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#2A379B] h-48 md:h-64 overflow-hidden p-6 shadow-xl border border-slate-800">
+          <div
+            className="absolute inset-0 opacity-15"
+            style={{
+              backgroundImage: `radial-gradient(circle at 30% 50%, #B45F2C 0%, transparent 60%)`,
+            }}
+          />
 
-        {/* Verification Status Pill */}
-        <div className="absolute top-4 right-4 z-10">
-          <Badge
-            variant={isVerified ? "verified" : "unverified"}
-            className="gap-1.5 py-1 px-3 bg-white/90 backdrop-blur-md shadow-xs text-xs font-bold"
-          >
-            {isVerified && <ShieldCheck size={14} className="text-blue-600" />}
-            {vStatus}
-          </Badge>
+          {/* Verification Status Pill */}
+          <div className="absolute top-4 right-4 z-10">
+            <Badge
+              variant={isVerified ? "verified" : "unverified"}
+              className="gap-1.5 py-1 px-3 bg-white/90 backdrop-blur-md shadow-xs text-xs font-bold"
+            >
+              {isVerified && <ShieldCheck size={14} className="text-blue-600" />}
+              {vStatus}
+            </Badge>
+          </div>
         </div>
 
         {/* Floating Logo */}
-        <div className="absolute bottom-0 left-6 md:left-10 translate-y-1/2 flex items-end gap-4 z-20">
+        <div className="absolute -bottom-12 md:-bottom-16 left-6 md:left-10 flex items-end gap-4 z-20">
           <div className="w-24 h-24 md:w-32 md:h-32 rounded-3xl border-4 border-white shadow-[0_10px_30px_rgba(15,23,42,0.15)] bg-white flex items-center justify-center overflow-hidden shrink-0">
             {institution.logo ? (
               <img
@@ -145,7 +148,7 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-[#0F172A] to-[#2A379B] flex items-center justify-center text-white font-black text-3xl md:text-4xl">
+              <div className="w-full h-full bg-gradient-to-br from-[#0F172A] to-[#202A8D] flex items-center justify-center text-white font-black text-3xl md:text-4xl">
                 {institution.name.charAt(0)}
               </div>
             )}
