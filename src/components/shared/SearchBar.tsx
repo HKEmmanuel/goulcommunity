@@ -40,8 +40,8 @@ export default function SearchBar({
     return (
       <div className={cn("w-full space-y-2.5", className)}>
         {/* Spotlight input bar matching goulcommunity-tg.web.app */}
-        <div className="relative p-1 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center gap-2 group transition-all duration-200 focus-within:border-blue-500 focus-within:ring-3 focus-within:ring-blue-100">
-          <div className="pl-3.5 text-slate-400 group-focus-within:text-blue-600 transition-colors">
+        <div className="relative p-1 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center gap-2 min-w-0 group transition-all duration-200 focus-within:border-blue-500 focus-within:ring-3 focus-within:ring-blue-100">
+          <div className="pl-3.5 text-slate-400 group-focus-within:text-blue-600 transition-colors shrink-0">
             <Search size={18} />
           </div>
           <input
@@ -50,13 +50,14 @@ export default function SearchBar({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="flex-1 py-2.5 text-slate-900 bg-transparent outline-none text-sm font-medium placeholder:text-slate-400"
+            className="flex-1 min-w-0 w-full py-2.5 text-slate-900 bg-transparent outline-none text-sm font-medium placeholder:text-slate-400"
           />
           <button
             onClick={() => handleSearch()}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs tracking-wide flex items-center gap-1.5 shadow-xs transition-all shrink-0 cursor-pointer active:scale-98"
+            className="px-3 sm:px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs tracking-wide flex items-center gap-1.5 shadow-xs transition-all shrink-0 cursor-pointer active:scale-98"
+            aria-label="Rechercher"
           >
-            <span>Rechercher</span>
+            <span className="hidden sm:inline">Rechercher</span>
             <ArrowRight size={14} />
           </button>
         </div>

@@ -75,7 +75,7 @@ export default function Navbar() {
       )}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between gap-2 h-16">
           {/* Brand Logo */}
           <Link href="/" className="group flex items-center gap-2.5 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -86,11 +86,11 @@ export default function Navbar() {
               height={36}
               className="rounded-full object-cover bg-white ring-1 ring-slate-200/80 dark:ring-white/15 shadow-xs group-hover:opacity-95 transition-opacity"
             />
-            <div className="flex items-center gap-1.5">
-              <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
+            <div className="hidden sm:flex items-center gap-1.5 min-w-0">
+              <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white truncate">
                 GOULCOMMUNITY
               </span>
-              <span className="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25 uppercase tracking-wide">
+              <span className="hidden md:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25 uppercase tracking-wide">
                 TG
               </span>
             </div>
@@ -147,15 +147,15 @@ export default function Navbar() {
           </div>
 
           {/* Right Action Icons & User Account */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3">
             {/* Search link */}
             <Link
               href="/recherche"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 transition-colors border border-slate-200"
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 transition-colors border border-slate-200"
               title="Rechercher"
             >
               <Search size={14} />
-              <span className="hidden sm:inline">Rechercher...</span>
+              <span>Rechercher...</span>
             </Link>
 
             {session ? (

@@ -31,6 +31,10 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Corrigé
 
+- **Débordements mobiles** : le champ de recherche du héros dépassait l'écran
+  (input sans `min-w-0`, bouton « Rechercher » trop large) et la barre de navigation
+  était coupée à droite. Sur mobile : recherche du héros en icône seule, nom de marque
+  masqué (logo conservé), raccourci de recherche retiré sous `md`, gouttières réduites.
 - **Téléversement des images, vidéos et fichiers** : le formulaire envoyait le champ
   `files` alors que l'API attend `file`, d'où un refus systématique. Envoi fichier par
   fichier, messages d'erreur explicites (format, 20 Mo), et limites PHP relevées dans
