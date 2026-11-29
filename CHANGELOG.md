@@ -7,6 +7,9 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Ajouté
 
+- **Annuaire mondial en production** : 30 911 établissements sur 223 pays et
+  territoires, importés pays par pays (222 fichiers CSV, 0 erreur). L'archive des
+  fichiers par pays est fournie : `docs/exemples/universites-par-pays.zip`.
 - **Nouvelle charte graphique dérivée du logo** : indigo `#202A8D` en couleur
   principale, cuivre `#B45F2C` en accent, neutres légèrement bleutés. Les échelles
   Tailwind `blue` et `orange` sont redéfinies, donc toute l'interface adopte la
