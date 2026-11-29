@@ -352,3 +352,38 @@ a {
   background-color: #0f172a;
   border-color: #1e293b;
 }
+
+
+/* ───────────────────────────────────────────────────────────────────
+   MODE NUIT — compléments : les fonds personnalisés (héros, pastilles,
+   survols de cartes) échappaient à la couche sombre, qui ne traite que
+   les utilitaires Tailwind.
+   ─────────────────────────────────────────────────────────────────── */
+
+/* Héros : le fond restait blanc, le titre (passé en clair) devenait illisible. */
+.dark .hero-radial-bg {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 50% -5%, rgba(42, 55, 155, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 300px at 20% 60%, rgba(42, 55, 155, 0.25) 0%, transparent 60%);
+}
+
+/* Pastilles de statut : fond pastel clair → version translucide. */
+.dark .badge-verified {
+  background-color: rgba(4, 120, 87, 0.22);
+  color: #6ee7b7;
+  border-color: rgba(110, 231, 183, 0.35);
+}
+.dark .badge-claimed,
+.dark .badge-official {
+  background-color: rgba(42, 55, 155, 0.25);
+  color: #a9b2ee;
+  border-color: rgba(169, 178, 238, 0.35);
+}
+
+/* Survols de cartes. */
+.dark .clean-card:hover,
+.dark .card-modern:hover {
+  background-color: #16213a;
+  border-color: #273449;
+}
