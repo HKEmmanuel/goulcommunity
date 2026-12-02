@@ -1,0 +1,38 @@
+{
+  "name": "GOULCOMMUNITY — Annuaire universitaire",
+  "short_name": "GOULCOMMUNITY",
+  "description": "Universités, grandes écoles et clubs : l'annuaire de la communauté universitaire togolaise, consultable hors connexion.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#202A8D",
+  "lang": "fr",
+  "categories": ["education", "reference"],
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/logo-goul.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/logo-goul.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Annuaire", "url": "/etablissements" },
+    { "name": "Clubs", "url": "/clubs" },
+    { "name": "Blog", "url": "/blog" }
+  ]
+}
