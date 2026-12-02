@@ -119,7 +119,7 @@ export default async function EtablissementsPage({ searchParams }: PageProps) {
             {facets.total > 0 ? (
               <>
                 <strong>{facets.total.toLocaleString("fr-FR")}</strong> établissements référencés dans{" "}
-                <strong>{facets.countries.length}</strong> pays, issus du registre ouvert ROR.
+                <strong>{facets.countries.length}</strong> pays et territoires.
                 Filtrez par pays, ville, type, domaine ou niveau de diplôme.
               </>
             ) : (

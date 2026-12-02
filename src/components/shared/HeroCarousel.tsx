@@ -8,7 +8,7 @@ import SearchBar from "@/components/shared/SearchBar";
 
 const slides = [
   {
-    eyebrow: "Togo • Lancement en cours",
+    eyebrow: "Togo • Lancement 2026",
     title: "La vie universitaire du Togo,",
     accent: "au même endroit.",
     description:

@@ -16,8 +16,6 @@ import {
   Building2,
   GraduationCap,
   Wallet,
-  ShieldAlert,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,11 +59,6 @@ export default function ConnexionPage() {
     }
   };
 
-  const fillQuickDemo = (email: string, pass: string, roleName: string) => {
-    setValue("email", email, { shouldValidate: true });
-    setValue("password", pass, { shouldValidate: true });
-    toast.info(`Profil ${roleName} pré-rempli (${email})`);
-  };
 
   return (
     <div className="w-full max-w-lg py-4">
@@ -129,97 +122,6 @@ export default function ConnexionPage() {
         </form>
 
         {/* ─── COMPTES DE TEST RAPIDES PAR RÔLE HIÉRARCHIQUE (1 CLIC) ──────── */}
-        <div className="mt-8 pt-5 border-t border-slate-100 space-y-3">
-          <div className="text-center space-y-0.5">
-            <p className="text-xs font-bold text-slate-800 flex items-center justify-center gap-1.5">
-              <Sparkles size={13} className="text-[#B45F2C]" />
-              <span>Tester un profil hiérarchique en 1 clic</span>
-            </p>
-            <p className="text-[11px] text-slate-400">
-              Cliquez sur un rôle pour pré-remplir ses identifiants et tester son tableau de bord dédié.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
-            {/* 1. Super Admin */}
-            <button
-              type="button"
-              onClick={() => fillQuickDemo("admin@goulcommunity.tg", "Admin2024!", "Super Admin")}
-              className="p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:bg-amber-100/60 hover:border-amber-300 text-left transition-all cursor-pointer shadow-2xs"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                <ShieldAlert size={13} className="text-amber-600 shrink-0" />
-                <span className="truncate">Super Admin</span>
-              </div>
-              <p className="text-[10px] text-amber-700 mt-0.5 truncate font-medium">Edem (Back-office)</p>
-            </button>
-
-            {/* 2. Recteur Établissement */}
-            <button
-              type="button"
-              onClick={() => fillQuickDemo("recteur@univ-lome.tg", "Univ2024!", "Direction Université")}
-              className="p-2.5 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100/60 hover:border-blue-300 text-left transition-all cursor-pointer shadow-2xs"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900">
-                <Building2 size={13} className="text-blue-600 shrink-0" />
-                <span className="truncate">Recteur Univ.</span>
-              </div>
-              <p className="text-[10px] text-blue-700 mt-0.5 truncate font-medium">Prof. Kokoroko (UL)</p>
-            </button>
-
-            {/* 3. Présidente Club Officiel */}
-            <button
-              type="button"
-              onClick={() => fillQuickDemo("president.techclub@esgis.org", "Club2024!", "Présidente Club")}
-              className="p-2.5 rounded-xl border border-purple-200 bg-purple-50/50 hover:bg-purple-100/60 hover:border-purple-300 text-left transition-all cursor-pointer shadow-2xs"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-purple-900">
-                <GraduationCap size={13} className="text-purple-600 shrink-0" />
-                <span className="truncate">Présidente Club</span>
-              </div>
-              <p className="text-[10px] text-purple-700 mt-0.5 truncate font-medium">Farida (TechClub)</p>
-            </button>
-
-            {/* 4. Trésorier de Club */}
-            <button
-              type="button"
-              onClick={() => fillQuickDemo("tresorier.robotique@univ-lome.tg", "Tresor2024!", "Trésorier Club")}
-              className="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/60 hover:border-emerald-300 text-left transition-all cursor-pointer shadow-2xs"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
-                <Wallet size={13} className="text-emerald-600 shrink-0" />
-                <span className="truncate">Trésorier Club</span>
-              </div>
-              <p className="text-[10px] text-emerald-700 mt-0.5 truncate font-medium">Kodjo (Robotique)</p>
-            </button>
-
-            {/* 5. Modérateur Plateforme */}
-            <button
-              type="button"
-              onClick={() => fillQuickDemo("moderateur@goulcommunity.tg", "Modo2024!", "Modératrice")}
-              className="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100/60 hover:border-indigo-300 text-left transition-all cursor-pointer shadow-2xs"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-900">
-                <Shield size={13} className="text-indigo-600 shrink-0" />
-                <span className="truncate">Modératrice</span>
-              </div>
-              <p className="text-[10px] text-indigo-700 mt-0.5 truncate font-medium">Amina (Contenus)</p>
-            </button>
-
-            {/* 6. Étudiant Standard */}
-            <button
-              type="button"
-              onClick={() => fillQuickDemo("amadou@demo.tg", "Student2024!", "Étudiant")}
-              className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 text-left transition-all cursor-pointer shadow-2xs"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <User size={13} className="text-slate-600 shrink-0" />
-                <span className="truncate">Étudiant</span>
-              </div>
-              <p className="text-[10px] text-slate-500 mt-0.5 truncate font-medium">Amadou (Membre)</p>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

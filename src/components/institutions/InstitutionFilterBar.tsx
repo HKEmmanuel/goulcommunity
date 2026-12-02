@@ -354,7 +354,7 @@ export default function InstitutionFilterBar({ facets, total, cities }: Props) {
                 type="text"
                 value={term}
                 onChange={(e) => onTermChange(e.target.value)}
-                placeholder="Ex: Université, Informatique, Harvard..."
+                placeholder="Ex: Université, ESGIS, Kara..."
                 className="w-full h-10 pl-9 pr-8 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-900 placeholder:text-slate-400 hover:border-orange-300 focus:outline-none focus:ring-2 focus:ring-orange-100 focus:border-orange-500 transition-all shadow-2xs"
               />
               {term && (

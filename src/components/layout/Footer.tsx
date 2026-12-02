@@ -111,13 +111,15 @@ export default function Footer() {
             <ul className="space-y-2 text-xs text-slate-400">
               <li className="flex items-center gap-2">
                 <Mail size={13} className="text-slate-400 shrink-0" />
-                <a href="mailto:contact@goulcommunity.tg" className="hover:text-white transition-colors">
-                  contact@goulcommunity.tg
+                <a href="mailto:mgoultg@gmail.com" className="hover:text-white transition-colors">
+                  mgoultg@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={13} className="text-slate-400 shrink-0" />
-                <span>+228 90 00 00 00</span>
+                <a href="tel:+22870013362" className="hover:text-white transition-colors">
+                  (+228) 70 01 33 62
+                </a>
               </li>
             </ul>
             <div className="pt-2">
