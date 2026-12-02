@@ -7,6 +7,7 @@ import { auth } from "@/lib/auth";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SubscribeButton from "@/components/shared/SubscribeButton";
+import EntityLogo from "@/components/shared/EntityLogo";
 import PostCard from "@/components/posts/PostCard";
 import { Users, MapPin, Mail, Phone, Globe, ExternalLink, GraduationCap, Shield, Clock, Calendar, Award, Building, Sparkles } from "lucide-react";
 
@@ -68,7 +69,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
     _count: { subscriptions: apiClub.subscriberCount },
   };
 
-  const categoryColor = club.category?.color || "#F97316";
+  const categoryColor = club.category?.color || "#B45F2C";
 
   let socialLinks: any = {};
   if (club.socialLinks) {
@@ -103,17 +104,12 @@ export default async function ClubDetailPage({ params }: PageProps) {
         </div>
 
         <div className="absolute -bottom-10 md:-bottom-14 left-6 md:left-10 flex items-end gap-4">
-          {club.logo ? (
-            <img
-              src={club.logo}
-              alt={club.name}
-              className="w-20 h-20 md:w-28 md:h-28 rounded-2xl border-4 border-white shadow-xl object-cover bg-white"
-            />
-          ) : (
-            <div className="w-20 h-20 md:w-28 md:h-28 rounded-2xl border-4 border-white shadow-xl flex items-center justify-center text-white font-black text-3xl bg-gradient-to-br from-[#2A379B] to-[#202A8D]">
-              {club.name.charAt(0)}
-            </div>
-          )}
+          <EntityLogo
+            src={club.logo}
+            alt={club.name}
+            fallback={club.name}
+            className="w-20 h-20 md:w-28 md:h-28 rounded-2xl border-4 border-white shadow-xl bg-gradient-to-br from-[#2A379B] to-[#202A8D]"
+          />
         </div>
       </div>
 
@@ -127,11 +123,11 @@ export default async function ClubDetailPage({ params }: PageProps) {
                   {club.category.name}
                 </span>
               )}
-              <h1 className="text-2xl md:text-3xl font-black text-[#1E293B] mt-1">
+              <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mt-1">
                 {club.name}
               </h1>
               {club.motto && (
-                <p className="text-xs italic text-[#F97316] font-semibold mt-1">
+                <p className="text-xs italic text-[#B45F2C] dark:text-[#e08a52] font-semibold mt-1">
                   « {club.motto} »
                 </p>
               )}
@@ -151,7 +147,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
                 {club.institution && (
                   <Link
                     href={`/etablissements/${club.institution.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs text-[#202A8D] hover:text-[#F97316] font-medium"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#202A8D] dark:text-[#a9b2ee] hover:text-[#B45F2C] dark:text-[#e08a52] font-medium"
                   >
                     <GraduationCap size={15} />
                     {club.institution.name}
@@ -175,7 +171,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
           </div>
 
           {club.description && (
-            <p className="text-[#475569] leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
               {club.description}
             </p>
           )}
@@ -186,7 +182,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
                 <CardTitle className="text-lg">Présentation détaillée</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-[#475569] whitespace-pre-line leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line leading-relaxed">
                   {club.longDescription}
                 </p>
               </CardContent>
@@ -287,7 +283,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
           )}
 
           <div>
-            <h2 className="text-xl font-bold text-[#1E293B] mb-4">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
               Publications du club
             </h2>
             {posts.length === 0 ? (
@@ -316,7 +312,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
           <Card>
             <CardContent className="pt-6">
               <div className="text-center p-3 bg-[#F8FAFC] rounded-lg">
-                <div className="text-2xl font-black text-[#202A8D]">
+                <div className="text-2xl font-black text-[#202A8D] dark:text-[#a9b2ee]">
                   {club._count.subscriptions}
                 </div>
                 <div className="text-xs text-[#64748B]">Membres abonnés</div>
@@ -346,7 +342,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
                     </div>
                   )}
                   <div>
-                    <p className="text-sm font-semibold text-[#1E293B]">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
                       {club.institution.name}
                     </p>
                     {club.institution.city && (
@@ -368,7 +364,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
               {club.email && (
                 <div className="flex items-center gap-2 text-sm">
                   <Mail size={15} className="text-[#64748B] shrink-0" />
-                  <a href={`mailto:${club.email}`} className="text-[#475569] hover:text-[#F97316] break-all">
+                  <a href={`mailto:${club.email}`} className="text-slate-600 dark:text-slate-400 hover:text-[#B45F2C] dark:text-[#e08a52] break-all">
                     {club.email}
                   </a>
                 </div>
@@ -376,7 +372,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
               {club.phone && (
                 <div className="flex items-center gap-2 text-sm">
                   <Phone size={15} className="text-[#64748B] shrink-0" />
-                  <a href={`tel:${club.phone}`} className="text-[#475569] hover:text-[#F97316]">
+                  <a href={`tel:${club.phone}`} className="text-slate-600 dark:text-slate-400 hover:text-[#B45F2C] dark:text-[#e08a52]">
                     {club.phone}
                   </a>
                 </div>

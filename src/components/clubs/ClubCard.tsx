@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EntityLogo from "@/components/shared/EntityLogo";
 import { Users, ArrowRight, ShieldCheck, MapPin } from "lucide-react";
 import { getCountryName } from "@/lib/geo";
 import CountryFlag from "@/components/shared/CountryFlag";
@@ -35,15 +36,12 @@ export default function ClubCard({ club, compact }: ClubCardProps) {
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-white text-base shrink-0 overflow-hidden shadow-2xs bg-gradient-to-br from-[#2A379B] to-[#202A8D]"
             >
-              {club.logo ? (
-                <img
-                  src={club.logo}
-                  alt={club.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                club.name.charAt(0)
-              )}
+              <EntityLogo
+                src={club.logo}
+                alt={club.name}
+                fallback={club.name}
+                className="w-full h-full"
+              />
             </div>
 
             <div className="flex items-center gap-1.5 flex-wrap justify-end">
