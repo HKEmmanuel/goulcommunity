@@ -31,7 +31,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              La plateforme numérique des communautés universitaires au Togo. Découvrez les universités, grandes écoles et associations pour vous orienter et vous impliquer.
+              La communauté des universitaires du monde entier, lancée au Togo. Explorez les universités et grandes écoles, rejoignez les clubs et suivez la vie des campus.
             </p>
 
             <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
@@ -136,9 +136,17 @@ export default function Footer() {
           <p>
             &copy; {year} GOULCOMMUNITY. Tous droits réservés. Lomé, Togo.
           </p>
-          <p className="text-[11px] text-slate-400">
-            « Connectés pour impacter »
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/mentions-legales" className="hover:text-white transition-colors">
+              Mentions légales
+            </Link>
+            <Link href="/conditions-utilisation" className="hover:text-white transition-colors">
+              Conditions d&apos;utilisation
+            </Link>
+            <Link href="/confidentialite" className="hover:text-white transition-colors">
+              Confidentialité
+            </Link>
+          </div>
         </div>
 
         {/* Attribution required by the data licences behind the directory. */}

@@ -12,14 +12,14 @@ const slides = [
     title: "La vie universitaire du Togo,",
     accent: "au même endroit.",
     description:
-      "Établissements, formations, clubs et actualités campus — tout ce que les étudiants et futurs étudiants togolais cherchent, réuni sur une seule plateforme.",
+      "Établissements, formations, clubs et actualités campus — la communauté des universitaires du monde entier commence au Togo.",
   },
   {
     eyebrow: "Établissements & formations",
     title: "Trouve ton école,",
     accent: "choisis ton avenir.",
     description:
-      "Explore les universités, grandes écoles et formations du Togo grâce à un annuaire simple, moderne et régulièrement mis à jour.",
+      "Explore les universités et grandes écoles du monde entier — 30 000 fiches dans 223 pays, et en priorité celles du Togo.",
   },
   {
     eyebrow: "Clubs & communauté",

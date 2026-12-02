@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | GOULCOMMUNITY",
   },
   description:
-    "La plateforme numérique des communautés universitaires au Togo. Découvrez les établissements, clubs et restez connecté à votre communauté.",
+    "La communauté des universitaires du monde entier : annuaire des universités et grandes écoles, clubs étudiants et actualités campus. Lancement au Togo.",
   keywords: ["université", "togo", "communauté", "étudiants", "clubs", "formations"],
   manifest: "/manifest.webmanifest",
   appleWebApp: {
