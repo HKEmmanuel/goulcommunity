@@ -234,7 +234,11 @@ export default function InscriptionPage() {
             <Input
               label="Nom d'utilisateur unique"
               placeholder="kodjo_m"
-              hint="Proposé à partir de votre nom — vous pouvez le modifier"
+              hint={
+                usernameEdited
+                  ? "Lettres minuscules, chiffres et « _ » uniquement"
+                  : "Proposé à partir de votre nom — vous pouvez le modifier"
+              }
               error={errors.username?.message}
               {...register("username", {
                 onChange: () => setUsernameEdited(true),
