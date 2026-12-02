@@ -28,6 +28,47 @@ use Illuminate\Validation\ValidationException;
  */
 class AuthController extends Controller
 {
+    /**
+     * GET /api/v1/auth/username-suggestion
+     *
+     * Propose un nom d'utilisateur à partir du prénom et du nom, en vérifiant sa
+     * disponibilité, et renvoie une variante libre si la base est déjà prise.
+     * Lecture seule, sans création de compte.
+     */
+    public function usernameSuggestion(Request $request): JsonResponse
+    {
+        $first = trim((string) $request->query('firstName', ''));
+        $last = trim((string) $request->query('lastName', ''));
+        $wanted = $this->slugUsername((string) $request->query('username', ''));
+
+        $base = $wanted !== '' ? $wanted : $this->slugUsername($first.' '.$last);
+        $base = mb_substr($base !== '' ? $base : 'membre', 0, 24);
+
+        $available = ! User::query()->where('username', $base)->exists();
+        $suggestion = $base;
+        $suffix = 1;
+
+        while (User::query()->where('username', $suggestion)->exists()) {
+            $suffix++;
+            $suggestion = mb_substr($base, 0, 24).$suffix;
+        }
+
+        return response()->json([
+            'base' => $base,
+            'available' => $available,
+            'suggestion' => $suggestion,
+        ]);
+    }
+
+    /** Nom d'utilisateur normalisé : minuscules, sans accents, séparateur « _ ». */
+    private function slugUsername(string $value): string
+    {
+        $value = \App\Support\SearchText::normalize($value);
+        $value = preg_replace('/[^a-z0-9]+/', '_', $value) ?? '';
+
+        return trim($value, '_');
+    }
+
     public function register(RegisterRequest $request): JsonResponse
     {
         $data = $request->validated();

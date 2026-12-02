@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -72,10 +72,72 @@ export default function InscriptionPage() {
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
   });
+
+  const firstName = watch("firstName");
+  const lastName = watch("lastName");
+  const usernameValue = watch("username");
+
+  // Le nom d'utilisateur est proposé tant que l'utilisateur ne l'a pas modifié.
+  const [usernameEdited, setUsernameEdited] = useState(false);
+  const [usernameState, setUsernameState] = useState<{
+    status: "idle" | "checking" | "available" | "taken";
+    suggestion?: string;
+  }>({ status: "idle" });
+
+  /** « Amadou Kone » → « amadou_kone » (minuscules, sans accents). */
+  const slugifyUsername = (value: string) =>
+    value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+
+  useEffect(() => {
+    if (usernameEdited) return;
+
+    const base = slugifyUsername(`${firstName ?? ""} ${lastName ?? ""}`);
+
+    if (base.length < 3) return;
+
+    setValue("username", base, { shouldValidate: false });
+  }, [firstName, lastName, usernameEdited, setValue]);
+
+  // Disponibilité vérifiée à la frappe (400 ms), y compris pour la proposition.
+  useEffect(() => {
+    const value = (usernameValue ?? "").trim();
+
+    if (value.length < 3) {
+      setUsernameState({ status: "idle" });
+      return;
+    }
+
+    setUsernameState({ status: "checking" });
+
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `/api/auth/username-suggestion?username=${encodeURIComponent(value)}`,
+        );
+        const data = await response.json();
+
+        setUsernameState({
+          status: data.available ? "available" : "taken",
+          suggestion: data.suggestion,
+        });
+      } catch {
+        setUsernameState({ status: "idle" });
+      }
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [usernameValue]);
 
   const onSubmit = async (data: RegisterForm) => {
     try {
@@ -160,13 +222,47 @@ export default function InscriptionPage() {
             />
           </div>
 
-          <Input
-            label="Nom d'utilisateur unique"
-            placeholder="kodjo_m"
-            hint="Minuscules, chiffres et underscores uniquement"
-            error={errors.username?.message}
-            {...register("username")}
-          />
+          <div>
+            <Input
+              label="Nom d'utilisateur unique"
+              placeholder="kodjo_m"
+              hint="Proposé à partir de votre nom — vous pouvez le modifier"
+              error={errors.username?.message}
+              {...register("username", {
+                onChange: () => setUsernameEdited(true),
+              })}
+            />
+
+            {usernameState.status === "checking" && (
+              <p className="mt-1 text-[11px] text-slate-400">Vérification de la disponibilité…</p>
+            )}
+
+            {usernameState.status === "available" && (
+              <p className="mt-1 text-[11px] font-semibold text-emerald-600">✓ Disponible</p>
+            )}
+
+            {usernameState.status === "taken" && (
+              <p className="mt-1 text-[11px] text-rose-600">
+                ✗ Déjà pris ·{" "}
+                {usernameState.suggestion && usernameState.suggestion !== usernameValue ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setValue("username", usernameState.suggestion as string, {
+                        shouldValidate: true,
+                      });
+                      setUsernameEdited(true);
+                    }}
+                    className="font-bold underline hover:text-rose-700 cursor-pointer"
+                  >
+                    utiliser « {usernameState.suggestion} »
+                  </button>
+                ) : (
+                  <span>choisissez un autre nom</span>
+                )}
+              </p>
+            )}
+          </div>
 
           <Input
             label="Adresse email"

@@ -53,6 +53,7 @@ Route::get('posts', [PostController::class, 'index']);
     // ── Authentication ─────────────────────────────────────────────────────
     Route::middleware('throttle:auth')->group(function () {
         Route::post('auth/register', [AuthController::class, 'register']);
+Route::get('auth/username-suggestion', [AuthController::class, 'usernameSuggestion']);
         Route::post('auth/login', [AuthController::class, 'login']);
     });
 
