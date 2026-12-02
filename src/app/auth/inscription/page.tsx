@@ -86,7 +86,7 @@ export default function InscriptionPage() {
   // Le nom d'utilisateur est proposé tant que l'utilisateur ne l'a pas modifié.
   const [usernameEdited, setUsernameEdited] = useState(false);
   const [usernameState, setUsernameState] = useState<{
-    status: "idle" | "checking" | "available" | "taken";
+    status: "idle" | "checking" | "available" | "taken" | "unknown";
     suggestion?: string;
   }>({ status: "idle" });
 
@@ -125,6 +125,14 @@ export default function InscriptionPage() {
         const response = await fetch(
           `/api/auth/username-suggestion?username=${encodeURIComponent(value)}`,
         );
+
+        if (!response.ok) {
+          // Ne jamais annoncer « déjà pris » quand la vérification a échoué :
+          // on laisse l'utilisateur continuer, le serveur tranchera à l'envoi.
+          setUsernameState({ status: "unknown" });
+          return;
+        }
+
         const data = await response.json();
 
         setUsernameState({
@@ -132,7 +140,7 @@ export default function InscriptionPage() {
           suggestion: data.suggestion,
         });
       } catch {
-        setUsernameState({ status: "idle" });
+        setUsernameState({ status: "unknown" });
       }
     }, 400);
 
@@ -239,6 +247,13 @@ export default function InscriptionPage() {
 
             {usernameState.status === "available" && (
               <p className="mt-1 text-[11px] font-semibold text-emerald-600">✓ Disponible</p>
+            )}
+
+            {usernameState.status === "unknown" && (
+              <p className="mt-1 text-[11px] text-slate-400">
+                Vérification momentanément indisponible — l&apos;unicité sera contrôlée à
+                l&apos;envoi.
+              </p>
             )}
 
             {usernameState.status === "taken" && (
