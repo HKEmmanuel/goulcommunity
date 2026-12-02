@@ -7,6 +7,10 @@ Le projet suit une numérotation `MAJEUR.MINEUR.CORRECTIF`.
 
 ### Ajouté
 
+- **Barre de recherche générale sur l'annuaire** : même composant que l'accueil,
+  placée sous le titre, qui cherche dans les établissements **en conservant les
+  filtres actifs** (pays, ville, type, domaine, niveau) ; les filtres existants
+  restent inchangés.
 - **Annuaire mondial en production** : 30 911 établissements sur 223 pays et
   territoires, importés pays par pays (222 fichiers CSV, 0 erreur). L'archive des
   fichiers par pays est fournie : `docs/exemples/universites-par-pays.zip`.
