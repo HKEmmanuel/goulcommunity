@@ -4,6 +4,7 @@ import { Globe, ChevronLeft, ChevronRight } from "lucide-react";
 import { institutionsApi } from "@/lib/api/endpoints";
 import InstitutionCard from "@/components/institutions/InstitutionCard";
 import InstitutionFilterBar from "@/components/institutions/InstitutionFilterBar";
+import SearchBar from "@/components/shared/SearchBar";
 import type { Institution } from "@/lib/api/types";
 
 interface PageProps {
@@ -125,6 +126,18 @@ export default async function EtablissementsPage({ searchParams }: PageProps) {
               <>Consultez les fiches des universités, grandes écoles et instituts référencés.</>
             )}
           </p>
+        </div>
+
+        {/* Recherche générale : même barre que la page d'accueil, mais reste sur
+            l'annuaire en conservant les filtres déjà choisis. */}
+        <div className="max-w-2xl">
+          <SearchBar
+            key={q}
+            variant="hero"
+            targetPath="/etablissements"
+            defaultValue={q}
+            placeholder="Rechercher un établissement, un sigle, une ville…"
+          />
         </div>
 
         <Suspense fallback={<div className="h-40 rounded-2xl bg-slate-100 animate-pulse" />}>

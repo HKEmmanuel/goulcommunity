@@ -10,6 +10,12 @@ interface SearchBarProps {
   className?: string;
   variant?: "default" | "hero";
   defaultValue?: string;
+  /**
+   * Page sur laquelle envoyer la recherche. Par défaut, la recherche unifiée
+   * (`/recherche`). Sur l'annuaire, on reste sur `/etablissements` en conservant
+   * les filtres actifs (pays, ville, type…).
+   */
+  targetPath?: string;
 }
 
 export default function SearchBar({
@@ -17,6 +23,7 @@ export default function SearchBar({
   className,
   variant = "default",
   defaultValue = "",
+  targetPath,
 }: SearchBarProps) {
   const [query, setQuery] = useState(defaultValue);
   const router = useRouter();
@@ -24,12 +31,21 @@ export default function SearchBar({
   const handleSearch = useCallback(
     (customTerm?: string) => {
       const term = customTerm !== undefined ? customTerm : query;
-      if (term.trim()) {
-        // Unified search page: institutions AND clubs in a single result list.
-        router.push(`/recherche?q=${encodeURIComponent(term.trim())}`);
+      if (!term.trim()) return;
+
+      if (targetPath) {
+        // Conserve les filtres courants, remplace la recherche, revient en page 1.
+        const params = new URLSearchParams(window.location.search);
+        params.set("q", term.trim());
+        params.delete("page");
+        router.push(`${targetPath}?${params.toString()}`);
+        return;
       }
+
+      // Unified search page: institutions AND clubs in a single result list.
+      router.push(`/recherche?q=${encodeURIComponent(term.trim())}`);
     },
-    [query, router]
+    [query, router, targetPath]
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
