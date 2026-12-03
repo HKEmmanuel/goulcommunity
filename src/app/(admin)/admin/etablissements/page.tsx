@@ -616,11 +616,11 @@ export default function AdminInstitutionsPage() {
             <Globe size={13} />
             <span>Gestion Territoriale • Pays &amp; Villes</span>
           </div>
-          <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+          <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <School size={26} className="text-[#202A8D]" />
             Paramétrage des Universités &amp; Annuaire
           </h1>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Configurez les universités, grandes écoles et instituts par pays et par ville pour enrichir automatiquement l&apos;annuaire public.
           </p>
         </div>
@@ -942,7 +942,7 @@ export default function AdminInstitutionsPage() {
       <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-bold text-[#64748B] uppercase">
+            <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">
               <tr>
                 <th className="px-6 py-4">Établissement</th>
                 <th className="px-4 py-4">Pays &amp; Ville</th>
@@ -988,7 +988,7 @@ export default function AdminInstitutionsPage() {
                             className="shrink-0 border border-slate-200 shadow-2xs"
                           />
                           <div className="min-w-0">
-                            <p className="font-bold text-[#1E293B] text-sm truncate max-w-xs">
+                            <p className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate max-w-xs">
                               {inst.name}
                             </p>
                             {inst.description && (
@@ -1020,12 +1020,12 @@ export default function AdminInstitutionsPage() {
                       </td>
 
                       {/* Subscribers */}
-                      <td className="px-4 py-4 text-xs font-semibold text-[#1E293B]">
+                      <td className="px-4 py-4 text-xs font-semibold text-slate-900 dark:text-slate-100">
                         {inst._count?.subscriptions || inst.subscriberCount || 0}
                       </td>
 
                       {/* Clubs */}
-                      <td className="px-4 py-4 text-xs font-semibold text-[#1E293B]">
+                      <td className="px-4 py-4 text-xs font-semibold text-slate-900 dark:text-slate-100">
                         {inst._count?.clubs || 0}
                       </td>
 

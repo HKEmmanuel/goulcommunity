@@ -362,7 +362,7 @@ export default function ParametresPage() {
     <div className="space-y-6 max-w-5xl">
       {/* Header */}
       <div className="pb-4 border-b border-slate-200">
-        <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+        <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <Settings size={24} className="text-[#202A8D]" />
           Paramètres du profil &amp; Parcours
         </h1>

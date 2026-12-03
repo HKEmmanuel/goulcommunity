@@ -89,11 +89,11 @@ export default function ManagerEquipePage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+        <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <Users size={24} className="text-[#202A8D]" />
           Gestion de l&apos;équipe et des accès
         </h1>
-        <p className="text-xs text-[#64748B] mt-1">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Attribuez des rôles avec permissions spécifiques pour déléguer la gestion de cette page.
         </p>
       </div>
@@ -153,12 +153,12 @@ export default function ManagerEquipePage() {
 
       {/* Team list */}
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
-        <h2 className="text-base font-bold text-[#1E293B] mb-4 pb-3 border-b border-[#E2E8F0]">
+        <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-4 pb-3 border-b border-[#E2E8F0]">
           Collaborateurs actuels ({team.length})
         </h2>
 
         {team.length === 0 ? (
-          <p className="text-xs text-[#64748B] py-4 text-center italic">
+          <p className="text-xs text-slate-500 dark:text-slate-400 py-4 text-center italic">
             Aucun gestionnaire assigné en dehors des administrateurs généraux.
           </p>
         ) : (
@@ -170,10 +170,10 @@ export default function ManagerEquipePage() {
                     {member.user.firstName.charAt(0)}
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-[#1E293B]">
+                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                       {member.user.firstName} {member.user.lastName}
                     </p>
-                    <p className="text-xs text-[#64748B]">{member.user.email}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{member.user.email}</p>
                   </div>
                 </div>
 

@@ -40,11 +40,11 @@ export default async function MesClubsPage() {
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
         <div>
-          <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+          <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Users size={24} className="text-[#202A8D]" />
             Mes clubs
           </h1>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Gérez les clubs dont vous êtes responsable.
           </p>
         </div>
@@ -63,10 +63,10 @@ export default async function MesClubsPage() {
             <Users size={32} />
           </div>
           <div className="space-y-1">
-            <h2 className="font-black text-[#1E293B] text-lg">
+            <h2 className="font-black text-slate-900 dark:text-slate-100 text-lg">
               Vous ne gérez aucun club
             </h2>
-            <p className="text-sm text-[#64748B] max-w-sm mx-auto">
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
               Créez votre premier club pour commencer à publier des annonces et
               gérer vos membres.
             </p>
@@ -107,7 +107,7 @@ export default async function MesClubsPage() {
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="font-black text-[#1E293B] text-base">
+                        <h2 className="font-black text-slate-900 dark:text-slate-100 text-base">
                           {club.name}
                         </h2>
                         {/* Role Badge */}
@@ -121,7 +121,7 @@ export default async function MesClubsPage() {
                         )}
                       </div>
                       {club.description && (
-                        <p className="text-xs text-[#64748B] mt-1 line-clamp-2">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                           {club.description}
                         </p>
                       )}

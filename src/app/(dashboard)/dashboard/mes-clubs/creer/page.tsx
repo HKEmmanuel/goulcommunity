@@ -120,20 +120,20 @@ export default function CreerClubPage() {
       <div className="flex items-center gap-3 pb-4 border-b border-[#E2E8F0]">
         <Link
           href="/dashboard/mes-clubs"
-          className="text-xs text-[#64748B] hover:text-[#1E293B] flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-slate-100 flex items-center gap-1 transition-colors"
         >
           Mes clubs
         </Link>
-        <ArrowRight size={12} className="text-[#64748B]" />
-        <span className="text-xs text-[#1E293B] font-semibold">Créer un club</span>
+        <ArrowRight size={12} className="text-slate-500 dark:text-slate-400" />
+        <span className="text-xs text-slate-900 dark:text-slate-100 font-semibold">Créer un club</span>
       </div>
 
       <div>
-        <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+        <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <Users size={24} className="text-[#202A8D]" />
           Créer un nouveau club
         </h1>
-        <p className="text-xs text-[#64748B] mt-1">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Remplissez les informations ci-dessous pour créer votre club. Vous en
           deviendrez automatiquement le gestionnaire.
         </p>
@@ -185,8 +185,8 @@ export default function CreerClubPage() {
             {/* Localisation optionnelle : Pays & Ville */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               <div>
-                <label className="block text-xs font-semibold text-[#1E293B] mb-1">
-                  Pays d&apos;implantation <span className="text-[#64748B] font-normal">(optionnel)</span>
+                <label className="block text-xs font-semibold text-slate-900 dark:text-slate-100 mb-1">
+                  Pays d&apos;implantation <span className="text-slate-500 dark:text-slate-400 font-normal">(optionnel)</span>
                 </label>
                 <SearchableCountrySelect
                   value={country}
@@ -202,8 +202,8 @@ export default function CreerClubPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1E293B] mb-1">
-                  Ville d&apos;implantation <span className="text-[#64748B] font-normal">(optionnel)</span>
+                <label className="block text-xs font-semibold text-slate-900 dark:text-slate-100 mb-1">
+                  Ville d&apos;implantation <span className="text-slate-500 dark:text-slate-400 font-normal">(optionnel)</span>
                 </label>
                 {country && getCitiesForCountry(country).length > 0 ? (
                   <div className="space-y-1.5">
@@ -240,9 +240,9 @@ export default function CreerClubPage() {
 
             {/* Institution lookup */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#1E293B]">
+              <label className="block text-xs font-semibold text-slate-900 dark:text-slate-100">
                 Établissement de rattachement{" "}
-                <span className="text-[#64748B] font-normal">(optionnel)</span>
+                <span className="text-slate-500 dark:text-slate-400 font-normal">(optionnel)</span>
               </label>
               <div className="flex gap-2">
                 <div className="flex-1">
@@ -267,7 +267,7 @@ export default function CreerClubPage() {
                   ✓ Établissement lié avec succès (ID: {institutionId.slice(0, 8)}…)
                 </p>
               )}
-              <p className="text-[11px] text-[#64748B]">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Entrez le slug de l&apos;université ou de l&apos;école à laquelle appartient ce club, puis cliquez sur{" "}
                 <strong>Vérifier</strong>.
               </p>

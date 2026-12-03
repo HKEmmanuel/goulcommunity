@@ -51,11 +51,11 @@ export default function FilActualitePage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
         <div>
-          <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+          <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <BookOpen size={24} className="text-[#202A8D]" />
             Fil d&apos;actualité personnalisé
           </h1>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Publications exclusives issues de vos abonnements aux établissements et clubs.
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function FilActualitePage() {
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                 filter === "all"
                   ? "bg-[#202A8D] text-white"
-                  : "text-[#64748B] hover:text-[#1E293B]"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-slate-100"
               }`}
             >
               Tous
@@ -77,7 +77,7 @@ export default function FilActualitePage() {
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                 filter === "unread"
                   ? "bg-[#F97316] text-white"
-                  : "text-[#64748B] hover:text-[#1E293B]"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-slate-100"
               }`}
             >
               Non lus
@@ -111,10 +111,10 @@ export default function FilActualitePage() {
       ) : posts.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-2xl border border-[#E2E8F0] p-8">
           <BookOpen size={48} className="mx-auto text-[#CBD5E1] mb-3" />
-          <h3 className="text-base font-bold text-[#1E293B] mb-1">
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1">
             {filter === "unread" ? "Aucune publication non lue !" : "Votre fil est vide"}
           </h3>
-          <p className="text-xs text-[#64748B] max-w-sm mx-auto mb-6">
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-6">
             {filter === "unread"
               ? "Bravo ! Vous êtes à jour avec toutes les annonces de vos établissements et clubs."
               : "Abonnez-vous à des universités ou des associations pour enrichir votre fil quotidien."}

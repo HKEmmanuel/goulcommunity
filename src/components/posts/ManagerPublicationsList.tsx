@@ -117,10 +117,10 @@ export default function ManagerPublicationsList({
       {/* List Header + Filter Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
         <div>
-          <h2 className="text-base font-bold text-[#1E293B]">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
             Historique des publications ({posts.length})
           </h2>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Gérez, modifiez ou supprimez vos publications comme sur les réseaux sociaux.
           </p>
         </div>

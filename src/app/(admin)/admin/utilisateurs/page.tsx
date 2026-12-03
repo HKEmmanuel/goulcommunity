@@ -641,11 +641,11 @@ export default function AdminUsersPage() {
             <Shield size={13} />
             <span>Hiérarchisation &amp; Gouvernance Complète</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
             <Users size={26} className="text-[#202A8D]" />
             Utilisateurs &amp; Rôles Hiérarchiques
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
             Créez des utilisateurs et attribuez des rôles précis selon la hiérarchie de la plateforme : rôles système (Étudiant, Leader, Admin, Modérateur), gouvernance d&apos;établissement (Direction, Doyen, Vie étudiante) et bureaux de clubs (Président, SG, Trésorier, etc.).
           </p>
         </div>
@@ -790,7 +790,7 @@ export default function AdminUsersPage() {
       <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-bold text-[#64748B] uppercase tracking-wider">
+            <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               <tr>
                 <th className="px-5 py-3.5">Utilisateur &amp; Pays</th>
                 <th className="px-4 py-3.5">Contact</th>
@@ -830,14 +830,14 @@ export default function AdminUsersPage() {
                           </div>
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <p className="font-bold text-[#1E293B] text-sm">
+                              <p className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                                 {u.firstName} {u.lastName}
                               </p>
                               <span title={getCountryName(u.country)} className="inline-flex">
                                 <CountryFlag code={u.country} className="w-[16px] h-[12px]" />
                               </span>
                             </div>
-                            <p className="text-xs text-[#64748B]">@{u.username}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">@{u.username}</p>
                             {(u.school || u.specialty) && (
                               <div
                                 className="flex items-center gap-1 text-[11px] text-blue-700 font-medium mt-0.5 max-w-[220px] truncate"
@@ -855,7 +855,7 @@ export default function AdminUsersPage() {
                       </td>
 
                       {/* Contact */}
-                      <td className="px-4 py-4 text-xs text-[#64748B]">
+                      <td className="px-4 py-4 text-xs text-slate-500 dark:text-slate-400">
                         <p className="font-medium text-slate-700">{u.email}</p>
                         {u.phone ? (
                           <p className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">

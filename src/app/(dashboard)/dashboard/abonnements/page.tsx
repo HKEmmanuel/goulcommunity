@@ -47,11 +47,11 @@ export default function AbonnementsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+        <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <Bookmark size={24} className="text-[#F97316]" />
           Gestion de vos abonnements
         </h1>
-        <p className="text-xs text-[#64748B] mt-1">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Vos abonnements aux écoles et aux clubs sont indépendants : suivez une école sans nécessairement recevoir les actualités de tous ses clubs, et vice versa.
         </p>
       </div>
@@ -68,7 +68,7 @@ export default function AbonnementsPage() {
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E2E8F0]">
               <div className="flex items-center gap-2">
                 <GraduationCap size={20} className="text-[#202A8D]" />
-                <h2 className="text-base font-bold text-[#1E293B]">
+                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                   Établissements suivis ({instSubs.length})
                 </h2>
               </div>
@@ -80,7 +80,7 @@ export default function AbonnementsPage() {
             </div>
 
             {instSubs.length === 0 ? (
-              <p className="text-xs text-[#64748B] italic py-4">
+              <p className="text-xs text-slate-500 dark:text-slate-400 italic py-4">
                 Vous ne suivez aucun établissement pour le moment.
               </p>
             ) : (
@@ -106,10 +106,10 @@ export default function AbonnementsPage() {
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#1E293B] truncate hover:text-[#202A8D]">
+                        <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate hover:text-[#202A8D]">
                           {sub.institution.name}
                         </p>
-                        <p className="text-[0.7rem] text-[#64748B]">{sub.institution.city || "Togo"}</p>
+                        <p className="text-[0.7rem] text-slate-500 dark:text-slate-400">{sub.institution.city || "Togo"}</p>
                       </div>
                     </Link>
                     <Button
@@ -132,7 +132,7 @@ export default function AbonnementsPage() {
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E2E8F0]">
               <div className="flex items-center gap-2">
                 <Users size={20} className="text-[#F97316]" />
-                <h2 className="text-base font-bold text-[#1E293B]">
+                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                   Clubs &amp; Associations suivis ({clubSubs.length})
                 </h2>
               </div>
@@ -144,7 +144,7 @@ export default function AbonnementsPage() {
             </div>
 
             {clubSubs.length === 0 ? (
-              <p className="text-xs text-[#64748B] italic py-4">
+              <p className="text-xs text-slate-500 dark:text-slate-400 italic py-4">
                 Vous ne suivez aucun club pour le moment.
               </p>
             ) : (
@@ -170,11 +170,11 @@ export default function AbonnementsPage() {
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#1E293B] truncate hover:text-[#F97316]">
+                        <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate hover:text-[#F97316]">
                           {sub.club.name}
                         </p>
                         {sub.club.institution && (
-                          <p className="text-[0.7rem] text-[#64748B] truncate">
+                          <p className="text-[0.7rem] text-slate-500 dark:text-slate-400 truncate">
                             {sub.club.institution.name}
                           </p>
                         )}

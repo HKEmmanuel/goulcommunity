@@ -55,7 +55,7 @@ export default async function ManagerLayout({ children, params }: LayoutProps) {
             <div className="mb-4">
               <Link
                 href={upperType === "INSTITUTION" ? `/etablissements/${slug}` : `/clubs/${slug}`}
-                className="inline-flex items-center gap-1.5 text-xs text-[#64748B] hover:text-[#202A8D] mb-3"
+                className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-[#202A8D] mb-3"
               >
                 <ArrowLeft size={14} /> Voir la page publique
               </Link>
@@ -63,7 +63,7 @@ export default async function ManagerLayout({ children, params }: LayoutProps) {
                 <p className="text-[0.65rem] font-bold text-[#202A8D] uppercase tracking-wider">
                   Espace de gestion {upperType === "INSTITUTION" ? "Établissement" : "Club"}
                 </p>
-                <p className="text-sm font-bold text-[#1E293B] truncate mt-0.5">
+                <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate mt-0.5">
                   {page.name}
                 </p>
               </div>
@@ -72,21 +72,21 @@ export default async function ManagerLayout({ children, params }: LayoutProps) {
             <nav className="space-y-1">
               <Link
                 href={basePath}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#1E293B]"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-[#F8FAFC] hover:text-slate-900 dark:text-slate-100"
               >
                 <LayoutDashboard size={18} />
                 Vue d&apos;ensemble
               </Link>
               <Link
                 href={`${basePath}/publications`}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#1E293B]"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-[#F8FAFC] hover:text-slate-900 dark:text-slate-100"
               >
                 <Newspaper size={18} />
                 Publications &amp; Annonces
               </Link>
               <Link
                 href={`${basePath}/equipe`}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#1E293B]"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-[#F8FAFC] hover:text-slate-900 dark:text-slate-100"
               >
                 <Users size={18} />
                 Équipe &amp; Rôles
@@ -94,7 +94,7 @@ export default async function ManagerLayout({ children, params }: LayoutProps) {
               {upperType === "CLUB" && (
                 <Link
                   href={`/dashboard/mes-clubs/${page.id}/parametres`}
-                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#1E293B]"
+                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-[#F8FAFC] hover:text-slate-900 dark:text-slate-100"
                 >
                   <Settings size={18} />
                   Paramètres &amp; Logo

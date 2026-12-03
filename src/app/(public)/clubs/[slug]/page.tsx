@@ -288,7 +288,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
             </h2>
             {posts.length === 0 ? (
               <div className="text-center py-12 bg-white rounded-xl border border-[#E2E8F0]">
-                <p className="text-sm text-[#64748B]">Aucune publication pour le moment.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Aucune publication pour le moment.</p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -315,7 +315,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
                 <div className="text-2xl font-black text-[#202A8D] dark:text-[#a9b2ee]">
                   {club._count.subscriptions}
                 </div>
-                <div className="text-xs text-[#64748B]">Membres abonnés</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">Membres abonnés</div>
               </div>
             </CardContent>
           </Card>
@@ -346,7 +346,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
                       {club.institution.name}
                     </p>
                     {club.institution.city && (
-                      <p className="text-xs text-[#64748B] flex items-center gap-1">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
                         <MapPin size={11} /> {club.institution.city}
                       </p>
                     )}
@@ -363,7 +363,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
             <CardContent className="space-y-3">
               {club.email && (
                 <div className="flex items-center gap-2 text-sm">
-                  <Mail size={15} className="text-[#64748B] shrink-0" />
+                  <Mail size={15} className="text-slate-500 dark:text-slate-400 shrink-0" />
                   <a href={`mailto:${club.email}`} className="text-slate-600 dark:text-slate-400 hover:text-[#B45F2C] dark:text-[#e08a52] break-all">
                     {club.email}
                   </a>
@@ -371,7 +371,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
               )}
               {club.phone && (
                 <div className="flex items-center gap-2 text-sm">
-                  <Phone size={15} className="text-[#64748B] shrink-0" />
+                  <Phone size={15} className="text-slate-500 dark:text-slate-400 shrink-0" />
                   <a href={`tel:${club.phone}`} className="text-slate-600 dark:text-slate-400 hover:text-[#B45F2C] dark:text-[#e08a52]">
                     {club.phone}
                   </a>
@@ -379,7 +379,7 @@ export default async function ClubDetailPage({ params }: PageProps) {
               )}
               {club.website && (
                 <div className="flex items-center gap-2 text-sm">
-                  <Globe size={15} className="text-[#64748B] shrink-0" />
+                  <Globe size={15} className="text-slate-500 dark:text-slate-400 shrink-0" />
                   <a href={club.website} target="_blank" rel="noreferrer" className="text-[#3B82F6] hover:underline flex items-center gap-1">
                     Site web <ExternalLink size={11} />
                   </a>

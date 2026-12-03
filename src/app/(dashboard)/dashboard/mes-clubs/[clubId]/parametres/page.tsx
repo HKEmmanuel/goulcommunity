@@ -455,7 +455,7 @@ export default function ClubParametresPage() {
   if (!club) {
     return (
       <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-10 text-center space-y-4">
-        <p className="text-[#64748B] text-sm">Club introuvable ou accès refusé.</p>
+        <p className="text-slate-500 dark:text-slate-400 text-sm">Club introuvable ou accès refusé.</p>
         <Link href="/dashboard/mes-clubs">
           <Button variant="outline" className="gap-2">
             <ArrowLeft size={14} />
@@ -496,28 +496,28 @@ export default function ClubParametresPage() {
       <div className="flex items-center gap-2 pb-4 border-b border-[#E2E8F0]">
         <Link
           href="/dashboard/mes-clubs"
-          className="text-xs text-[#64748B] hover:text-[#1E293B] transition-colors"
+          className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-slate-100 transition-colors"
         >
           Mes clubs
         </Link>
-        <ArrowRight size={12} className="text-[#64748B]" />
-        <span className="text-xs text-[#1E293B] font-semibold truncate max-w-[180px]">
+        <ArrowRight size={12} className="text-slate-500 dark:text-slate-400" />
+        <span className="text-xs text-slate-900 dark:text-slate-100 font-semibold truncate max-w-[180px]">
           {club.name}
         </span>
-        <ArrowRight size={12} className="text-[#64748B]" />
-        <span className="text-xs text-[#1E293B] font-semibold">Paramètres</span>
+        <ArrowRight size={12} className="text-slate-500 dark:text-slate-400" />
+        <span className="text-xs text-slate-900 dark:text-slate-100 font-semibold">Paramètres</span>
       </div>
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+          <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Settings size={24} className="text-[#202A8D]" />
             Paramètres du club
           </h1>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Gérez l&apos;identité visuelle, les informations et les rattachements de{" "}
-            <strong className="text-[#1E293B]">{club.name}</strong>.
+            <strong className="text-slate-900 dark:text-slate-100">{club.name}</strong>.
           </p>
         </div>
 
@@ -1134,7 +1134,7 @@ export default function ClubParametresPage() {
 
             {/* Fonctionnement & Vie associative */}
             <div className="pt-2 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Fonctionnement &amp; Vie associative
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1166,13 +1166,13 @@ export default function ClubParametresPage() {
 
             {/* Localisation optionnelle du club */}
             <div className="pt-2 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Localisation du club (Optionnelle)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#1E293B] mb-1">
-                    Pays d&apos;implantation <span className="text-[#64748B] font-normal">(optionnel)</span>
+                  <label className="block text-xs font-semibold text-slate-900 dark:text-slate-100 mb-1">
+                    Pays d&apos;implantation <span className="text-slate-500 dark:text-slate-400 font-normal">(optionnel)</span>
                   </label>
                   <SearchableCountrySelect
                     value={clubCountry}
@@ -1188,8 +1188,8 @@ export default function ClubParametresPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1E293B] mb-1">
-                    Ville d&apos;implantation <span className="text-[#64748B] font-normal">(optionnel)</span>
+                  <label className="block text-xs font-semibold text-slate-900 dark:text-slate-100 mb-1">
+                    Ville d&apos;implantation <span className="text-slate-500 dark:text-slate-400 font-normal">(optionnel)</span>
                   </label>
                   {clubCountry && getCitiesForCountry(clubCountry).length > 0 ? (
                     <div className="space-y-1.5">
@@ -1226,7 +1226,7 @@ export default function ClubParametresPage() {
             </div>
 
             <div className="pt-2 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Informations de contact
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1254,7 +1254,7 @@ export default function ClubParametresPage() {
 
             {/* Réseaux Sociaux & Canaux */}
             <div className="pt-2 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Réseaux Sociaux &amp; Canaux Officiels
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

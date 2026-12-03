@@ -37,11 +37,11 @@ export default async function ManagerPublicationsPage({ params }: PageProps) {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+        <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <Newspaper size={24} className="text-[#F97316]" />
           Gestion des publications &amp; annonces
         </h1>
-        <p className="text-xs text-[#64748B] mt-1">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Publiez des actualités ou envoyez des annonces directes aux abonnés de {page.name}.
         </p>
       </div>

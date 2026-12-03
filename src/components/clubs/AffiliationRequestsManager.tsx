@@ -272,11 +272,11 @@ export default function AffiliationRequestsManager({
         <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h2 className="text-base font-bold text-[#1E293B] flex items-center gap-2">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <Layers size={18} className="text-indigo-600" />
                 Clubs affiliés à {targetName} ({subClubs.length})
               </h2>
-              <p className="text-xs text-[#64748B] mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Clubs secondaires ou divisions affiliés fonctionnant sous l&apos;égide de votre club.
               </p>
             </div>

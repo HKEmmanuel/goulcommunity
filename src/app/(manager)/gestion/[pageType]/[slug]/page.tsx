@@ -76,10 +76,10 @@ export default async function ManagerOverviewPage({ params }: PageProps) {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
         <div>
-          <h1 className="text-2xl font-black text-[#1E293B]">
+          <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100">
             Tableau de bord : {page.name}
           </h1>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Gérez votre communication officielle, vos publications et vos collaborateurs autorisés.
           </p>
         </div>
@@ -129,43 +129,43 @@ export default async function ManagerOverviewPage({ params }: PageProps) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0] shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-[#64748B]">Abonnés actifs</span>
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Abonnés actifs</span>
             <Users size={18} className="text-[#202A8D]" />
           </div>
-          <p className="text-3xl font-black text-[#1E293B]">{subCount}</p>
-          <p className="text-[0.7rem] text-[#64748B] mt-1">Destinataires directs de vos publications</p>
+          <p className="text-3xl font-black text-slate-900 dark:text-slate-100">{subCount}</p>
+          <p className="text-[0.7rem] text-slate-500 dark:text-slate-400 mt-1">Destinataires directs de vos publications</p>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0] shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-[#64748B]">Publications créées</span>
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Publications créées</span>
             <Newspaper size={18} className="text-[#F97316]" />
           </div>
-          <p className="text-3xl font-black text-[#1E293B]">{postCount}</p>
-          <p className="text-[0.7rem] text-[#64748B] mt-1">Actualités et annonces</p>
+          <p className="text-3xl font-black text-slate-900 dark:text-slate-100">{postCount}</p>
+          <p className="text-[0.7rem] text-slate-500 dark:text-slate-400 mt-1">Actualités et annonces</p>
         </div>
 
         {upperType === "INSTITUTION" && (
           <div className="bg-white p-5 rounded-xl border border-[#E2E8F0] shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#64748B]">Clubs rattachés</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Clubs rattachés</span>
               <Users size={18} className="text-[#22C55E]" />
             </div>
-            <p className="text-3xl font-black text-[#1E293B]">
+            <p className="text-3xl font-black text-slate-900 dark:text-slate-100">
               {attachedClubsCount}
             </p>
-            <p className="text-[0.7rem] text-[#64748B] mt-1">Gérés de façon autonome</p>
+            <p className="text-[0.7rem] text-slate-500 dark:text-slate-400 mt-1">Gérés de façon autonome</p>
           </div>
         )}
 
         {upperType === "CLUB" && (
           <div className="bg-white p-5 rounded-xl border border-[#E2E8F0] shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#64748B]">Clubs affiliés</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Clubs affiliés</span>
               <Layers size={18} className="text-indigo-600" />
             </div>
-            <p className="text-3xl font-black text-[#1E293B]">{subClubs.length}</p>
-            <p className="text-[0.7rem] text-[#64748B] mt-1">
+            <p className="text-3xl font-black text-slate-900 dark:text-slate-100">{subClubs.length}</p>
+            <p className="text-[0.7rem] text-slate-500 dark:text-slate-400 mt-1">
               {parentClub ? `Affilié à ${parentClub.name}` : "Fonctionne comme club principal"}
             </p>
           </div>
@@ -175,7 +175,7 @@ export default async function ManagerOverviewPage({ params }: PageProps) {
       {/* Recent posts */}
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E2E8F0]">
-          <h2 className="text-base font-bold text-[#1E293B]">Dernières publications de la page</h2>
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Dernières publications de la page</h2>
           <Link
             href={`/gestion/${pageType}/${slug}/publications`}
             className="text-xs font-semibold text-[#F97316] hover:underline flex items-center gap-1"
@@ -185,7 +185,7 @@ export default async function ManagerOverviewPage({ params }: PageProps) {
         </div>
 
         {recentPosts.length === 0 ? (
-          <p className="text-xs text-[#64748B] py-4 text-center italic">
+          <p className="text-xs text-slate-500 dark:text-slate-400 py-4 text-center italic">
             Aucune publication créée. Cliquez sur &quot;Nouvelle publication&quot; pour envoyer votre première annonce.
           </p>
         ) : (
@@ -193,8 +193,8 @@ export default async function ManagerOverviewPage({ params }: PageProps) {
             {recentPosts.map((post: any) => (
               <div key={post.id} className="py-3 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#1E293B] truncate">{post.title}</p>
-                  <p className="text-xs text-[#64748B] line-clamp-1">{post.content}</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{post.title}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">{post.content}</p>
                 </div>
                 <span className="text-[0.65rem] px-2 py-0.5 rounded-full font-bold bg-[#DCFCE7] text-[#166534]">
                   {post.status}

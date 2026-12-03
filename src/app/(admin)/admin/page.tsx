@@ -38,11 +38,11 @@ export default async function AdminPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-black text-[#1E293B] flex items-center gap-2">
+        <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <ShieldCheck size={26} className="text-[#202A8D]" />
           Back-Office Général — GOULCOMMUNITY
         </h1>
-        <p className="text-xs text-[#64748B] mt-1">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Supervision nationale (Togo), modération des contenus et gestion des vérifications officielles.
         </p>
       </div>
@@ -73,46 +73,46 @@ export default async function AdminPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-[#64748B] font-medium">Utilisateurs</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Utilisateurs</span>
             <Users size={18} className="text-[#202A8D]" />
           </div>
-          <p className="text-2xl font-black text-[#1E293B]">{userCount}</p>
+          <p className="text-2xl font-black text-slate-900 dark:text-slate-100">{userCount}</p>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-[#64748B] font-medium">Établissements</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Établissements</span>
             <GraduationCap size={18} className="text-[#F97316]" />
           </div>
-          <p className="text-2xl font-black text-[#1E293B]">{instCount}</p>
+          <p className="text-2xl font-black text-slate-900 dark:text-slate-100">{instCount}</p>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-[#64748B] font-medium">Clubs</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Clubs</span>
             <Sparkles size={18} className="text-[#22C55E]" />
           </div>
-          <p className="text-2xl font-black text-[#1E293B]">{clubCount}</p>
+          <p className="text-2xl font-black text-slate-900 dark:text-slate-100">{clubCount}</p>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-[#E2E8F0]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-[#64748B] font-medium">Publications</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Publications</span>
             <FileText size={18} className="text-[#3B82F6]" />
           </div>
-          <p className="text-2xl font-black text-[#1E293B]">{postCount}</p>
+          <p className="text-2xl font-black text-slate-900 dark:text-slate-100">{postCount}</p>
         </div>
       </div>
 
       {/* Audit Log */}
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
-        <h2 className="text-base font-bold text-[#1E293B] mb-4 pb-3 border-b border-[#E2E8F0] flex items-center gap-2">
+        <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-4 pb-3 border-b border-[#E2E8F0] flex items-center gap-2">
           <Activity size={18} className="text-[#202A8D]" />
           Journal d&apos;audit des opérations sensibles
         </h2>
 
         {recentLogs.length === 0 ? (
-          <p className="text-xs text-[#64748B] py-4 text-center italic">
+          <p className="text-xs text-slate-500 dark:text-slate-400 py-4 text-center italic">
             Aucun journal d&apos;activité récent.
           </p>
         ) : (
@@ -120,8 +120,8 @@ export default async function AdminPage() {
             {recentLogs.map((log) => (
               <div key={log.id} className="py-2.5 flex items-center justify-between text-xs">
                 <div>
-                  <span className="font-semibold text-[#1E293B]">{log.action}</span>
-                  <span className="text-[#64748B] ml-2">
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">{log.action}</span>
+                  <span className="text-slate-500 dark:text-slate-400 ml-2">
                     par {log.actor ? `${log.actor.firstName} ${log.actor.lastName}` : "Système"}
                   </span>
                   {log.meta && (
