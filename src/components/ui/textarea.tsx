@@ -13,14 +13,14 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-[#1E293B] mb-1.5">
+          <label htmlFor={inputId} className="block text-sm font-medium text-slate-900 dark:text-slate-100 mb-1.5">
             {label}
           </label>
         )}
         <textarea
           id={inputId}
           className={cn(
-            "flex min-h-[100px] w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-[#1E293B] placeholder:text-[#94A3B8] transition-colors resize-y",
+            "flex min-h-[100px] w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors resize-y",
             "focus:outline-none focus:ring-2 focus:ring-[#F97316] focus:border-transparent",
             "disabled:cursor-not-allowed disabled:opacity-50",
             error
@@ -32,7 +32,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
         {error && <p className="mt-1.5 text-xs text-[#EF4444]">{error}</p>}
-        {hint && !error && <p className="mt-1.5 text-xs text-[#64748B]">{hint}</p>}
+        {hint && !error && <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
       </div>
     );
   }
