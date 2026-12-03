@@ -192,14 +192,14 @@ export default function Footer() {
         {/* Crédits des sources de données.
             Les licences CC BY 4.0 (GeoNames) et MIT (flag-icons) exigent une
             attribution visible : elle est regroupée sur la page des mentions
-            légales, accessible en un clic depuis cette ligne. */}
+            légales, accessible en un clic depuis cette ligne. 
         <p className="pt-3 text-[10px] text-slate-500">
           <Link href="/mentions-legales#sources" className="underline hover:text-slate-300">
             Sources des données
           </Link>
           <span className="mx-1.5">·</span>
           Annuaire ROR, localisations GeoNames, drapeaux flag-icons
-        </p>
+        </p>*/}
       </div>
     </footer>
   );
