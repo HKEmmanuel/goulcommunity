@@ -30,11 +30,73 @@ export default function MentionsLegalesPage() {
           (États-Unis), avec une base de données PostgreSQL hébergée chez le même prestataire.
         </p>
 
-        <h2 className="text-base font-bold text-slate-900 dark:text-white pt-2">Sources des données</h2>
+        <h2 id="sources" className="text-base font-bold text-slate-900 dark:text-white pt-2 scroll-mt-24">
+          Sources des données
+        </h2>
         <p>
-          L&apos;annuaire s&apos;appuie sur le registre ouvert Research Organization Registry (ROR),
-          publié sous licence CC0, complété par des listes officielles et des contributions
-          d&apos;établissements. Les drapeaux proviennent du projet flag-icons (licence MIT).
+          L&apos;annuaire s&apos;appuie sur des registres ouverts et des contributions. Chaque
+          source est créditée ci-dessous, conformément à sa licence.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+            <thead className="bg-slate-50 dark:bg-slate-800/60">
+              <tr className="text-left">
+                <th className="px-3 py-2 font-bold">Source</th>
+                <th className="px-3 py-2 font-bold">Usage</th>
+                <th className="px-3 py-2 font-bold">Licence</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td className="px-3 py-2">
+                  <a
+                    href="https://ror.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 hover:underline"
+                  >
+                    Research Organization Registry (ROR)
+                  </a>
+                </td>
+                <td className="px-3 py-2">Fiches des établissements d&apos;enseignement supérieur</td>
+                <td className="px-3 py-2">CC0 1.0 (domaine public)</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2">
+                  <a
+                    href="https://www.geonames.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 hover:underline"
+                  >
+                    GeoNames
+                  </a>
+                </td>
+                <td className="px-3 py-2">Villes et localisations</td>
+                <td className="px-3 py-2">CC BY 4.0</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2">
+                  <a
+                    href="https://github.com/lipis/flag-icons"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 hover:underline"
+                  >
+                    flag-icons
+                  </a>
+                </td>
+                <td className="px-3 py-2">Drapeaux des pays et territoires</td>
+                <td className="px-3 py-2">MIT</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-slate-500">
+          GeoNames est utilisé sous licence CC BY 4.0 : le crédit ci-dessus constitue
+          l&apos;attribution requise. La notice MIT de flag-icons figure dans le fichier
+          <code className="mx-1 px-1 rounded bg-slate-100 dark:bg-slate-800">THIRD-PARTY.md</code>
+          du dépôt.
         </p>
 
         <h2 className="text-base font-bold text-slate-900 dark:text-white pt-2">Propriété intellectuelle</h2>
