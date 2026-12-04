@@ -5,6 +5,8 @@ import { institutionsApi } from "@/lib/api/endpoints";
 import InstitutionCard from "@/components/institutions/InstitutionCard";
 import InstitutionFilterBar from "@/components/institutions/InstitutionFilterBar";
 import SearchBar from "@/components/shared/SearchBar";
+import NearbyBanner from "@/components/shared/NearbyBanner";
+import { detectCountry, detectedCountryName } from "@/lib/geo-detect";
 import type { Institution } from "@/lib/api/types";
 
 interface PageProps {
@@ -58,6 +60,11 @@ export default async function EtablissementsPage({ searchParams }: PageProps) {
   const domain = (params.domain ?? "").trim();
   const verified = params.verified === "1";
   const page = Math.max(1, Number.parseInt(params.page ?? "1", 10) || 1);
+
+  // Pays du visiteur, suggéré uniquement quand aucun filtre n'est posé : on ne
+  // masque jamais le catalogue mondial sans que l'utilisateur l'ait demandé.
+  const hasFilter = Boolean(q || continent || country || city || category || type || program || domain || verified);
+  const detectedCountry = hasFilter ? null : await detectCountry();
 
   const [list, facets, countryCities] = await Promise.all([
     institutionsApi
@@ -139,6 +146,21 @@ export default async function EtablissementsPage({ searchParams }: PageProps) {
             placeholder="Rechercher un établissement, un sigle, une ville…"
           />
         </div>
+
+        {detectedCountry && (
+          <NearbyBanner
+            countryCode={detectedCountry}
+            countryName={
+              facets.countries.find((item) => item.code === detectedCountry)?.name ??
+              detectedCountryName(detectedCountry)
+            }
+            count={
+              facets.countries.find((item) => item.code === detectedCountry)?.count ?? null
+            }
+            noun="établissements"
+            href={`/etablissements?country=${detectedCountry}`}
+          />
+        )}
 
         <Suspense fallback={<div className="h-40 rounded-2xl bg-slate-100 animate-pulse" />}>
           <InstitutionFilterBar facets={facets} total={total} cities={countryCities.cities} />

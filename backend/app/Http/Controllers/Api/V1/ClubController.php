@@ -55,6 +55,11 @@ class ClubController extends Controller
             $query->where('city', $city);
         }
 
+        // Filtre pays : sert à mettre en avant les clubs proches du visiteur.
+        if ($country = $request->query('country')) {
+            $query->where('country', mb_strtoupper((string) $country));
+        }
+
         if ($request->boolean('verified')) {
             $query->where('verificationStatus', VerificationStatus::VERIFIED);
         }

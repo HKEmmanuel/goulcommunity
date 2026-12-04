@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { Users } from "lucide-react";
 import { categoriesApi, clubsApi } from "@/lib/api/endpoints";
+import NearbyBanner from "@/components/shared/NearbyBanner";
+import { detectCountry, detectedCountryName } from "@/lib/geo-detect";
 import ClubDirectory from "@/components/clubs/ClubDirectory";
 
 interface PageProps {
@@ -14,6 +16,10 @@ export const metadata = {
 
 export default async function ClubsPage({ searchParams }: PageProps) {
   const params = await searchParams;
+
+  // Pays du visiteur : proposé uniquement quand aucun filtre n'est posé.
+  const hasFilter = Boolean(params.q || params.continent || params.country || params.city || params.category);
+  const detectedCountry = hasFilter ? null : await detectCountry();
 
   const [{ clubs }, { categories }] = await Promise.all([
     clubsApi.list({ sort: "subscribers", per_page: 100 }),
@@ -53,6 +59,16 @@ export default async function ClubsPage({ searchParams }: PageProps) {
             Rejoignez des communautés d&apos;étudiants passionnés. Explorez par pays, par ville ou par domaine, et abonnez-vous aux clubs pour ne manquer aucune activité ni opportunité.
           </p>
         </div>
+
+        {detectedCountry && (
+          <NearbyBanner
+            countryCode={detectedCountry}
+            countryName={detectedCountryName(detectedCountry)}
+            count={clubs.filter((club) => club.country === detectedCountry).length}
+            noun="clubs"
+            href={`/clubs?country=${detectedCountry}`}
+          />
+        )}
 
         {/* Dynamic 3-Field Filter & Live Club Directory */}
         <Suspense fallback={<div className="h-48 rounded-3xl bg-slate-100 animate-pulse" />}>
