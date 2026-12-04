@@ -54,6 +54,8 @@ Route::get('posts', [PostController::class, 'index']);
     Route::middleware('throttle:auth')->group(function () {
         Route::post('auth/register', [AuthController::class, 'register']);
 Route::get('auth/username-suggestion', [AuthController::class, 'usernameSuggestion']);
+Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:6,1');
+Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1');
         Route::post('auth/login', [AuthController::class, 'login']);
     });
 

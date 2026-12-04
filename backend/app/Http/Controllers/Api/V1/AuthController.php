@@ -16,6 +16,7 @@ use App\Support\Ids;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -67,6 +68,72 @@ class AuthController extends Controller
         $value = preg_replace('/[^a-z0-9]+/', '_', $value) ?? '';
 
         return trim($value, '_');
+    }
+
+
+    /**
+     * POST /api/v1/auth/forgot-password
+     *
+     * Envoie un lien de réinitialisation. La réponse est toujours identique,
+     * qu'un compte existe ou non : on ne révèle jamais quelles adresses sont
+     * inscrites.
+     */
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'email' => ['required', 'string', 'email', 'max:255'],
+        ]);
+
+        $email = mb_strtolower(trim($data['email']));
+        $user = User::query()->where('email', $email)->first();
+        $delivered = false;
+
+        if ($user) {
+            try {
+                $delivered = Password::sendResetLink(['email' => $email]) === Password::RESET_LINK_SENT;
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        }
+
+        return response()->json([
+            'message' => 'Si un compte existe pour cette adresse, un lien de réinitialisation vient d\'être envoyé.',
+            'delivered' => $delivered,
+            'mail_enabled' => config('mail.default') !== 'log',
+        ]);
+    }
+
+    /**
+     * POST /api/v1/auth/reset-password
+     */
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', 'regex:/[A-Z]/', 'regex:/[0-9]/'],
+        ]);
+
+        $status = Password::reset(
+            [
+                'email' => $data['email'],
+                'password' => $data['password'],
+                'password_confirmation' => $data['password_confirmation'] ?? $data['password'],
+                'token' => $data['token'],
+            ],
+            function (User $user, string $password): void {
+                $user->passwordHash = Hash::make($password);
+                $user->save();
+            },
+        );
+
+        if ($status !== Password::PASSWORD_RESET) {
+            return response()->json([
+                'message' => 'Ce lien est invalide ou a expiré. Demandez-en un nouveau.',
+            ], 422);
+        }
+
+        return response()->json(['message' => 'Votre mot de passe a été réinitialisé.']);
     }
 
     public function register(RegisterRequest $request): JsonResponse

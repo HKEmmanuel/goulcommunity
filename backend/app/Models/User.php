@@ -8,6 +8,7 @@ use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
@@ -21,7 +22,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property UserRole $systemRole
  * @property bool $isActive
  */
-class User extends Authenticatable
+class User extends Authenticatable implements CanResetPassword
 {
     use HasApiTokens;
     use HasFactory;
@@ -65,6 +66,18 @@ class User extends Authenticatable
         'linkedinUrl',
         'githubUrl',
     ];
+
+
+    /**
+     * Lien de réinitialisation vers l'interface, pas vers l'API.
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $base = rtrim((string) config('app.frontend_url'), '/');
+        $url = $base.'/auth/reinitialiser?token='.$token.'&email='.urlencode((string) $this->email);
+
+        $this->notify(new \App\Notifications\ResetPasswordNotification($url));
+    }
 
     protected $hidden = [
         'passwordHash',

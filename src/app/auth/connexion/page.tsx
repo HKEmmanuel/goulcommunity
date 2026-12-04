@@ -103,11 +103,12 @@ export default function ConnexionPage() {
           />
 
           <div className="flex justify-end pt-0.5">
-            {/* There is no self-service reset endpoint yet: pointing to a
-                non-existent page would be worse than stating the procedure. */}
-            <span className="text-xs font-medium text-slate-400">
-              Mot de passe oublié ? Contactez un administrateur.
-            </span>
+            <Link
+              href="/auth/mot-de-passe-oublie"
+              className="text-xs font-semibold text-blue-700 hover:underline"
+            >
+              Mot de passe oublié ?
+            </Link>
           </div>
 
           <Button
