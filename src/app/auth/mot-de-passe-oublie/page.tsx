@@ -55,8 +55,17 @@ export default function MotDePasseOubliePage() {
           Demande enregistrée
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Si un compte existe pour <strong>{email}</strong>, un lien de réinitialisation
-          vient d&apos;être envoyé. Il expire dans 60 minutes.
+          {mailEnabled ? (
+            <>
+              Si un compte existe pour <strong>{email}</strong>, un lien de réinitialisation
+              vient d&apos;être envoyé. Il expire dans 60 minutes.
+            </>
+          ) : (
+            <>
+              Votre demande pour <strong>{email}</strong> est enregistrée, mais l&apos;envoi
+              d&apos;e-mails n&apos;est pas encore activé sur la plateforme.
+            </>
+          )}
         </p>
         {!mailEnabled && (
           <p className="text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-xl p-3">

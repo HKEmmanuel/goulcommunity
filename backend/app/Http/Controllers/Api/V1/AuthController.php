@@ -86,20 +86,26 @@ class AuthController extends Controller
 
         $email = mb_strtolower(trim($data['email']));
         $user = User::query()->where('email', $email)->first();
-        $delivered = false;
+
+        // Le transport « log » écrit dans les journaux au lieu d'envoyer : sans
+        // ce garde-fou, l'API annoncerait un envoi qui n'a pas eu lieu.
+        $mailEnabled = config('mail.default') !== 'log';
+        $accepted = false;
 
         if ($user) {
             try {
-                $delivered = Password::sendResetLink(['email' => $email]) === Password::RESET_LINK_SENT;
+                $accepted = Password::sendResetLink(['email' => $email]) === Password::RESET_LINK_SENT;
             } catch (\Throwable $exception) {
                 report($exception);
             }
         }
 
         return response()->json([
-            'message' => 'Si un compte existe pour cette adresse, un lien de réinitialisation vient d\'être envoyé.',
-            'delivered' => $delivered,
-            'mail_enabled' => config('mail.default') !== 'log',
+            'message' => $mailEnabled
+                ? 'Si un compte existe pour cette adresse, un lien de réinitialisation vient d\'être envoyé.'
+                : 'Votre demande est enregistrée, mais l\'envoi d\'e-mails n\'est pas encore activé sur la plateforme.',
+            'delivered' => $mailEnabled && $accepted,
+            'mail_enabled' => $mailEnabled,
         ]);
     }
 
