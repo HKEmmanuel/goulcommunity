@@ -1,135 +1,320 @@
-# Référence de l'API — `/api/v1`
+# API GOULCOMMUNITY — guide d'intégration
 
-Authentification : `Authorization: Bearer <jeton Sanctum>`.
-Les réponses sont en JSON. Les erreurs suivent le format Laravel :
-`{ "message": "...", "errors": { "champ": ["..."] } }`.
+API REST Laravel 12, consommée par le site Next.js **et** par l'application Flutter.
+Un seul backend, un seul contrat.
 
-Légende des colonnes **Accès** :
-- `public` — aucune authentification ;
-- `auth` — jeton requis (401 sinon) ;
-- `page:PERM` — jeton **et** permission `PERM` sur la page visée (403 sinon) ;
-- `admin` — rôle système `SUPER_ADMIN` (403 sinon).
+---
 
-## Authentification
+## 1. Environnements
 
-| Méthode | Chemin | Accès | Description |
+| Environnement | Base | Notes |
+|---|---|---|
+| **Production** | `https://goulcommunity.onrender.com/api/v1` | Instance Render gratuite : elle s'endort après 15 min d'inactivité. Le **premier appel peut prendre 20 à 40 s**. Prévoir un timeout client ≥ 30 s et un écran de chargement |
+| **Local** | `http://127.0.0.1:8010/api/v1` | `php artisan serve` + PostgreSQL local |
+
+Il n'y a **pas d'environnement de recette séparé** aujourd'hui : les tests se font sur la production. À prévoir avant le lancement public.
+
+Attention : `https://goulcommunity.onrender.com/api` (sans `/v1`) ne renvoie rien. L'API commence à `/api/v1`.
+
+### En-têtes communs
+
+```
+Accept: application/json
+Content-Type: application/json      (sauf multipart pour les fichiers)
+Authorization: Bearer <token>        (routes protégées uniquement)
+```
+
+---
+
+## 2. Authentification
+
+Jeton **Sanctum** en `Authorization: Bearer <token>`.
+
+| Méthode | Chemin | Auth | Rôle |
 |---|---|---|---|
-| POST | `/auth/register` | public (10/min) | Crée un compte étudiant. `{firstName,lastName,username,email,password}` → `{token,userId,user}` |
-| POST | `/auth/login` | public (10/min) | `{email,password}` → `{token,user}`. 403 si compte désactivé. |
-| POST | `/auth/logout` | auth | Révoque le jeton courant. |
-| GET | `/auth/me` | auth | Profil complet. |
-| PATCH | `/auth/me` | auth | Mise à jour du profil. `newPassword` exige `currentPassword`. |
+| `POST` | `/auth/register` | non | Créer un compte → renvoie `{token, user}` |
+| `POST` | `/auth/login` | non | Connexion → `{token, user}` |
+| `GET` | `/auth/me` | oui | Profil courant → `{user}` |
+| `PATCH` | `/auth/me` | oui | Mettre à jour son profil |
+| `POST` | `/auth/logout` | oui | Révoquer le jeton courant |
+| `POST` | `/auth/forgot-password` | non | Demander un lien (réponse neutre) |
+| `POST` | `/auth/reset-password` | non | Appliquer un nouveau mot de passe |
+| `GET` | `/auth/username-suggestion` | non | Proposer un nom d'utilisateur libre |
 
-Alias de compatibilité : `GET/PATCH /users/me` (même comportement).
+### Connexion
 
-## Annuaire
+```http
+POST /auth/login
+{
+  "email": "etudiant@example.tg",
+  "password": "MotDePasse1",
+  "device": "Pixel 7"
+}
+```
 
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| GET | `/institutions` | public | Filtres : `q, continent, city, country, type, category (slug), program, domain, verified, sort=name\|subscribers\|created, page, per_page`. `continent` accepte `AF, AN, AS, EU, NA, OC, SA` et se combine avec `country`. La recherche `q` ignore les accents et porte sur le nom, le sigle, les alias multilingues, la ville, le pays, les programmes et les domaines. `program` cible un niveau (`licence`, `master`, `ingenieur`, `doctorat`, `bts`), `domain` un domaine d'études. `type` accepte : `UNIVERSITE_PUBLIQUE`, `UNIVERSITE_PRIVEE`, `GRANDE_ECOLE`, `INSTITUT_SUPERIEUR`, `CENTRE_FORMATION`, `ETABLISSEMENT_SUPERIEUR`. Classement : préfixe, puis mot interne, puis tri demandé. |
-| GET | `/institutions/facets` | public | Agrégations pour les filtres : `{total, countries:[{code,name,continent,count}], continents:[{code,name,count}], cities:[{name,country,count}], types:[{code,count}], domains:[{name,count}], programs:[{code,count}]}`. Calculées en SQL, mises en cache 10 min et invalidées à chaque écriture. |
-| GET | `/institutions/cities?country=TG` ou `?continent=AF` | public | **Toutes** les villes d'un périmètre, les plus représentées d'abord (`{scope, country, continent, cities:[{name,count}]}`, 300 max, cache 10 min). `country` l'emporte sur `continent` quand les deux sont fournis. Aucune ville sans établissement n'est renvoyée. |
-| GET | `/institutions/search?q=` | public | Autocomplétion (20 max). |
-| GET | `/institutions/{slug\|id}` | public | Fiche + catégorie + clubs actifs. |
-| POST | `/institutions` | admin | Création. |
-| PATCH | `/institutions/{id}` | page:MANAGE_INFO | `verificationStatus` ignoré si non-admin. |
-| GET | `/institutions/{id}/affiliations` | page:VALIDATE_AFFILIATION | Demandes de rattachement de clubs. |
-| GET | `/clubs` | public | Filtres : `q, institution, category, city, verified, sort, page, per_page`. |
-| GET | `/clubs/{slug\|id}` | public | Fiche publique (sans demandes d'affiliation). `institution` inclut `country` et `city`, dont un club sans localisation propre hérite. |
-| GET | `/clubs/{id}/management` | page:MANAGE_INFO | Fiche de gestion (affiliations entrantes incluses). |
-| POST | `/clubs` | auth | Création ; le créateur devient `CLUB_PRESIDENT` actif. |
-| PATCH | `/clubs/{id}` | page:MANAGE_INFO | Mise à jour. |
-| DELETE | `/clubs/{id}` | page:MANAGE_ACCESS | Suppression (cascade sur les publications). |
-| GET | `/categories?type=` | public | Catégories `INSTITUTION` ou `CLUB`. |
-| GET | `/search?q=` | public | Recherche unifiée établissements + clubs. |
+```json
+{
+  "token": "12|abcdef...",
+  "user": {
+    "id": "cuqhzdqe1a6ijizp3elw4e5t3",
+    "email": "etudiant@example.tg",
+    "username": "etudiant_tg",
+    "firstName": "Amadou",
+    "lastName": "Kone",
+    "fullName": "Amadou Kone",
+    "avatar": null,
+    "systemRole": "STUDENT",
+    "isActive": true,
+    "emailVerified": false,
+    "country": "TG"
+  }
+}
+```
 
-## Abonnements
+> **Durée de vie du jeton : illimitée aujourd'hui** (`sanctum.expiration = null`).
+> Un jeton volé reste valable jusqu'à `POST /auth/logout`. Un changement est à
+> l'étude ; d'ici là, stockez-le dans le Keychain / Keystore et déconnectez-vous
+> explicitement.
 
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| GET | `/subscriptions` | auth | Abonnements de l'utilisateur. |
-| POST | `/subscriptions` | auth | `{pageType, pageId}`. `201` créé, `200` déjà abonné (idempotent). |
-| DELETE | `/subscriptions?pageType=&pageId=` | auth | Désabonnement, compteur décrémenté sans passer sous 0. |
+### Erreurs d'authentification
 
-> Un abonnement cible **une seule** page : suivre un établissement ne crée jamais d'abonnement à ses clubs.
-
-## Fil et publications
-
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| GET | `/feed?filter=unread\|all` | auth | Publications des pages suivies, avec `isRead` par utilisateur. |
-| GET | `/posts` | public (+ jeton optionnel) | Filtres `pageType, pageId, type, q, status, scope=manage, page, per_page`. Sans `scope=manage`, seules les publications **publiées** sont renvoyées (fil, pages d'établissement et de club). `q` cherche dans le titre et le contenu ; `type` accepte `NEWS, ANNOUNCEMENT, EVENT, PRACTICAL, OFFICIAL`. |
-| GET | `/blog-articles` | public | Articles **publiés** du blog éditorial. Filtres `q` (titre, chapeau, contenu), `category`, `page`, `per_page` (12 par défaut, 50 max). Renvoie `{articles, total, page, perPage, lastPage}` — sans le contenu complet. |
-| GET | `/blog-articles/categories` | public | Catégories utilisées, avec leur nombre d'articles. |
-| GET | `/blog-articles/{slug}` | public | Article complet + incrément de `viewCount`. Un brouillon renvoie **404** (sauf à son auteur ou à un administrateur, en prévisualisation). |
-| GET | `/admin/blog-articles` | admin | Tous les articles, tous statuts. Filtres `q`, `status`, pagination. `stats:{drafts, published, total}`. |
-| GET | `/admin/blog-articles/{id}` | admin | Article complet pour l'éditeur. |
-| POST | `/admin/blog-articles` | admin | Création. `title` et `content` obligatoires ; slug généré puis dédupliqué ; `status=DRAFT\|PUBLISHED` ; chapeau dérivé du contenu s'il est absent. |
-| PATCH | `/admin/blog-articles/{id}` | admin | Mise à jour partielle, publication (`publishedAt` posé) ou dépublication (remis à `null`). |
-| DELETE | `/admin/blog-articles/{id}` | admin | Suppression définitive. |
-| GET | `/posts/{id}` | public (+ jeton optionnel) | Crée un `ReadReceipt` si authentifié. Un brouillon n'est visible qu'aux détenteurs de `PUBLISH_POST`. |
-| POST | `/posts` | page:PUBLISH_POST | `type=ANNOUNCEMENT` exige en plus `SEND_ANNOUNCEMENT`. |
-| PATCH | `/posts/{id}` | auteur ou page:PUBLISH_POST | Notifie uniquement lors du passage brouillon → publié. |
-| DELETE | `/posts/{id}` | auteur ou page:MODERATE/PUBLISH_POST | Supprime aussi notifications et états de lecture. |
-
-## Notifications
-
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| GET | `/notifications` | auth | 50 dernières, avec la publication et `isRead`. |
-| GET | `/notifications/count` | auth | Nombre de non-lus **de cet utilisateur**. |
-| POST | `/notifications/read` | auth | `{postId}` ou `{markAll:true}`. |
-
-## Équipe et délégation
-
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| GET | `/pages/{pageType}/{pageId}/roles` | membre actif de la page | `{team, assignableRoles, permissions, canManageAccess}`. |
-| POST | `/pages/{pageType}/{pageId}/roles` | page:MANAGE_ACCESS | `{email, roleKey}`. Rôle remplacé s'il existe déjà. |
-| DELETE | `/pages/{pageType}/{pageId}/roles?userId=` | page:MANAGE_ACCESS | Révocation. |
-| GET | `/me/pages` | auth | Pages administrées, avec rôle, permissions et compteurs. |
-
-Refus systématiques : rôle hors périmètre, rôle aux permissions supérieures aux siennes, modification de ses propres droits, retrait du dernier responsable.
-
-## Affiliations
-
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| GET | `/clubs/{id}/affiliations` | page:MANAGE_INFO | Demandes sortantes + entrantes. |
-| POST | `/clubs/{id}/affiliations` | page:MANAGE_INFO | `{targetType, targetId, message}`. |
-| PATCH | `/clubs/{id}/affiliations/{affiliationId}` | cible:VALIDATE_AFFILIATION | `{status: ACCEPTED\|REJECTED, responseNote}`. |
-| DELETE | `/clubs/{id}/affiliations/{affiliationId}` | page:MANAGE_INFO | Annule une demande en attente. |
-
-## Administration
-
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| GET | `/admin/stats` | admin | Compteurs + 10 derniers journaux d'audit. |
-| GET | `/admin/users` | admin | Filtres `q, role, isActive, page, per_page`. |
-| POST | `/admin/users` | admin | Création d'un compte. |
-| PATCH | `/admin/users/{id}` | admin | `isActive`, `systemRole`, identité. |
-| POST | `/admin/users/{id}/roles` | admin | Attribue un rôle système. |
-| DELETE | `/admin/users/{id}/roles` | admin | Repasse en `USER`. |
-| GET | `/admin/institutions` | admin | Filtres `q, verificationStatus, continent, country, city, page, per_page` (50 par défaut, 200 max). Renvoie `{institutions, total, page, perPage, lastPage, stats:{total, countries, cities, verified}, categories}`. `stats` porte sur **tout le catalogue**, jamais sur la page courante. |
-| POST | `/admin/institutions/import` | admin | Import CSV (multipart, champ `file`, 20 Mo max). Colonnes reconnues en français ou anglais ; `name` obligatoire, `country` en ISO 2. Options : `update_existing=1`, `dry_run=1`, `force_similar=1`. Renvoie `{report:{total,created,updated,skipped,similar,errors:[{line,message}],warnings:[{line,message,candidates}]}, dryRun, message}`. Une ligne dont le nom ressemble à une fiche existante (« Nom » vs « Nom (SIGLE) ») est **signalée et non créée**, sauf `force_similar`. Aucune ligne valide n'est perdue à cause d'une ligne invalide. |
-| PATCH | `/admin/institutions/{id}` | admin | Certification / activation. |
-| DELETE | `/admin/institutions/{id}` | admin | Suppression. |
-
-## Médias
-
-| Méthode | Chemin | Accès | Description |
-|---|---|---|---|
-| POST | `/uploads` | auth | `multipart/form-data` champ `file`. Types : jpg, jpeg, png, webp, gif, svg, pdf, mp4, webm. 20 Mo max → `{url,path,name,size,type}`. |
-
-## Codes de statut
-
-| Code | Signification |
+| Code | Cas |
 |---|---|
-| 200 / 201 | succès (201 = création) |
-| 401 | jeton absent, invalide ou révoqué |
-| 403 | authentifié mais non autorisé (permission, périmètre, auto-élévation) |
-| 404 | ressource inexistante, ou page non administrée (aucune fuite d'existence) |
-| 409 | conflit (demande d'affiliation déjà en attente) |
-| 422 | validation échouée |
-| 429 | limite de débit (auth : 10/min) |
-| 503 | API momentanément indisponible (levé côté client Next.js) |
+| `401` | jeton absent, invalide ou révoqué |
+| `403` | compte désactivé (`isActive = false`) |
+| `422` | identifiants incorrects, ou validation échouée |
+
+---
+
+## 3. Conventions
+
+### Pagination
+
+Pas de `meta` Laravel : chaque collection renvoie sa propre enveloppe.
+
+```json
+{ "institutions": [ … ], "total": 30911, "page": 1, "perPage": 24 }
+```
+
+Le blog ajoute `lastPage` :
+
+```json
+{ "articles": [ … ], "total": 2, "page": 1, "perPage": 12, "lastPage": 1 }
+```
+
+Paramètres : `?page=2&per_page=24` (`per_page` plafonné à 100).
+
+### Erreurs de validation
+
+```json
+{
+  "message": "The email field is required. (and 1 more error)",
+  "errors": { "email": ["Le champ email est obligatoire."] }
+}
+```
+
+### Dates et identifiants
+
+Dates ISO 8601 (`2026-12-06T10:15:00.000000Z`). Identifiants : chaînes ULID de
+26 caractères, **jamais des entiers** — ne les parsez pas en `int`.
+
+---
+
+## 4. Établissements
+
+### Liste et filtres
+
+```http
+GET /institutions?q=ESGIS&country=TG&city=Lomé&type=UNIVERSITE&domain=Informatique&page=1&per_page=24&sort=name
+```
+
+| Paramètre | Effet |
+|---|---|
+| `q` | recherche plein texte (nom, sigle, ville) — accents ignorés |
+| `continent` | code continent (`AF`, `EU`, …) |
+| `country` | code ISO à 2 lettres |
+| `city` | ville exacte |
+| `type` | `UNIVERSITE`, `GRANDE_ECOLE`, `INSTITUT`, `CENTRE_FORMATION`, … |
+| `category` | slug ou identifiant de catégorie |
+| `program`, `domain` | filière, domaine |
+| `verified=1` | uniquement les fiches vérifiées |
+| `sort` | `name`, `recent`, `subscribers` |
+
+Réponse : `{ institutions: [...], total, page, perPage }`.
+
+Chaque fiche contient : `id, name, acronym, slug, logo, coverImage, description,
+longDescription, type, motto, foundedYear, city, country, countryName, latitude,
+longitude, phone, email, website, socialLinks, programs, domains,
+verificationStatus, subscriberCount, category, clubsCount`.
+
+### Fiche détaillée
+
+```http
+GET /institutions/{slug}
+```
+
+```json
+{
+  "institution": {
+    "id": "abc…",
+    "slug": "esgis",
+    "name": "ESGIS",
+    "type": "GRANDE_ECOLE",
+    "city": "Lomé",
+    "country": "TG",
+    "countryName": "Togo",
+    "verificationStatus": "VERIFIED",
+    "subscriberCount": 12,
+    "clubs": []
+  }
+}
+```
+
+### Autres
+
+| Méthode | Chemin | Usage |
+|---|---|---|
+| `GET` | `/institutions/facets` | compteurs par pays et par continent (pour les filtres) |
+| `GET` | `/institutions/cities?country=TG` | villes d'un pays |
+| `GET` | `/institutions/search?q=…` | recherche rapide (`{institutions}`) |
+| `GET` | `/institutions/{id}/affiliations` | clubs rattachés |
+
+---
+
+## 5. Clubs
+
+| Méthode | Chemin | Auth |
+|---|---|---|
+| `GET` | `/clubs?q=&country=&city=&category=&sort=subscribers` | non |
+| `GET` | `/clubs/{slug}` | non |
+| `POST` | `/clubs` | oui |
+| `PATCH` | `/clubs/{id}` | oui (responsable) |
+| `GET` | `/clubs/{id}/affiliations` | oui |
+
+Réponse de liste : `{ clubs: [...], total, page, perPage }`.
+Champs : `id, name, slug, logo, coverImage, description, motto, country, city,
+subscriberCount, isOfficial, verificationStatus, category, institution`.
+
+---
+
+## 6. Abonnements
+
+| Méthode | Chemin | Effet |
+|---|---|---|
+| `POST` | `/subscriptions` | `{ targetType: "CLUB" \| "INSTITUTION", targetId }` |
+| `DELETE` | `/subscriptions/{id}` | se désabonner |
+| `GET` | `/subscriptions` | `{ subscriptions: [...] }` |
+
+---
+
+## 7. Publications
+
+| Méthode | Chemin | Auth |
+|---|---|---|
+| `GET` | `/posts?per_page=20` | oui |
+| `POST` | `/posts` | oui (responsable de page) |
+| `PATCH` | `/posts/{id}` | oui |
+| `DELETE` | `/posts/{id}` | oui |
+
+Réponse : `{ posts: [...], total, page, perPage }`.
+
+---
+
+## 8. Blog
+
+| Méthode | Chemin | Auth |
+|---|---|---|
+| `GET` | `/blog-articles?category=&page=` | non |
+| `GET` | `/blog-articles/categories` | non |
+| `GET` | `/blog-articles/{slug}` | non (incrémente `viewCount`) |
+
+Réponse : `{ articles: [...], total, page, perPage, lastPage }`.
+Champs : `id, slug, title, excerpt, coverImage, category, tags, publishedAt, viewCount, author`.
+
+---
+
+## 9. Fil d'actualité et notifications
+
+| Méthode | Chemin | Auth |
+|---|---|---|
+| `GET` | `/feed` | oui |
+| `GET` | `/notifications` | oui |
+| `PATCH` | `/notifications/{id}/read` | oui |
+| `PATCH` | `/notifications/read-all` | oui |
+
+---
+
+## 10. Téléversement de fichiers
+
+**Les images ne transitent pas par l'API en lecture** : les réponses contiennent
+des URL absolues (`https://goulcommunity.onrender.com/storage/…`). Affichez-les
+directement.
+
+Pour **envoyer** un fichier (logo, bannière, image de publication) :
+
+1. `POST /uploads/token` → `{ token }` (jeton court, 15 min, capacité `upload`).
+2. `POST /uploads` en `multipart/form-data`, champ **`file`**, avec
+   `Authorization: Bearer <ce jeton>`.
+3. Réponse : `{ url, name, size, type }`.
+
+Limites : 20 Mo, types `jpg, jpeg, png, webp, gif, svg, pdf, mp4, webm`.
+
+> ⚠️ **Stockage actuellement éphémère** : les fichiers vivent sur le disque de
+> l'instance Render et disparaissent à chaque déploiement. La migration vers un
+> stockage objet (Cloudflare R2) est planifiée ; d'ici là, considérez qu'un
+> fichier envoyé peut être perdu.
+
+---
+
+## 11. Notifications push (FCM)
+
+**Non implémenté à ce jour.** Aucune route ne reçoit de jeton FCM.
+
+Contrat proposé, à valider avant développement côté mobile :
+
+```http
+POST /devices
+{ "token": "<fcm-token>", "platform": "android" | "ios" }
+
+DELETE /devices/{token}
+```
+
+Et à la déconnexion : `POST /auth/logout` supprimerait le jeton d'appareil en
+même temps que le jeton d'accès.
+
+---
+
+## 12. Comptes de test
+
+| Rôle | Identifiant | Mot de passe |
+|---|---|---|
+| Super administrateur | `admin@goulcommunity.tg` | voir le gestionnaire de mots de passe |
+| Modérateur | `moderateur@goulcommunity.tg` | idem |
+| Responsable d'établissement | `recteur@univ-lome.tg` | idem |
+| Responsable de club | `president.techclub@esgis.org` | idem |
+| Trésorier de club | `tresorier.robotique@univ-lome.tg` | idem |
+
+Les comptes de démonstration publics ont été désactivés.
+
+---
+
+## 13. Collection Postman
+
+`docs/postman/GOULCOMMUNITY.postman_collection.json` — **67 requêtes**, générée
+depuis `routes/api.php`. Variables : `baseUrl` et `token`.
+
+Import : Postman → *Import* → sélectionner le fichier. Renseignez `token` via
+`POST /auth/login`, ou collez-le dans la variable de collection.
+
+---
+
+## 14. Limites et pièges connus
+
+| Sujet | Comportement |
+|---|---|
+| Instance Render gratuite | endormissement après 15 min, premier appel 20–40 s |
+| Déconnexion | le jeton reste valide tant que `POST /auth/logout` n'est pas appelé |
+| `per_page` | plafonné à 100 |
+| `forgot-password` | limité à 6 requêtes/minute par IP |
+| Identifiants | ULID, pas d'entiers |
+| Envoi d'e-mails | non configuré : la réinitialisation répond « demande enregistrée » sans envoyer de lien |
