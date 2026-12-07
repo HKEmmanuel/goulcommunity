@@ -515,13 +515,16 @@ export default function AdminUsersPage() {
 
     setAssigningRole(true);
     try {
-      const res = await fetch(`/api/admin/users/${userForRolesModal.id}/roles`, {
+      // Les rôles de page s'attribuent sur la page concernée, avec l'e-mail du
+      // membre — l'ancien appel visait l'endpoint des rôles *système*, qui
+      // attend un tout autre champ et refusait donc systématiquement.
+      const res = await fetch(`/api/pages/${targetType}/${targetId}/roles`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targetType, targetId, roleKey }),
+        body: JSON.stringify({ email: userForRolesModal.email, roleKey }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
+      if (!res.ok) throw new Error(data.message || data.error || "Attribution impossible.");
 
       toast.success(`Rôle "${ROLE_LABELS[roleKey] || roleKey}" attribué avec succès !`);
       modalOfficialClubId && setModalOfficialClubId("");
@@ -540,16 +543,27 @@ export default function AdminUsersPage() {
     }
   };
 
-  // Revoke a role from an existing user
+  // Revoke a page role from an existing user
   const handleRevokeRole = async (roleAssignmentId: string) => {
     if (!userForRolesModal) return;
+
+    const assignment = (userForRolesModal.userPageRoles || []).find((r) => r.id === roleAssignmentId);
+    const pageType = assignment?.pageType;
+    const pageId = pageType === "INSTITUTION" ? assignment?.institutionId : assignment?.clubId;
+
+    if (!pageType || !pageId) {
+      toast.error("Rôle introuvable : rechargez la fiche de l'utilisateur.");
+      return;
+    }
+
     try {
-      const res = await fetch(
-        `/api/admin/users/${userForRolesModal.id}/roles?roleAssignmentId=${roleAssignmentId}`,
-        { method: "DELETE" }
-      );
+      const res = await fetch(`/api/pages/${pageType}/${pageId}/roles`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: userForRolesModal.id }),
+      });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
+      if (!res.ok) throw new Error(data.message || data.error || "Révocation impossible.");
 
       toast.success("Rôle révoqué avec succès !");
       await fetchData();
