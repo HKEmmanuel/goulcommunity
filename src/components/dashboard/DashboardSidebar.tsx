@@ -15,6 +15,7 @@ import {
   Info,
   Users,
   Plus,
+  ShieldCheck,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { cn, SYSTEM_ROLE_LABELS } from "@/lib/utils";
@@ -36,6 +37,7 @@ export default function DashboardSidebar() {
     { label: "Vue d'ensemble", href: "/dashboard", icon: <LayoutDashboard size={16} /> },
     { label: "Fil d'actualité", href: "/dashboard/fil-actualite", icon: <Rss size={16} /> },
     { label: "Mes abonnements", href: "/dashboard/abonnements", icon: <Bookmark size={16} /> },
+    { label: "Mes demandes", href: "/dashboard/mes-demandes", icon: <ShieldCheck size={16} /> },
     {
       label: "Notifications",
       href: "/dashboard/notifications",

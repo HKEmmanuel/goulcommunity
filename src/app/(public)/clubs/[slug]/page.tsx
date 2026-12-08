@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SubscribeButton from "@/components/shared/SubscribeButton";
 import EntityLogo from "@/components/shared/EntityLogo";
+import ClaimPageButton from "@/components/claims/ClaimPageButton";
 import PostCard from "@/components/posts/PostCard";
 import { Users, MapPin, Mail, Phone, Globe, ExternalLink, GraduationCap, Shield, Clock, Calendar, Award, Building, Sparkles } from "lucide-react";
 
@@ -126,6 +127,10 @@ export default async function ClubDetailPage({ params }: PageProps) {
               <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mt-1">
                 {club.name}
               </h1>
+
+              <div className="mt-2">
+                <ClaimPageButton pageType="CLUB" pageId={club.id} pageName={club.name} />
+              </div>
               {club.motto && (
                 <p className="text-xs italic text-[#B45F2C] dark:text-[#e08a52] font-semibold mt-1">
                   « {club.motto} »

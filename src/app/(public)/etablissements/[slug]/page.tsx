@@ -29,6 +29,7 @@ import { institutionTypeLabel } from "@/lib/institution-types";
 import { getCountry } from "@/lib/geo";
 import CountryFlag from "@/components/shared/CountryFlag";
 import SubscribeButton from "@/components/shared/SubscribeButton";
+import ClaimPageButton from "@/components/claims/ClaimPageButton";
 import ClubCard from "@/components/clubs/ClubCard";
 import PostCard from "@/components/posts/PostCard";
 
@@ -171,6 +172,14 @@ export default async function InstitutionDetailPage({ params }: PageProps) {
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                   {institution.name}
                 </h1>
+
+                <div className="mt-2">
+                  <ClaimPageButton
+                    pageType="INSTITUTION"
+                    pageId={institution.id}
+                    pageName={institution.name}
+                  />
+                </div>
                 {institution.motto && (
                   <p className="text-xs italic text-blue-800 font-semibold mt-1">
                     « {institution.motto} »

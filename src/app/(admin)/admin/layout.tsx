@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   LayoutDashboard,
   FileText,
+  ShieldCheck,
 } from "lucide-react";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -30,6 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       icon: <GraduationCap size={18} />,
     },
     { label: "Utilisateurs & Accès", href: "/admin/utilisateurs", icon: <Users size={18} /> },
+    { label: "Demandes de page", href: "/admin/demandes", icon: <ShieldCheck size={18} /> },
     { label: "Blog", href: "/admin/blog", icon: <FileText size={18} /> },
   ];
 
