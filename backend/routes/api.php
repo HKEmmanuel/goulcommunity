@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BlogArticleController;
 use App\Http\Controllers\Api\V1\ClubAffiliationController;
 use App\Http\Controllers\Api\V1\ClubController;
+use App\Http\Controllers\Api\V1\ClaimController;
 use App\Http\Controllers\Api\V1\DirectoryController;
 use App\Http\Controllers\Api\V1\FeedController;
 use App\Http\Controllers\Api\V1\InstitutionController;
@@ -110,6 +111,10 @@ Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->mi
         Route::post('pages/{pageType}/{pageId}/roles', [PageRoleController::class, 'store']);
         Route::delete('pages/{pageType}/{pageId}/roles', [PageRoleController::class, 'destroy']);
 
+        // Revendication de page : declarer representer un club ou un etablissement.
+        Route::post('claims', [ClaimController::class, 'store'])->middleware('throttle:10,1');
+        Route::get('claims/mine', [ClaimController::class, 'mine']);
+
         Route::post('uploads/token', [UploadController::class, 'token']);
         Route::post('uploads', [UploadController::class, 'store']);
 
@@ -122,6 +127,10 @@ Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->mi
             Route::patch('users/{id}', [AdminController::class, 'updateUser']);
             Route::post('users/{id}/roles', [AdminController::class, 'assignSystemRole']);
             Route::delete('users/{id}/roles', [AdminController::class, 'revokeSystemRole']);
+
+            // File de validation des revendications de page.
+            Route::get('claims', [ClaimController::class, 'index']);
+            Route::patch('claims/{id}', [ClaimController::class, 'review']);
 
             Route::get('institutions', [AdminController::class, 'institutions']);
             Route::post('institutions', [InstitutionController::class, 'store']);

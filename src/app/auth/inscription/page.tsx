@@ -67,7 +67,7 @@ const DEGREE_LEVELS = [
 export default function InscriptionPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [showAcademicFields, setShowAcademicFields] = useState(false);
+  const [showAcademicFields, setShowAcademicFields] = useState(true);
 
   const {
     register,
@@ -326,7 +326,7 @@ export default function InscriptionPage() {
             >
               <span className="flex items-center gap-2 text-slate-800">
                 <GraduationCap size={15} className="text-blue-600" />
-                Renseigner mon école &amp; filière (Facultatif)
+                Mon école &amp; ma filière — recommandé, facultatif
               </span>
               {showAcademicFields ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
