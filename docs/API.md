@@ -318,3 +318,41 @@ Import : Postman → *Import* → sélectionner le fichier. Renseignez `token` v
 | `forgot-password` | limité à 6 requêtes/minute par IP |
 | Identifiants | ULID, pas d'entiers |
 | Envoi d'e-mails | non configuré : la réinitialisation répond « demande enregistrée » sans envoyer de lien |
+
+---
+
+## 15. Revendication de page
+
+Un utilisateur ne choisit **jamais** son rôle à l'inscription (tous les comptes
+naissent `STUDENT`). Il déclare représenter une page, un administrateur vérifie,
+puis le rôle de page est accordé.
+
+### Déposer une demande
+
+```http
+POST /claims
+{ "pageType": "CLUB", "pageId": "<id>", "requestedRole": "CLUB_PRESIDENT",
+  "jobTitle": "Président", "motivation": "…", "proofUrl": "https://…" }
+```
+
+Réponse `201 : { claim: { id, status: "PENDING", … } }`.
+Une seconde demande en attente pour la même page est refusée (`409`).
+
+### Suivre ses demandes
+
+```http
+GET /claims/mine      → { claims: [ … ] }
+```
+
+### File de validation (administrateur)
+
+```http
+GET /admin/claims?status=PENDING        (ou ALL, APPROVED, REJECTED)
+PATCH /admin/claims/{id}  { "decision": "APPROVED" }
+PATCH /admin/claims/{id}  { "decision": "REJECTED", "rejectionReason": "…" }
+```
+
+Approuver crée le rôle de page (`user_page_roles`) et fait passer le compte en
+`CLUB_LEADER` ou `INSTITUTION_ADMIN` **s'il n'avait qu'un rôle étudiant** : un
+privilège existant n'est jamais rétrogradé.
+
