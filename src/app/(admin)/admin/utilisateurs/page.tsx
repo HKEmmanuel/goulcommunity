@@ -463,19 +463,27 @@ export default function AdminUsersPage() {
   // Update System Role of a User
   const updateSystemRole = async (userId: string, newRole: SystemRoleType) => {
     try {
-      const res = await fetch("/api/admin/users", {
+      // L'API modifie un utilisateur précis : /admin/users/{id}. L'ancien appel
+      // visait la collection, qui n'accepte pas PATCH — d'où le refus muet.
+      const res = await fetch(`/api/admin/users/${userId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: userId, systemRole: newRole }),
+        body: JSON.stringify({ systemRole: newRole }),
       });
-      if (!res.ok) throw new Error("Erreur");
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "Modification refusée.");
+      }
+
       toast.success(`Rôle système mis à jour : ${SYSTEM_ROLE_LABELS[newRole]?.label || newRole}`);
       fetchData();
       if (userForRolesModal && userForRolesModal.id === userId) {
         setUserForRolesModal({ ...userForRolesModal, systemRole: newRole });
       }
-    } catch {
-      toast.error("Action impossible");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Action impossible");
     }
   };
 
