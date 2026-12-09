@@ -31,6 +31,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import SearchableCountrySelect from "@/components/shared/SearchableCountrySelect";
 import { toast } from "sonner";
+import DeleteAccountButton from "@/components/account/DeleteAccountButton";
 
 const profileSchema = z.object({
   firstName: z.string().min(2, "2 caractères minimum"),
@@ -1088,6 +1089,22 @@ export default function ParametresPage() {
           </Card>
         </form>
       )}
+
+      {/* Suppression de compte — exigée par Google Play. */}
+      <Card className="mt-6 border-rose-200 dark:border-rose-500/30">
+        <CardContent className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold text-slate-900 dark:text-white">
+              Supprimer mon compte
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-md">
+              Efface définitivement votre profil, vos publications et vos accès.
+              Cette action est irréversible.
+            </p>
+          </div>
+          <DeleteAccountButton />
+        </CardContent>
+      </Card>
     </div>
   );
 }

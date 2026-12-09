@@ -66,6 +66,7 @@ Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->mi
         Route::post('auth/logout', [AuthController::class, 'logout']);
         Route::get('auth/me', [AuthController::class, 'me']);
         Route::patch('auth/me', [AuthController::class, 'updateProfile']);
+        Route::delete('auth/me', [AuthController::class, 'destroyAccount']);
         // Compatibility alias kept for the existing web client.
         Route::get('users/me', [AuthController::class, 'me']);
         Route::patch('users/me', [AuthController::class, 'updateProfile']);

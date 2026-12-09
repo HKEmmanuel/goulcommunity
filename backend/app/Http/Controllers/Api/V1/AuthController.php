@@ -11,11 +11,13 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Requests\Auth\UpdateProfileRequest;
 use App\Http\Resources\ApiPresenter;
 use App\Models\User;
+use App\Models\Post;
 use App\Support\AuditLogger;
 use App\Support\Ids;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 
@@ -140,6 +142,59 @@ class AuthController extends Controller
         }
 
         return response()->json(['message' => 'Votre mot de passe a été réinitialisé.']);
+    }
+
+
+    /**
+     * DELETE /api/v1/auth/me
+     *
+     * Suppression du compte par son titulaire. Exigée par Google Play pour toute
+     * application qui permet de créer un compte.
+     *
+     * Le mot de passe est vérifié : un jeton volé ne suffit pas à effacer un
+     * compte. Les données liées partent avec lui (abonnements, rôles de page,
+     * demandes de revendication, publications, notifications, jetons).
+     */
+    public function destroyAccount(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'password' => ['required', 'string'],
+        ]);
+
+        $user = $request->user();
+
+        if (! Hash::check($data['password'], (string) $user->passwordHash)) {
+            return response()->json([
+                'message' => 'Mot de passe incorrect.',
+                'errors' => ['password' => ['Mot de passe incorrect.']],
+            ], 422);
+        }
+
+        // Ne jamais laisser la plateforme sans administrateur.
+        if ($user->systemRole === UserRole::SUPER_ADMIN) {
+            $remaining = User::query()
+                ->where('systemRole', UserRole::SUPER_ADMIN)
+                ->where('id', '!=', $user->id)
+                ->count();
+
+            if ($remaining === 0) {
+                return response()->json([
+                    'message' => 'Vous êtes le dernier administrateur : nommez un autre administrateur avant de supprimer ce compte.',
+                ], 422);
+            }
+        }
+
+        DB::transaction(function () use ($user): void {
+            // Les publications bloquent la suppression (clé étrangère sans cascade).
+            Post::query()->where('authorId', $user->id)->delete();
+
+            // Jetons d'accès et d'appareil.
+            $user->tokens()->delete();
+
+            $user->delete();
+        });
+
+        return response()->json(['success' => true]);
     }
 
     public function register(RegisterRequest $request): JsonResponse
