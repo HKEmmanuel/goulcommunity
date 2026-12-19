@@ -374,5 +374,17 @@ class PostController extends Controller
 
         // The (userId, postId) unique index keeps this idempotent.
         \App\Models\Notification::query()->insertOrIgnore($rows);
+
+        // Push FCM : l'application ouvre la publication à partir de ces données.
+        \App\Services\PushSender::sendToUsers(
+            $subscriberIds->all(),
+            [
+                'postId' => $post->id,
+                'pageType' => $post->pageType->value,
+                'pageId' => $post->pageId(),
+            ],
+            (string) $post->title,
+            substr((string) $post->content, 0, 140),
+        );
     }
 }

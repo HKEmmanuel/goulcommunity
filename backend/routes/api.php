@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BlogArticleController;
 use App\Http\Controllers\Api\V1\ClubAffiliationController;
 use App\Http\Controllers\Api\V1\ClubController;
+use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\ClaimController;
 use App\Http\Controllers\Api\V1\DirectoryController;
 use App\Http\Controllers\Api\V1\FeedController;
@@ -58,6 +59,7 @@ Route::get('auth/username-suggestion', [AuthController::class, 'usernameSuggesti
 Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:6,1');
 Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1');
         Route::post('auth/login', [AuthController::class, 'login']);
+Route::post('auth/google', [AuthController::class, 'google'])->middleware('throttle:20,1');
     });
 
     // ── Authenticated ──────────────────────────────────────────────────────
@@ -115,6 +117,10 @@ Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->mi
         // Revendication de page : declarer representer un club ou un etablissement.
         Route::post('claims', [ClaimController::class, 'store'])->middleware('throttle:10,1');
         Route::get('claims/mine', [ClaimController::class, 'mine']);
+
+        // Appareils pour les notifications push (FCM).
+        Route::post('devices', [DeviceController::class, 'store']);
+        Route::delete('devices/{token}', [DeviceController::class, 'destroy']);
 
         Route::post('uploads/token', [UploadController::class, 'token']);
         Route::post('uploads', [UploadController::class, 'store']);

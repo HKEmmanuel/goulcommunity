@@ -57,9 +57,14 @@ class UploadController extends Controller
         $directory = 'uploads/'.now()->format('Y/m');
 
         $filename = Str::uuid()->toString().'.'.$extension;
-        $path = $file->storeAs($directory, $filename, 'public');
+        // Disque choisi par l'environnement : disque local en développement,
+        // Cloudflare R2 en production (les fichiers survivent aux déploiements).
+        $disk = (string) config('filesystems.media_disk', 'public');
+        $path = $file->storeAs($directory, $filename, $disk);
 
-        $url = rtrim((string) config('app.media_url', url('/storage')), '/').'/'.$path;
+        $url = $disk === 'public'
+            ? rtrim((string) config('app.media_url', url('/storage')), '/').'/'.$path
+            : Storage::disk($disk)->url($path);
 
         return response()->json([
             'url' => $url,

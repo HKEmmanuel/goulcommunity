@@ -265,8 +265,107 @@ class AuthController extends Controller
         ]);
     }
 
+
+    /**
+     * POST /api/v1/auth/google
+     *
+     * Connexion « Se connecter avec Google » pour l'application mobile. Le client
+     * envoie l'idToken obtenu par le SDK Google ; le serveur le vérifie auprès de
+     * Google, retrouve ou crée le compte par e-mail, puis renvoie le même format
+     * que /auth/login.
+     */
+    public function google(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'idToken' => ['required', 'string'],
+            'device' => ['nullable', 'string', 'max:60'],
+        ]);
+
+        try {
+            $response = \Illuminate\Support\Facades\Http::asForm()
+                ->timeout(15)
+                ->post('https://oauth2.googleapis.com/tokeninfo', ['id_token' => $data['idToken']]);
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return response()->json(['message' => 'Vérification Google impossible pour le moment.'], 503);
+        }
+
+        if (! $response->ok()) {
+            return response()->json(['message' => 'Jeton Google invalide ou expiré.'], 422);
+        }
+
+        $claims = $response->json();
+        $expectedClient = (string) config('services.google.client_id');
+
+        if ($expectedClient !== '' && ($claims['aud'] ?? null) !== $expectedClient) {
+            return response()->json(['message' => 'Ce jeton n\'est pas destiné à cette application.'], 422);
+        }
+
+        $verified = filter_var($claims['email_verified'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+        if (! $verified || empty($claims['email'])) {
+            return response()->json(['message' => 'Adresse Google non vérifiée.'], 422);
+        }
+
+        $email = mb_strtolower((string) $claims['email']);
+        $user = User::query()->where('email', $email)->first();
+
+        if (! $user) {
+            $firstName = trim((string) ($claims['given_name'] ?? 'Membre'));
+            $lastName = trim((string) ($claims['family_name'] ?? 'Google'));
+            $base = preg_replace('/[^a-z0-9]+/', '_', mb_strtolower($email)) ?? 'membre';
+            $base = mb_substr($base, 0, 24);
+            $username = $base;
+            $suffix = 1;
+
+            while (User::query()->where('username', $username)->exists()) {
+                $suffix++;
+                $username = mb_substr($base, 0, 24).$suffix;
+            }
+
+            $user = User::query()->create([
+                'id' => \App\Support\Ids::make(),
+                'email' => $email,
+                'username' => $username,
+                'passwordHash' => Hash::make(\Illuminate\Support\Str::random(48)),
+                'firstName' => $firstName !== '' ? $firstName : 'Membre',
+                'lastName' => $lastName !== '' ? $lastName : 'Google',
+                'country' => 'TG',
+                'systemRole' => UserRole::STUDENT,
+                'avatar' => $claims['picture'] ?? null,
+                'emailVerified' => true,
+                'isActive' => true,
+            ]);
+        }
+
+        if (! $user->isActive) {
+            return response()->json([
+                'message' => 'Ce compte est désactivé. Contactez un administrateur.',
+            ], 403);
+        }
+
+        $token = $user->createToken($data['device'] ?? 'google')->plainTextToken;
+
+        return response()->json([
+            'token' => $token,
+            'user' => ApiPresenter::user($user),
+       ]);
+    }
+
     public function logout(Request $request): JsonResponse
     {
+        // L'application mobile envoie le jeton FCM de l'appareil : on le retire
+        // pour ne plus pousser de notifications vers un téléphone déconnecté.
+        $deviceToken = $request->input('deviceToken');
+
+        if (is_string($deviceToken) && $deviceToken !== '' && $request->user()) {
+            \App\Models\DeviceToken::query()
+                ->where('token', $deviceToken)
+                ->where('userId', $request->user()->id)
+                ->delete();
+        }
+
         $request->user()?->currentAccessToken()?->delete();
 
         return response()->json(['message' => 'Déconnexion effectuée']);
