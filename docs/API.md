@@ -259,28 +259,37 @@ Pour **envoyer** un fichier (logo, bannière, image de publication) :
 
 Limites : 20 Mo, types `jpg, jpeg, png, webp, gif, svg, pdf, mp4, webm`.
 
-> ⚠️ **Stockage actuellement éphémère** : les fichiers vivent sur le disque de
-> l'instance Render et disparaissent à chaque déploiement. La migration vers un
-> stockage objet (Cloudflare R2) est planifiée ; d'ici là, considérez qu'un
-> fichier envoyé peut être perdu.
+> **Stockage actif : Cloudflare R2.** Les fichiers ne disparaissent plus aux
+> déploiements. L'URL renvoyée (`https://pub-….r2.dev/uploads/…`) est absolue et
+> publique : affichez-la directement. L'application n'a aucun changement à faire.
 
 ---
 
 ## 11. Notifications push (FCM)
 
-**Non implémenté à ce jour.** Aucune route ne reçoit de jeton FCM.
-
-Contrat proposé, à valider avant développement côté mobile :
+**Actif.** L'application enregistre son jeton FCM, le serveur envoie le push à
+chaque nouvelle publication des pages suivies.
 
 ```http
 POST /devices
 { "token": "<fcm-token>", "platform": "android" | "ios" }
+→ 201 { "success": true, "device": { "id": "…", "platform": "android" } }
 
 DELETE /devices/{token}
+→ 200 { "success": true }
+
+POST /auth/logout
+{ "deviceToken": "<fcm-token>" }     ← retire aussi le jeton d'appareil
 ```
 
-Et à la déconnexion : `POST /auth/logout` supprimerait le jeton d'appareil en
-même temps que le jeton d'accès.
+Le message push arrive avec :
+
+```json
+{ "data": { "postId": "…", "pageType": "CLUB", "pageId": "…" },
+  "notification": { "title": "<titre de la publication>", "body": "<début du texte>" } }
+```
+
+Les jetons refusés par FCM (`UNREGISTERED`) sont supprimés automatiquement.
 
 ---
 
@@ -356,3 +365,22 @@ Approuver crée le rôle de page (`user_page_roles`) et fait passer le compte en
 `CLUB_LEADER` ou `INSTITUTION_ADMIN` **s'il n'avait qu'un rôle étudiant** : un
 privilège existant n'est jamais rétrogradé.
 
+---
+
+## 16. Connexion Google
+
+```http
+POST /auth/google
+{ "idToken": "<id_token du SDK Google>", "device": "android" }
+→ { "token": "…", "user": { … } }
+```
+
+Le serveur vérifie le jeton auprès de Google (`oauth2.googleapis.com/tokeninfo`),
+contrôle sa destination (`aud` = client ID), retrouve le compte par e-mail
+vérifié ou le crée, puis renvoie le **même format** que `/auth/login`.
+
+Côté application, utilisez ce **Web client ID** comme `serverClientId` :
+
+```
+216020771177-3q8pf7poq480jh6b489ish8nvigipke4.apps.googleusercontent.com
+```
